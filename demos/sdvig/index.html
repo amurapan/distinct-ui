@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#edece4">
+<meta name="description" content="Открытка из Алматы в две краски. Сместите солнце, выберите цвета, подпишите оборот и сохраните свою версию.">
+<title>Сдвиг — открытка из Алматы</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle fill='%23262cc7' cx='14' cy='18' r='13'/%3E%3Ccircle fill='%23ff4823' cx='22' cy='18' r='13' style='mix-blend-mode:multiply'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;height:0;width:0;overflow:hidden">
+<defs>
+<symbol id="mark" viewBox="0 0 26 26"><circle cx="13" cy="13" r="8"/><path d="M13 0v26M0 13h26"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14M5 10l7 7 7-7M3 21h18"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="roll" viewBox="0 0 26 24"><path d="M9 17h9a6 6 0 000-12H9M9 12l-5 5 5 5"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M4 9a8.5 8.5 0 11-.3 5M4 3v6h6"/></symbol>
+<symbol id="seen" viewBox="0 0 24 24"><path d="M1 12S5 4.5 12 4.5 23 12 23 12s-4 7.5-11 7.5S1 12 1 12Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+<symbol id="unseen" viewBox="0 0 24 24"><path d="M1.5 9s4 6 10.5 6 10.5-6 10.5-6M5 13l-2 3m7-1-1 4m6-4 1 4m3-6 2 3"/></symbol>
+<symbol id="tick" viewBox="0 0 28 24"><path stroke-width="3" stroke-linejoin="round" d="m4 12 7 7 14-15"/></symbol>
+<filter id="rough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".49" numOctaves="3" seed="22" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+<div class="shell">
+<header>
+ <div class="studio"><span class="wordmark" data-word="сдвиг">сдвиг</span><span class="byline">Мастерская<br>ризографии</span></div>
+ <button id="how" aria-haspopup="dialog">Как это работает<svg class="ic"><use href="#more"/></svg></button>
+ <button id="save" class="solid" aria-haspopup="dialog">Сохранить<svg class="ic"><use href="#down"/></svg></button>
+</header>
+<main class="work">
+ <div class="proof">
+  <div class="board">
+   <svg class="reg tl" aria-hidden="true"><use href="#mark"/></svg><svg class="reg tr" aria-hidden="true"><use href="#mark"/></svg>
+   <svg class="reg bl" aria-hidden="true"><use href="#mark"/></svg><svg class="reg br" aria-hidden="true"><use href="#mark"/></svg>
+   <div class="leaf" id="leaf">
+    <canvas id="front" width="1536" height="1024" tabindex="0" role="img" aria-label="Снежный барс в прыжке над Алматы. Сместите второй слой пальцем, мышью или стрелками. Верните на место клавишей Home."></canvas>
+    <canvas hidden id="reverse" width="1536" height="1024" role="img" aria-label="Оборот открытки с личной подписью"></canvas>
+   </div>
+   <p id="loading" role="status">Готовим краски…</p>
+  </div>
+  <div class="caption"><span>«Выше крыш» <span class="size">· 15 × 10 см</span></span>
+   <button id="flip"><svg class="ic"><use href="#roll"/></svg><span>Перевернуть</span></button>
+  </div>
+ </div>
+ <div class="settings">
+  <div class="heading"><h1>Алматы<span>в две краски</span></h1></div>
+  <div id="inks">
+   <section class="ink" id="ink0">
+    <div class="inkLine"><h2 id="group0">Барс и город</h2><span class="inkName" id="choice0"></span><button class="eye" id="eye0" aria-label="Барс и город" aria-pressed="true"><svg class="ic"><use href="#seen"/></svg></button></div>
+    <div class="swatches" id="row0" role="group" aria-labelledby="group0"></div>
+   </section>
+   <section class="ink" id="ink1">
+    <div class="inkLine"><h2 id="group1">Солнце и крыши</h2><span class="inkName" id="choice1"></span><button class="eye" id="eye1" aria-label="Солнце и крыши" aria-pressed="true"><svg class="ic"><use href="#seen"/></svg></button></div>
+    <div class="swatches" id="row1" role="group" aria-labelledby="group1"></div>
+   </section>
+   <div class="offset">
+    <div class="shiftHeader"><label for="shift">Сдвиг</label><output id="amount" for="shift">0 мм</output><button id="reset" title="Совместить слои" aria-label="Совместить слои"><svg class="ic"><use href="#undo"/></svg></button></div>
+    <div id="rule"><input id="shift" aria-label="Горизонтальный сдвиг второго слоя в миллиметрах" type="range" min="-8" max="8" step="0.1" value="0"></div>
+    <p id="hint">Потяни за солнце прямо на открытке.</p>
+   </div>
+  </div>
+  <div id="writing" hidden>
+   <div class="inputHead"><label for="message">Текст на обороте</label><output id="count" for="message">0 / 180</output></div>
+   <textarea id="message" rows="4" maxlength="180" placeholder="Хочу показать тебе этот город…" spellcheck="true"></textarea>
+   <label for="name">Кому</label><input id="name" type="text" maxlength="34" placeholder="Имя" autocomplete="off">
+   <p id="writeHint">Подпись останется в этом окне и в файле, который ты сохранишь.</p>
+  </div>
+  <button id="go" class="next"><span>Подписать открытку</span><svg class="ic"><use href="#next"/></svg></button>
+ </div>
+</main>
+<div class="sr" id="announce" role="status"></div>
+</div>
+<dialog id="about" aria-labelledby="howTitle">
+ <div class="dialogTop"><h2 id="howTitle">Два прогона</h2><button class="close" aria-label="Закрыть"><svg class="ic"><use href="#cross"/></svg></button></div>
+ <div class="examples"><canvas id="example0" width="384" height="256"></canvas><span>+</span><canvas id="example1" width="384" height="256"></canvas></div>
+ <p>Сначала на лист ложится город с барсом, затем солнце, яблоки и крыши. Где краски встречаются, появляется третий цвет.</p>
+ <p>Потяни за рисунок, чтобы сдвинуть второй слой. Стрелки на клавиатуре делают то же самое. Значок глаза позволяет посмотреть каждый слой отдельно.</p>
+ <p class="credit">«Сдвиг» — вымышленная мастерская в Алматы. Иллюстрация создана с помощью ИИ. Это экранная имитация печати.</p>
+</dialog>
+<dialog id="files" aria-labelledby="fileTitle">
+ <div class="dialogTop"><h2 id="fileTitle">Сохранить открытку</h2><button class="close" aria-label="Закрыть"><svg class="ic"><use href="#cross"/></svg></button></div>
+ <p id="hideNotice" hidden>В файле будет только видимый слой.</p>
+ <button id="pdf" class="file"><span><b>Две стороны в PDF</b><small>Для печати на листе 15 × 10 см</small></span><svg class="ic"><use href="#down"/></svg></button>
+ <button id="png" class="file"><span><b>Рисунок в PNG</b><small>Лицевая сторона · 1536 × 1024</small></span><svg class="ic"><use href="#down"/></svg></button>
+ <p id="notice" role="status"></p>
+</dialog>
+<noscript>Для совмещения красок нужен JavaScript.</noscript>
+<img hidden id="original" alt="" src="art/almaty.png">
+<script src="print.js"></script>
+<script src="press.js"></script>
+</body>
+</html>

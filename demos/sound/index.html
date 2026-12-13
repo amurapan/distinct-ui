@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f1e3">
+<title>Арман Керей — саунд-дизайнер из Алматы</title>
+<style>
+:root{--paper:#f5f1e3;--navy:#102941;--red:#e74420;--ink:var(--navy);--contrast:var(--paper);--accent:#e74420;--gutter:clamp(25px,5.3vw,120px);--head:clamp(75px,10.8svh,109px);--tray:clamp(132px,18.5svh,204px);--mono:"Liberation Mono","Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font-family:Arial,"Liberation Sans",sans-serif;color:var(--navy);-webkit-font-smoothing:antialiased}
+body[data-track="1"]{--ink:#0c3136;--contrast:#becfd3;--accent:#da401e}
+body[data-track="2"]{--ink:#fdf1dc;--contrast:#101f33;--accent:#ffb465}
+button,a,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;border:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+a{text-decoration:none}
+h1,h2,p{margin:0}
+svg{display:block;overflow:visible}
+.stage{position:relative;isolation:isolate;height:max(560px,calc(100svh - var(--tray)),43vw);background:var(--contrast);color:var(--ink);overflow:hidden}
+.grain{position:absolute;inset:0;z-index:5;pointer-events:none;background-image:url("media/grain.png");opacity:.057;mix-blend-mode:multiply}
+header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;height:var(--head);margin:0 var(--gutter);border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+.brand{display:flex;align-items:center;gap:16px}
+.brand svg{width:57px;height:49px}
+.brand h1{font-size:clamp(20px,1.72vw,34px);font-weight:700;letter-spacing:-.055em;line-height:1.03}
+.brand p{font-size:clamp(13px,1.01vw,21px);margin-top:4px;letter-spacing:-.025em}
+.place{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:clamp(12px,.92vw,19px);letter-spacing:.04em;text-transform:uppercase}
+.place svg{height:17px}
+#localtime{font-variant-numeric:tabular-nums}
+nav{display:flex;align-items:center;gap:clamp(21px,2.6vw,49px)}
+nav button{font-size:clamp(14px,1.1vw,23px);height:45px;font-weight:500;letter-spacing:-.025em;gap:9px}
+nav button svg{width:15px;height:15px}
+nav button:hover{color:var(--accent)}
+.landscape{position:absolute;inset:var(--head) 0 0;pointer-events:none;z-index:-1}
+.landscape img,.landscape>svg,.alpine>svg{position:absolute;width:100%;height:100%;inset:0}
+.ride{display:block;position:absolute;width:12.7%;height:36.8%;left:76%;top:32%;transform:translate(-50%,-9.5%)}
+.ride svg{width:100%;height:100%}
+.ride.small{width:3.76%;height:11%;left:56%;top:63%;transform:translate(-50%,-9.5%) ;filter:saturate(.75)}
+body:not([data-track="0"]) .alpine,body:not([data-track="1"]) .birds,body:not([data-track="2"]) .mast{display:none}
+.maincopy{position:absolute;left:var(--gutter);top:calc((100% - var(--head))*.35 + var(--head));transform:translateY(-50%);width:48vw;z-index:1}
+.kind{font:clamp(12px,.95vw,18px)/1.25 var(--mono);letter-spacing:.075em;text-transform:uppercase;display:flex;align-items:center;gap:16px}
+.kind i{display:block;background:currentColor;width:37px;height:1px}
+.kind b{font-weight:400}
+#title{font-size:clamp(64px,7.55vw,175px);letter-spacing:-.048em;margin:14px 0 17px -.046em;line-height:.99;white-space:nowrap;font-weight:700}
+body[data-track="2"] #title{font-size:clamp(64px,6.43vw,152px)}
+.desc{font-size:clamp(17px,1.37vw,32px);line-height:1.32;letter-spacing:-.024em;max-width:25em;text-wrap:balance}
+.player{display:flex;align-items:center;gap:clamp(16px,1.65vw,29px);margin-top:clamp(24px,3.8svh,44px)}
+.listen{width:clamp(68px,5.55vw,108px);aspect-ratio:1;border-radius:50%;background:var(--accent);color:#fff7e8;transition:transform .15s}
+body[data-track="2"] .listen{color:var(--contrast)}
+.listen:hover{transform:scale(1.05)}
+.listen svg{width:39%;height:39%}
+body[data-playing="yes"] .on, body:not([data-playing="yes"]) .off{display:none}
+.timeline{width:clamp(250px,23vw,485px);position:relative}
+.slider{height:clamp(43px,3.3vw,68px);position:relative}
+.slider svg{width:100%;height:100%;position:absolute;inset:0}
+.slider input{opacity:0;position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:pointer;appearance:none;touch-action:pan-y}
+.slider input::-webkit-slider-thumb{appearance:none;width:1px;height:100%}
+.slider input::-moz-range-thumb{background:none;border:0;width:1px}
+.slider:focus-within{outline-offset:4px;outline:2px solid var(--ink)}
+.wave-a{fill:currentColor;opacity:.84}
+.wave-b{fill:var(--accent);clip-path:inset(0 calc(100% - var(--meter)) 0 0)}
+.time{display:flex;justify-content:space-between;font:clamp(12px,.91vw,18px)/1 var(--mono);margin-top:5px;letter-spacing:.01em}
+.mute{width:42px;height:45px;margin:-13px 0 0 -8px}
+.mute svg{width:23px}
+.mute:hover{color:var(--accent)}
+.mute[aria-pressed="true"] .sound,.mute[aria-pressed="false"] .silent{display:none}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);padding:0 var(--gutter);min-height:var(--tray);position:relative;align-items:center;gap:2.1vw}
+.item{position:relative;display:flex;align-items:center;text-align:left;justify-content:flex-start;gap:1.2vw;min-height:100%;width:100%;padding:21px 0;isolation:isolate;transition:color .2s}
+.item:before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:transparent}
+.item[aria-current="true"]:before{background:var(--red)}
+.item:not(:last-child):after{content:"";position:absolute;top:25%;bottom:25%;width:1px;background:#122d4530;right:-1.05vw}
+.item .cover{width:clamp(64px,6.4vw,120px);aspect-ratio:1;background-size:250% 100%;background-position:87% 50%;overflow:hidden;flex-shrink:0;position:relative}
+.cover0{background-image:var(--scene0)}.cover1{background-image:var(--scene1)}.cover2{background-image:var(--scene2)}
+.cover0 svg{position:absolute;bottom:30%;left:43%;width:33%;height:40%}
+.cover0:before{content:"";position:absolute;top:41%;left:-32%;width:158%;height:1px;background:var(--navy);transform:rotate(-27deg)}
+.trackname{display:flex;flex-direction:column;gap:7px}
+.trackname strong{font-size:clamp(18px,1.6vw,34px);letter-spacing:-.045em;font-weight:600}
+.trackname small{font-size:clamp(13px,1.05vw,22px);letter-spacing:-.02em;color:#435567}
+.item .total{position:absolute;right:1.2vw;font:clamp(12px,.93vw,18px)/1 var(--mono)}
+.item:last-child .total{right:0}
+.item .total svg{width:25px;height:25px;display:none}
+.item:hover,.item:focus-visible{color:#b63218}
+.item:is(:hover,:focus-visible) .total time,body[data-playing="yes"] .item[aria-current="true"] .total time{display:none}
+.item:is(:hover,:focus-visible) .total svg,body[data-playing="yes"] .item[aria-current="true"] .total svg{display:block}
+.item:not([aria-current="true"]) .total .on{display:block}
+.item:not([aria-current="true"]) .total .off{display:none}
+dialog{width:min(92vw,540px);padding:42px;border:none;color:var(--navy);background:var(--paper);box-shadow:0 25px 50px #0d283c25}
+dialog::backdrop{background:#081e32a3}
+dialog h2{font-size:clamp(32px,4.2vw,56px);letter-spacing:-.062em;line-height:1.04;margin:15px 0 22px}
+dialog p{font-size:18px;line-height:1.41;letter-spacing:-.016em}
+dialog .kind{font-size:12px}
+#close{position:absolute;top:16px;right:16px;width:40px;height:40px}
+#close svg{width:22px}
+#close:hover{color:var(--red)}
+.mail{border-top:1px solid #10294144;margin-top:23px;padding-top:16px;display:flex;gap:10px;justify-content:space-between;align-items:center}
+.mail a{font-size:clamp(20px,2vw,26px);letter-spacing:-.045em;font-weight:600}
+.mail a:hover{text-decoration:underline}
+#copy{padding:10px;gap:5px;background:var(--navy);color:var(--paper);font-size:14px;min-height:42px}
+#copy svg{width:19px}
+.hint{font-size:14px;margin:14px 0 0;color:#40586c}
+[hidden]{display:none!important}
+@media(min-width:1450px) and (max-aspect-ratio:16/9){.stage{min-height:42vw}}
+@media(max-height:820px) and (min-width:1300px){.stage{min-height:44vw}.maincopy{top:calc((100% - var(--head))*.36 + var(--head))}}
+@media(max-width:1100px){.item .total{right:.2vw}.item .cover{width:5.5vw}.trackname small{font-size:12px}.catalog{gap:2.7vw}.item:not(:last-child):after{right:-1.35vw}.maincopy{width:50vw}.desc{max-width:22em}.timeline{width:25vw}.place{left:48.5%}}
+@media(max-width:930px){.item .total{display:none}.item .cover{width:7.1vw}.place{display:none}.stage{height:min(720px,max(555px,calc(100svh - var(--tray))))}.maincopy{width:48vw}.slider{height:42px}.timeline{width:24vw}.desc{max-width:20em}#title{font-size:7.65vw}body[data-track="2"] #title{font-size:6.45vw}.trackname strong{font-size:17px}.listen{width:61px}.ride{width:13.5%}}
+@media(max-width:760px){
+:root{--gutter:6vw;--head:77px;--art:clamp(241px,66vw,400px)}
+.stage{height:calc(var(--head) + var(--art) + 223px)}
+header{margin:0 var(--gutter)}.brand{gap:10px}.brand svg{width:42px}.brand h1{font-size:20px}.brand p{font-size:13px}
+nav button{font-size:15px;gap:6px}nav button svg{width:13px}nav button:first-child{display:none}
+.maincopy{transform:none;top:calc(var(--head) + 30px);width:calc(100% - 2 * var(--gutter))}
+.kind{font-size:11.5px;gap:11px}.kind i{width:26px}
+#title,body[data-track="2"] #title{font-size:clamp(51px,13.9vw,75px);margin:10px 0 12px -.046em}
+body[data-track="2"] #title{font-size:clamp(42px,12.3vw,73px)}
+.desc{font-size:16px;line-height:1.28;max-width:23em;text-wrap:pretty}
+.player{gap:14px;margin-top:19px}.listen{width:56px}.timeline{width:auto;flex:1;max-width:370px}.slider{height:38px}.time{font-size:11px;margin-top:2px}.mute{margin:-9px -6px 0 -5px;width:40px}.mute svg{width:21px}
+.landscape{inset:auto -15% 0 auto;width:172%;height:var(--art)}
+.ride{width:14.3%}.ride.small{width:4%}
+.catalog{display:block;min-height:unset;padding-bottom:env(safe-area-inset-bottom)}
+.item{padding:14px 0;min-height:unset;gap:16px}.item:before{height:0}.item .cover{width:58px}
+.item:not(:last-child):after{top:auto;left:0;right:0;bottom:0;height:1px;width:100%}
+.item[aria-current="true"] .trackname strong{color:#bc361b}
+.item .total{position:static;display:block;margin-left:auto;font-size:13px}
+.trackname{gap:4px}.trackname strong{font-size:19px}.trackname small{font-size:14px}
+dialog{padding:32px 24px}.mail{flex-wrap:wrap}
+}
+@media(max-width:375px){.stage{height:calc(var(--head) + var(--art) + 220px)}.maincopy{top:calc(var(--head) + 26px)}.desc{font-size:15px}.brand h1{font-size:17px}.brand p{font-size:12px}.brand svg{width:35px}.brand{gap:8px}nav button{font-size:14px}.kind{font-size:11px}}
+@media(min-width:550px) and (max-width:760px){.stage{height:calc(var(--head) + var(--art) + 245px)}nav button:first-child{display:inline-flex}}
+@media(min-width:761px) and (max-aspect-ratio:11/10){
+ .stage{height:calc(100svh - var(--tray));min-height:630px;max-height:1000px}
+ .landscape{inset:auto -11% 0 auto;width:132%;height:59vw;max-height:64%}
+ .maincopy{top:calc(var(--head) + 58px);transform:none;width:76vw}
+ .desc{max-width:26em}.timeline{width:36vw}
+ #title{font-size:9.5vw}body[data-track="2"] #title{font-size:8.25vw}
+ .catalog{--tray:clamp(122px,16svh,188px)}
+}
+@media(max-width:760px){
+ .brand p:after{content:" · Алматы"}
+ .landscape{right:-16%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-track="0">
+<main>
+<section class="stage" aria-label="Проигрыватель">
+<header>
+<div class="brand">
+<svg viewBox="0 0 62 48" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="square" stroke-width="4.7" d="M4 23v6 M13 16v15 M22 7v32 M31 18v16 M40 11v29 M49 20v11 M58 23v4"/></svg>
+<div><h1>Арман Керей</h1><p>Саунд-дизайнер</p></div>
+</div>
+<div class="place"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 4v6l4 2"/></svg>Алматы<span id="localtime"></span></div>
+<nav aria-label="Об авторе и контакты">
+<button id="about">Об авторе</button>
+<button id="contact">Связаться<svg fill="none" viewBox="0 0 16 16" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path d="M2 14 14 2M2 2h12v12"/></svg></button>
+</nav>
+</header>
+<div class="landscape" aria-hidden="true">
+<img id="scene" alt="">
+<div class="alpine"><svg viewBox="0 0 1500 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#142e41" fill="none">
+ <path stroke-width="2.7" d="M333 650L735 412 1510 13"/>
+ <path stroke-width="1.55" d="M332 646L733 408 1510 9"/>
+ <path stroke-width="1.9" d="M400 656L753 425 1514 24"/>
+</g>
+<g fill="#16374d" transform="translate(728 419)">
+ <path d="M7-2L20-4 34 129-4 129Z"/>
+ <path d="M0 65L30 63 32 68 0 69ZM-9 13L-12-5 41-7 40 12 27 14 25 2 3 4 3 13Z"/>
+ <path d="M-29 6L22-20 29-13-21 12ZM5 15L57-12 63-4 12 22Z"/>
+ <path d="M-11-4L-7-24 26-26 26-8 22-7 22-21-3-19-5-5Z"/>
+ <path stroke="#16374d" stroke-width="2" fill="none" d="M-9-7L-4-27 20-28 31-4M-10-17L21-17M-10-11L21-11M-23 8L11 24 50-5"/>
+ <path d="M6 22L-5 104 0 104 10 22ZM16 20L26 101 36 100 20 20Z"/>
+</g>
+</svg>
+
+<div class="ride small" id="return"><svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 -25 220 263">
+<g fill="none" stroke="#102636" stroke-linejoin="round">
+ <path stroke-width="8" d="M110 7V42Q110 53 94 59L72 68 72 85"/>
+ <path stroke-width="3" d="M116 13V42Q115 56 100 62L80 71 80 85M92 57L98 65M89 60L94 67"/>
+ <path stroke-width="10" d="M65 92V79L145 76 145 85"/>
+ <path stroke-width="6" d="M47 88V76L102 75M51 85L66 78"/>
+ <path stroke-width="5" d="M81 23L147 -12M101 13L113 26 131 -2"/>
+</g>
+<g fill="#102636"><path d="M76 26L80 15 147 -19 153 -9 113 10Z"/>
+ <circle cx="87" cy="17" r="7"/><circle cx="103" cy="9" r="6"/><circle cx="129" cy="-5" r="7"/><circle cx="143" cy="-13" r="7"/>
+ <path d="M24 193L40 221Q50 229 104 229L169 223 195 205Z"/>
+</g>
+<path fill="#a12818" d="M10 105Q11 90 30 87L151 78Q194 78 199 96Q209 118 211 156Q211 193 195 209Q187 218 165 220L59 225Q22 222 14 206Q3 183 4 143Z"/>
+<path fill="#f54821" d="M8 106Q8 91 25 87L137 79Q148 78 154 90L159 114 157 194Q155 217 134 222L62 225Q26 222 14 206Q3 183 4 143Z"/>
+<path fill="#ff6c3e" d="M9 102Q9 91 26 87L146 79Q157 83 154 88L23 98 6 119Z"/>
+<path fill="#162d3c" d="M13 114Q16 103 25 102L133 94Q145 93 147 101Q155 127 150 169L11 175Q6 153 13 114Z"/>
+<path fill="#0c2434" d="M163 96L189 97Q198 98 201 118L206 153 204 170 163 168Q167 124 163 96Z"/>
+<path fill="#85afb9" d="M18 115Q20 108 25 107L41 106 37 165 15 167Q11 144 18 115M48 106L85 104 84 163 44 165Z"/>
+<path fill="#508296" d="M90 103L127 100 133 126 133 161 90 163Z"/>
+<path fill="#305768" d="M168 102L187 103Q194 104 197 122L200 155 169 156Z"/>
+<path fill="#21475a" d="M15 146L29 138 35 142 37 139 37 165 15 167ZM44 139L52 136 61 132 74 144 84 149 84 163 44 165ZM90 141L113 135 133 140 133 161 90 163Z"/>
+<path fill="#e6f0e4" opacity=".71" d="M49 106L72 105 45 145ZM78 105L81 104 51 150ZM99 103L106 102 91 126 90 119ZM21 112L37 108 15 138Z"/>
+<g fill="#102839">
+ <circle cx="66" cy="139" r="6"/><path d="M58 165L59 150Q66 139 73 151L76 165Z"/>
+ <circle cx="114" cy="140" r="6.5"/><path d="M103 162L106 149Q115 141 123 151L127 163Z"/>
+ <path d="M90 104L90 165 87 165 87 104ZM169 148L190 140 202 150 201 160 170 160Z"/>
+</g>
+<path fill="#c0311b" d="M5 181L155 175 146 205Q128 219 113 219L56 221Q25 220 13 201Z"/>
+<path fill="#ef431d" d="M13 180L143 176Q144 201 129 214L61 218Q19 212 13 180Z"/>
+<path fill="none" stroke="#722d26" stroke-width="1.9" d="M43 104Q35 146 40 180L43 207Q46 215 55 215L122 212Q133 211 135 193L136 174 133 99M87 158L88 213"/>
+<path fill="#f7e7c7" d="M56 200L63 188 69 194 76 184 85 199 80 199 76 192 70 200 64 194 61 200Z"/>
+<g stroke="#59271d" stroke-width="2.5"><path d="M173 185L190 185M172 190L189 190M171 195L188 195"/></g>
+<path stroke="#f8a572" stroke-width="1.7" d="M19 178L138 173"/>
+</svg>
+</div><div class="ride" id="up"><svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 -25 220 263">
+<g fill="none" stroke="#102636" stroke-linejoin="round">
+ <path stroke-width="8" d="M110 7V42Q110 53 94 59L72 68 72 85"/>
+ <path stroke-width="3" d="M116 13V42Q115 56 100 62L80 71 80 85M92 57L98 65M89 60L94 67"/>
+ <path stroke-width="10" d="M65 92V79L145 76 145 85"/>
+ <path stroke-width="6" d="M47 88V76L102 75M51 85L66 78"/>
+ <path stroke-width="5" d="M81 23L147 -12M101 13L113 26 131 -2"/>
+</g>
+<g fill="#102636"><path d="M76 26L80 15 147 -19 153 -9 113 10Z"/>
+ <circle cx="87" cy="17" r="7"/><circle cx="103" cy="9" r="6"/><circle cx="129" cy="-5" r="7"/><circle cx="143" cy="-13" r="7"/>
+ <path d="M24 193L40 221Q50 229 104 229L169 223 195 205Z"/>
+</g>
+<path fill="#a12818" d="M10 105Q11 90 30 87L151 78Q194 78 199 96Q209 118 211 156Q211 193 195 209Q187 218 165 220L59 225Q22 222 14 206Q3 183 4 143Z"/>
+<path fill="#f54821" d="M8 106Q8 91 25 87L137 79Q148 78 154 90L159 114 157 194Q155 217 134 222L62 225Q26 222 14 206Q3 183 4 143Z"/>
+<path fill="#ff6c3e" d="M9 102Q9 91 26 87L146 79Q157 83 154 88L23 98 6 119Z"/>
+<path fill="#162d3c" d="M13 114Q16 103 25 102L133 94Q145 93 147 101Q155 127 150 169L11 175Q6 153 13 114Z"/>
+<path fill="#0c2434" d="M163 96L189 97Q198 98 201 118L206 153 204 170 163 168Q167 124 163 96Z"/>
+<path fill="#85afb9" d="M18 115Q20 108 25 107L41 106 37 165 15 167Q11 144 18 115M48 106L85 104 84 163 44 165Z"/>
+<path fill="#508296" d="M90 103L127 100 133 126 133 161 90 163Z"/>
+<path fill="#305768" d="M168 102L187 103Q194 104 197 122L200 155 169 156Z"/>
+<path fill="#21475a" d="M15 146L29 138 35 142 37 139 37 165 15 167ZM44 139L52 136 61 132 74 144 84 149 84 163 44 165ZM90 141L113 135 133 140 133 161 90 163Z"/>
+<path fill="#e6f0e4" opacity=".71" d="M49 106L72 105 45 145ZM78 105L81 104 51 150ZM99 103L106 102 91 126 90 119ZM21 112L37 108 15 138Z"/>
+<g fill="#102839">
+ <circle cx="66" cy="139" r="6"/><path d="M58 165L59 150Q66 139 73 151L76 165Z"/>
+ <circle cx="114" cy="140" r="6.5"/><path d="M103 162L106 149Q115 141 123 151L127 163Z"/>
+ <path d="M90 104L90 165 87 165 87 104ZM169 148L190 140 202 150 201 160 170 160Z"/>
+</g>
+<path fill="#c0311b" d="M5 181L155 175 146 205Q128 219 113 219L56 221Q25 220 13 201Z"/>
+<path fill="#ef431d" d="M13 180L143 176Q144 201 129 214L61 218Q19 212 13 180Z"/>
+<path fill="none" stroke="#722d26" stroke-width="1.9" d="M43 104Q35 146 40 180L43 207Q46 215 55 215L122 212Q133 211 135 193L136 174 133 99M87 158L88 213"/>
+<path fill="#f7e7c7" d="M56 200L63 188 69 194 76 184 85 199 80 199 76 192 70 200 64 194 61 200Z"/>
+<g stroke="#59271d" stroke-width="2.5"><path d="M173 185L190 185M172 190L189 190M171 195L188 195"/></g>
+<path stroke="#f8a572" stroke-width="1.7" d="M19 178L138 173"/>
+</svg>
+</div>
+</div>
+<svg class="birds" viewBox="0 0 1500 600" preserveAspectRatio="none">
+<g id="flock" fill="none" stroke="#17373c" stroke-width="3.3">
+<path d="M885 146q13-1 18 7q4-12 18-14M918 169q9 0 14 5q4-8 13-10M948 191q9 0 13 4q5-8 11-8M866 196q12-1 18 4q3-8 14-9M990 162q10 0 14 5q4-10 15-11"/>
+</g></svg>
+<svg class="mast" viewBox="0 0 1500 600" preserveAspectRatio="none">
+<g transform="translate(1073 128)">
+<g fill="#0b2036"><path d="M-7 107h14l6 291h-26ZM-17 100h34l-4 33h-26Z"/><path d="M-4 101L-3 46H3L4 101Z"/></g>
+<g stroke="#f8a370" stroke-width="3"><path d="M0 0V72M-16 106h32M-16 114h32M-14 127h28M-11 143h22M-8 172h16M-8 187h16"/></g>
+<g stroke="#fbcb7d" fill="none" opacity=".75" id="waves"><circle r="20"/><circle r="39"/><circle r="60"/></g><circle r="4" fill="#ff7954"/>
+</g></svg>
+</div>
+<div class="maincopy">
+<p class="kind"><b id="number"></b><i aria-hidden="true"></i><span id="genre"></span></p>
+<h2 id="title" aria-live="polite"></h2>
+<p class="desc" id="description"></p>
+<div class="player">
+<button class="listen" id="play" aria-label="Воспроизвести"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="on" d="M6 3Q6 1 8 2L22 11Q23 12 22 13L8 22Q6 23 6 21Z"/><path class="off" d="M5 3h5v18H5ZM14 3h5v18h-5Z"/></svg></button>
+<div class="timeline">
+<div class="slider">
+<svg viewBox="0 0 384 70" preserveAspectRatio="none" aria-hidden="true"><path class="wave-a"/><path class="wave-b"/></svg>
+<input id="seek" aria-label="Позиция воспроизведения" type="range" min="0" value="0" max="21" step=".01">
+</div>
+<div class="time"><span id="clock">0:00</span><span id="length"></span></div>
+</div>
+<button class="mute" id="mute" aria-label="Выключить звук" aria-pressed="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M11 4 5.5 9H2v6h3.5l5.5 5Z"/><path class="sound" d="M15 8q4 4 0 8M18 5q7 7 0 14"/><path class="silent" d="m16 9 6 6m-6 0 6-6"/>
+</svg>
+</button>
+</div>
+<p id="notice" role="status" hidden></p>
+</div>
+<div class="grain"></div>
+</section>
+<section class="catalog" aria-label="Все работы"><button class="item"><span class="cover cover0" aria-hidden="true"><svg preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 -25 220 263">
+<g fill="none" stroke="#102636" stroke-linejoin="round">
+ <path stroke-width="8" d="M110 7V42Q110 53 94 59L72 68 72 85"/>
+ <path stroke-width="3" d="M116 13V42Q115 56 100 62L80 71 80 85M92 57L98 65M89 60L94 67"/>
+ <path stroke-width="10" d="M65 92V79L145 76 145 85"/>
+ <path stroke-width="6" d="M47 88V76L102 75M51 85L66 78"/>
+ <path stroke-width="5" d="M81 23L147 -12M101 13L113 26 131 -2"/>
+</g>
+<g fill="#102636"><path d="M76 26L80 15 147 -19 153 -9 113 10Z"/>
+ <circle cx="87" cy="17" r="7"/><circle cx="103" cy="9" r="6"/><circle cx="129" cy="-5" r="7"/><circle cx="143" cy="-13" r="7"/>
+ <path d="M24 193L40 221Q50 229 104 229L169 223 195 205Z"/>
+</g>
+<path fill="#a12818" d="M10 105Q11 90 30 87L151 78Q194 78 199 96Q209 118 211 156Q211 193 195 209Q187 218 165 220L59 225Q22 222 14 206Q3 183 4 143Z"/>
+<path fill="#f54821" d="M8 106Q8 91 25 87L137 79Q148 78 154 90L159 114 157 194Q155 217 134 222L62 225Q26 222 14 206Q3 183 4 143Z"/>
+<path fill="#ff6c3e" d="M9 102Q9 91 26 87L146 79Q157 83 154 88L23 98 6 119Z"/>
+<path fill="#162d3c" d="M13 114Q16 103 25 102L133 94Q145 93 147 101Q155 127 150 169L11 175Q6 153 13 114Z"/>
+<path fill="#0c2434" d="M163 96L189 97Q198 98 201 118L206 153 204 170 163 168Q167 124 163 96Z"/>
+<path fill="#85afb9" d="M18 115Q20 108 25 107L41 106 37 165 15 167Q11 144 18 115M48 106L85 104 84 163 44 165Z"/>
+<path fill="#508296" d="M90 103L127 100 133 126 133 161 90 163Z"/>
+<path fill="#305768" d="M168 102L187 103Q194 104 197 122L200 155 169 156Z"/>
+<path fill="#21475a" d="M15 146L29 138 35 142 37 139 37 165 15 167ZM44 139L52 136 61 132 74 144 84 149 84 163 44 165ZM90 141L113 135 133 140 133 161 90 163Z"/>
+<path fill="#e6f0e4" opacity=".71" d="M49 106L72 105 45 145ZM78 105L81 104 51 150ZM99 103L106 102 91 126 90 119ZM21 112L37 108 15 138Z"/>
+<g fill="#102839">
+ <circle cx="66" cy="139" r="6"/><path d="M58 165L59 150Q66 139 73 151L76 165Z"/>
+ <circle cx="114" cy="140" r="6.5"/><path d="M103 162L106 149Q115 141 123 151L127 163Z"/>
+ <path d="M90 104L90 165 87 165 87 104ZM169 148L190 140 202 150 201 160 170 160Z"/>
+</g>
+<path fill="#c0311b" d="M5 181L155 175 146 205Q128 219 113 219L56 221Q25 220 13 201Z"/>
+<path fill="#ef431d" d="M13 180L143 176Q144 201 129 214L61 218Q19 212 13 180Z"/>
+<path fill="none" stroke="#722d26" stroke-width="1.9" d="M43 104Q35 146 40 180L43 207Q46 215 55 215L122 212Q133 211 135 193L136 174 133 99M87 158L88 213"/>
+<path fill="#f7e7c7" d="M56 200L63 188 69 194 76 184 85 199 80 199 76 192 70 200 64 194 61 200Z"/>
+<g stroke="#59271d" stroke-width="2.5"><path d="M173 185L190 185M172 190L189 190M171 195L188 195"/></g>
+<path stroke="#f8a572" stroke-width="1.7" d="M19 178L138 173"/>
+</svg>
+</span><span class="trackname"><strong>Над Медеу</strong><small>Звуковой пейзаж</small></span><span class="total"><time>0:21</time><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="on" d="M6 3Q6 1 8 2L22 11Q23 12 22 13L8 22Q6 23 6 21Z"/><path class="off" d="M5 3h5v18H5ZM14 3h5v18h-5Z"/></svg></span></button><button class="item"><span class="cover cover1" aria-hidden="true"></span><span class="trackname"><strong>Синий час</strong><small>Музыка к фильму</small></span><span class="total"><time>0:24</time><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="on" d="M6 3Q6 1 8 2L22 11Q23 12 22 13L8 22Q6 23 6 21Z"/><path class="off" d="M5 3h5v18H5ZM14 3h5v18h-5Z"/></svg></span></button><button class="item"><span class="cover cover2" aria-hidden="true"></span><span class="trackname"><strong>Огни Алматы</strong><small>Заставка для радио</small></span><span class="total"><time>0:16</time><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="on" d="M6 3Q6 1 8 2L22 11Q23 12 22 13L8 22Q6 23 6 21Z"/><path class="off" d="M5 3h5v18H5ZM14 3h5v18h-5Z"/></svg></span></button></section>
+</main>
+<dialog id="bio" aria-labelledby="intro">
+<button id="close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
+<p class="kind">Саунд-дизайнер <i></i> Алматы</p>
+<h2 id="intro">Арман Керей</h2>
+<p>Пишу музыку для короткого метра, озвучиваю анимацию и собираю звуковые пейзажи на синтезаторе. Для этой серии я выбрал три момента одного дня в Алматы.</p>
+<div class="mail"><a href="mailto:arman@kerey.example">arman@kerey.example</a>
+<button id="copy" aria-label="Скопировать адрес почты"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 8h12v13H8zM4 15V3h12"/></svg></button>
+</div>
+<p id="copied" class="hint" role="status" hidden></p>
+<p class="hint">Это портфолио вымышленного автора. Адрес указан для примера.</p>
+</dialog>
+<audio id="audio" preload="auto"></audio>
+<script>
+const tracks=[{"name":"Над Медеу","genre":"Звуковой пейзаж","desc":"Ветер в ущелье, гул троса и звон колокольчика на верхней станции.","duration":21,"wave":[51,106,107,99,92,86,94,103,109,120,131,131,133,127,115,105,88,89,94,90,88,83,79,82,83,87,89,79,70,71,65,72,80,92,97,107,109,117,115,110,112,103,104,104,102,104,98,106,108,119,116,122,113,102,81,71,70,69,80,86,101,99,104,104,114,119,117,125,127,133,141,153,169,190,192,198,204,195,184,182,179,187,180,191,184,182,188,174,167,156,141,134,121,113,105,103,99,113,124,124,131,115,108,101,95,95,97,103,115,119,119,125,125,121,121,117,113,96,89,92,84,86,93,100,110,99,96,87,81,78,88,98,114,128,139,149,157,160,163,163,152,150,139,124,120,114,114,126,127,141,133,125,109,86,87,83,79,76,81,82,88,93,90,83,90,88,81,82,74,74,79,96,109,122,123,126,121,111,97,93,85,79,75,75,63,57,46,37,28,20,11,4],"audio":"media/track-1.mp3","pic":"media/landscape-1.webp"},{"name":"Синий час","genre":"Музыка к фильму","desc":"Мелодия на электропиано тонет в мягком хоре синтезаторов.","duration":24,"wave":[4,109,130,125,129,136,124,117,107,102,109,100,106,109,114,113,106,116,124,147,134,136,128,126,131,125,117,104,97,111,129,120,112,121,121,115,109,139,139,147,159,141,142,130,106,102,100,99,91,89,95,103,103,103,109,104,103,109,125,138,129,134,136,136,126,122,128,118,92,82,82,78,79,127,145,150,154,149,143,132,132,130,115,113,109,113,118,121,119,122,129,125,124,113,105,107,115,108,101,117,132,140,144,140,126,110,94,93,86,116,131,143,135,127,115,104,95,85,72,64,67,68,70,87,89,92,84,85,90,97,108,107,95,113,130,129,129,111,100,87,82,88,108,102,91,135,151,146,149,135,128,114,110,110,113,104,109,111,112,115,108,125,128,135,129,125,114,122,130,114,96,86,73,76,80,77,74,69,64,64,56,39,32,28,22,15,11,8,5,3,2,1],"audio":"media/track-2.mp3","pic":"media/landscape-2.webp"},{"name":"Огни Алматы","genre":"Заставка для радио","desc":"Пульс ночного проспекта и четыре ноты позывных над городом.","duration":16,"wave":[0,1,3,6,10,16,22,26,183,106,74,119,87,45,196,117,70,101,71,39,163,117,100,82,59,42,212,178,119,81,52,36,190,131,81,121,90,44,174,151,112,81,57,46,193,188,128,109,77,47,104,94,73,57,42,29,190,117,86,125,92,50,201,130,79,105,74,42,168,124,105,86,61,46,213,179,120,82,51,36,160,157,109,96,65,41,195,145,102,85,55,46,169,128,106,90,63,46,198,116,74,104,74,40,186,113,80,122,89,47,202,128,80,105,74,43,172,129,107,86,62,47,109,108,93,71,53,21,191,127,81,125,90,45,176,151,114,82,55,45,62,59,46,37,29,25,19,76,114,125,139,141,152,156,174,167,155,151,146,144,146,158,163,180,182,170,161,154,137,140,129,128,115,95,83,65,51,37,28,22,15,11,7,6,4,3,2,2,1,0,0,0],"audio":"media/track-3.mp3","pic":"media/landscape-3.webp"}]
+tracks.forEach((tr,i)=>document.documentElement.style.setProperty("--scene"+i,"url("+tr.pic+")"))
+const get=id=>document.getElementById(id)
+const body=document.body,player=get('audio'),slider=get('seek'),buttons=[...document.querySelectorAll('.item')]
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+const position=(el,x,y)=>{el.style.left=x*100+'%';el.style.top=y*100+'%'}
+let current=0,frame=0
+function update(){
+ const t=player.currentTime||0,d=tracks[current].duration,p=Math.min(1,t/d)
+ slider.value=t
+ slider.setAttribute('aria-valuetext',stamp(t)+' из '+stamp(d))
+ get('clock').textContent=stamp(t)
+ slider.parentNode.style.setProperty('--meter',p*100+'%')
+ const m=reduced.matches?0:p
+ if(current===0){
+   let a=.752+(innerWidth<=760?.080:.135)*m,b=.581-.070*m
+   position(get('up'),a,(412-(a*1500-735)*399/775)/600)
+   position(get('return'),b,(425-(b*1500-753)*401/761)/600)
+ }else if(current===1)get('flock').setAttribute('transform','translate('+m*202+' '+(-m*53)+')')
+ else get('waves').setAttribute('transform','scale('+(1+.25*Math.sin(4*Math.PI*t)*(reduced.matches?0:1))+')')
+}
+function loop(){
+ update()
+ if(!player.paused&&!player.ended&&!reduced.matches)frame=requestAnimationFrame(loop)
+}
+function reflect(){
+ const playing=!player.paused&&!player.ended
+ body.dataset.playing=playing?'yes':'no'
+ const label=(isCurrent)=>isCurrent&&playing?'Пауза — ':'Слушать — '
+ get('play').setAttribute('aria-label',label(true)+tracks[current].name)
+ buttons.forEach((b,i)=>b.setAttribute('aria-label',label(i===current)+tracks[i].name+', '+tracks[i].duration+' с'))
+ cancelAnimationFrame(frame);loop()
+}
+function select(index){
+ player.pause()
+ current=index
+ let tr=tracks[index]
+ body.dataset.track=index
+ player.src=tr.audio
+ get('scene').src=tr.pic
+ get('title').textContent=tr.name
+ get('number').textContent='0'+(index+1)+' / 03'
+ get('genre').textContent=tr.genre
+ get('description').textContent=tr.desc
+ get('length').textContent=stamp(tr.duration)
+ slider.max=tr.duration
+ buttons.forEach((el,i)=>el.setAttribute('aria-current',index===i?'true':'false'))
+ const wave=tr.wave,limit=Math.max(...wave)
+ let path=''
+ for(let j=0;j<wave.length;j+=2){
+  const h=4+Math.round((((wave[j]+wave[j+1])*.5)/limit)**1.47*64)
+  path+='M'+j*2+' '+(35-h*.5)+'h2.45v'+h+'h-2.45Z'
+ }
+ document.querySelectorAll('.slider path').forEach(el=>el.setAttribute('d',path))
+ reflect()
+}
+async function toggle(){
+ get('notice').hidden=true
+ if(!player.paused){player.pause();return}
+ if(player.ended)player.currentTime=0
+ try{await player.play()}catch(err){
+    if(err.name!=='AbortError'){get('notice').textContent='Не удалось включить звук. Попробуйте другой браузер.';get('notice').hidden=false}
+ }
+}
+for(const ev of ['play','pause','ended'])player.addEventListener(ev,reflect)
+for(const ev of ['seeked','loadedmetadata','timeupdate'])player.addEventListener(ev,update)
+get('play').onclick=toggle
+buttons.forEach((b,i)=>b.onclick=()=>{if(current!==i)select(i);toggle()})
+get('mute').onclick=()=>{
+ player.muted=!player.muted
+ get('mute').setAttribute('aria-pressed',String(player.muted))
+ get('mute').setAttribute('aria-label',player.muted?'Включить звук':'Выключить звук')
+}
+slider.oninput=()=>{player.currentTime=Number(slider.value);update()}
+slider.onkeydown=ev=>{
+ if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(ev.key))return
+ ev.preventDefault()
+ const delta=ev.key==='ArrowLeft'||ev.key==='ArrowDown'?-1:1
+ player.currentTime=Math.max(0,Math.min(Number(slider.max),player.currentTime+delta))
+ update()
+}
+document.addEventListener('keydown',ev=>{
+ if(ev.code==='Space'&&!ev.repeat&&!get('bio').open&&(ev.target===document.body||ev.target===slider)){ev.preventDefault();toggle()}
+})
+function openBio(contact){
+ get('intro').textContent=contact?'Связаться со мной':'Арман Керей'
+ get('copied').hidden=true;get('bio').showModal()
+}
+get('about').onclick=()=>openBio(false)
+get('contact').onclick=()=>openBio(true)
+get('close').onclick=()=>get('bio').close()
+get('bio').onclick=e=>{if(e.target===get('bio')&&!document.elementFromPoint(e.clientX,e.clientY)?.closest('dialog *')){
+ const r=get('bio').getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)get('bio').close()
+}}
+get('copy').onclick=async()=>{
+ const addr=document.querySelector('.mail a')
+ try{await navigator.clipboard.writeText(addr.textContent);get('copied').textContent='Адрес скопирован'}
+ catch{const range=document.createRange();range.selectNodeContents(addr);window.getSelection().removeAllRanges();window.getSelection().addRange(range);get('copied').textContent='Адрес выделен. Скопируйте его вручную.'}
+ get('copied').hidden=false
+}
+const format=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Almaty'})
+function local(){get('localtime').textContent=format.format(new Date())}
+local();setInterval(local,15000)
+addEventListener("resize",update);reduced.addEventListener("change",reflect)
+select(0)
+</script>
+</body>
+</html>
