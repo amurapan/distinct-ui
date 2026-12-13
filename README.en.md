@@ -4,7 +4,7 @@
 
 **Invents expressive interface concepts and turns one into a working product.**
 
-[Install](#installation) · [Explore demos](#demos) · [How to use](#how-to-use) · [Русский](README.md)
+[Install](#installation) · [Explore demos](#demos) · [How to use](#how-to-use)
 
 [![Latest release](https://img.shields.io/github/v/release/amurapan/distinct-ui?label=release&color=4d55d9)](https://github.com/amurapan/distinct-ui/releases/latest)
 [![Open demos](https://img.shields.io/badge/demo-Vercel-black?logo=vercel)](https://distinct-ui.vercel.app/)

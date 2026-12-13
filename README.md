@@ -2,76 +2,76 @@
 
 # Distinct UI
 
-**Придумывает выразительные идеи для интерфейсов и превращает их в работающий продукт.**
+**Invents expressive interface concepts and turns one into a working product.**
 
-[Установить](#установка) · [Посмотреть демо](#демо) · [Как пользоваться](#как-пользоваться) · [English](README.en.md)
+[Install](#installation) · [Explore demos](#demos) · [How to use](#how-to-use)
 
-[![Последний релиз](https://img.shields.io/github/v/release/amurapan/distinct-ui?label=release&color=4d55d9)](https://github.com/amurapan/distinct-ui/releases/latest)
-[![Открыть демо](https://img.shields.io/badge/demo-Vercel-black?logo=vercel)](https://distinct-ui.vercel.app/)
+[![Latest release](https://img.shields.io/github/v/release/amurapan/distinct-ui?label=release&color=4d55d9)](https://github.com/amurapan/distinct-ui/releases/latest)
+[![Open demos](https://img.shields.io/badge/demo-Vercel-black?logo=vercel)](https://distinct-ui.vercel.app/)
 [![Codex](https://img.shields.io/badge/Codex-supported-111111?logo=openai&logoColor=white)](https://developers.openai.com/codex/skills/)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-supported-d97757?logo=claude&logoColor=white)](https://code.claude.com/docs/en/skills)
 
 </div>
 
-## Демо
+## Demos
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://distinct-ui.vercel.app/sdvig/"><img src="previews/sdvig.jpg" alt="Открытка Сдвиг: снежный барс над Алматы в двух печатных цветах" width="100%"></a>
-<h3><a href="https://distinct-ui.vercel.app/sdvig/">Сдвиг · мастерская ризографии</a></h3>
-<p>Сдвинь слой краски, выбери цвет, переверни открытку и напиши послание. Готовую открытку можно сохранить в печатном PDF.</p>
+<a href="https://distinct-ui.vercel.app/sdvig/"><img src="previews/sdvig.jpg" alt="Sdvig postcard: a snow leopard over Almaty in two print colors" width="100%"></a>
+<h3><a href="https://distinct-ui.vercel.app/sdvig/">Sdvig · risograph studio</a></h3>
+<p>Shift an ink layer, choose its color, flip the card and write a note. Save the finished piece as a print-ready PDF.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://distinct-ui.vercel.app/sound/"><img src="previews/sound.jpg" alt="Кабинка канатной дороги движется над горами вместе с аудиозаписью" width="100%"></a>
-<h3><a href="https://distinct-ui.vercel.app/sound/">Три звука Алматы · портфолио</a></h3>
-<p>Запусти трек: кабинка движется по канатной дороге вместе с музыкой. У каждой записи свой нарисованный пейзаж.</p>
+<a href="https://distinct-ui.vercel.app/sound/"><img src="previews/sound.jpg" alt="A cable car moves over the mountains while the audio plays" width="100%"></a>
+<h3><a href="https://distinct-ui.vercel.app/sound/">Three Sounds of Almaty · portfolio</a></h3>
+<p>Play a track: its cable car moves through a mountain landscape. Each piece has a scene of its own.</p>
 </td>
 </tr>
 </table>
 
-## Установка
+## Installation
 
-Установи скилл для Codex и Claude Code одной командой из папки проекта:
+Install the skill for Codex and Claude Code with one command from your project directory:
 
 ```sh
 npx skills add amurapan/distinct-ui --skill distinct-ui --agent codex claude-code
 ```
 
-Чтобы установить только для одного агента, оставь его название после `--agent`. Нужные файлы появятся в проекте, демо устанавливать не нужно.
+For one agent, keep just its name after `--agent`. The command adds the skill files to your project. You do not need to install the demos.
 
 <details>
-<summary>Установить вручную</summary>
+<summary>Manual installation</summary>
 
-Скопируй папку [`skills/distinct-ui`](skills/distinct-ui) целиком в нужное место:
+Copy the entire [`skills/distinct-ui`](skills/distinct-ui) folder into either location:
 
 - Codex — `.agents/skills/distinct-ui/`
 - Claude Code — `.claude/skills/distinct-ui/`
 
 </details>
 
-## Как пользоваться
+## How to use
 
-В Codex вызови `$distinct-ui`. В Claude Code — `/distinct-ui`.
+Use `$distinct-ui` in Codex or `/distinct-ui` in Claude Code.
 
-Например, можно попросить разработать сайт с нуля:
+For example, ask it to build a site:
 
-> Сделай сайт мастерской, которая чинит плёночные камеры. Нужно показать фото ремонта до и после и помочь посетителю записаться. Придумай несколько разных идей, выбери одну и реализуй.
+> Build a website for a film camera repair shop. Show before-and-after repair photos and help visitors book a repair. Develop several distinct concepts, choose one and implement it.
 
-Или сначала попросить только идеи:
+Or ask for ideas only:
 
-> Предложи три концепции для моего портфолио. Опиши, что я увижу первым и что смогу сделать. Пока без кода.
+> Suggest three concepts for my portfolio. Describe the first thing I would see and what I could do. No code yet.
 
-Для каждой новой задачи скилл сначала изучает её ограничения, затем придумывает несколько разных направлений, выбирает подходящее и делает интерфейс. Где возможно, он запускает его в браузере и проверяет ключевое действие.
+For each new task, the skill reviews its requirements, develops distinct creative directions, selects one and builds the interface. When browser tools are available, it checks the main interaction.
 
-### Подстройка под свой вкус
+### Make it yours
 
-Покажи агенту примеры, которые тебе нравятся, и объясни почему. Для своих следующих проектов можешь сохранить предпочтения в `UI-PREFERENCES.md` в корне проекта. Например: «В расписании сразу показывай, когда свободны оба человека. В афише концерта сначала передай атмосферу площадки».
+Share examples you like and explain what works for you. You can save preferences for future projects in a `UI-PREFERENCES.md` file at your project root. For example, “Show me when both people are free in the schedule. Lead a concert page with the feeling of the venue.”
 
-## О проекте
+## About
 
-Обе демонстрации вымышлены. В открытке использована созданная ИИ иллюстрация. Портфолио саунд-дизайнера собрано в отдельном контексте; музыка сгенерирована для примера. Результаты работы скилла зависят от задания и доступных инструментов.
+Both demos are fictional. The postcard uses an AI-generated illustration. The sound portfolio was developed in a separate context, using music generated for the demo. Results depend on the prompt and the available tools.
 
-Исходники демо находятся в [`demos/`](demos/). Для локального просмотра запусти `npx serve demos` и открой `/sdvig/` или `/sound/`. Локальному серверу нужно поддерживать перемотку аудио через HTTP Range.
+The demo sources are in [`demos/`](demos/). To run them locally, use `npx serve demos` and open `/sdvig/` or `/sound/`. Your local server needs HTTP Range support for audio seeking.
 
-**Лицензия репозитория ещё не выбрана.** Шрифты Caveat, Onest и Unbounded поставляются со своими лицензиями в [`demos/sdvig/fonts/`](demos/sdvig/fonts/).
+**The repository license is yet to be chosen.** Caveat, Onest and Unbounded each have their own license in [`demos/sdvig/fonts/`](demos/sdvig/fonts/).
