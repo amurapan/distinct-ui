@@ -7,7 +7,7 @@
 [Install](#installation) · [Explore demos](#demos) · [How to use](#how-to-use)
 
 [![Latest release](https://img.shields.io/github/v/release/amurapan/distinct-ui?label=release&color=4d55d9)](https://github.com/amurapan/distinct-ui/releases/latest)
-[![Open demos](https://img.shields.io/badge/demo-Vercel-black?logo=vercel)](https://distinct-ui.vercel.app/)
+[![Open demos](https://img.shields.io/badge/demo-Vercel-black?logo=vercel)](https://distinct-ui.vercel.app/sdvig/?lang=en)
 [![Codex](https://img.shields.io/badge/Codex-supported-111111?logo=openai&logoColor=white)](https://developers.openai.com/codex/skills/)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-supported-d97757?logo=claude&logoColor=white)](https://code.claude.com/docs/en/skills)
 
@@ -18,13 +18,13 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://distinct-ui.vercel.app/sdvig/"><img src="previews/sdvig.jpg" alt="Sdvig postcard: a snow leopard over Almaty in two print colors" width="100%"></a>
-<h3><a href="https://distinct-ui.vercel.app/sdvig/">Sdvig · risograph studio</a></h3>
+<a href="https://distinct-ui.vercel.app/sdvig/?lang=en"><img src="previews/sdvig.jpg" alt="Sdvig postcard: a snow leopard over Almaty in two print colors" width="100%"></a>
+<h3><a href="https://distinct-ui.vercel.app/sdvig/?lang=en">Sdvig · risograph studio</a></h3>
 <p>Shift an ink layer, choose its color, flip the card and write a note. Save the finished piece as a print-ready PDF.</p>
 </td>
 <td width="50%" valign="top">
-<a href="https://distinct-ui.vercel.app/sound/"><img src="previews/sound.jpg" alt="A cable car moves over the mountains while the audio plays" width="100%"></a>
-<h3><a href="https://distinct-ui.vercel.app/sound/">Three Sounds of Almaty · portfolio</a></h3>
+<a href="https://distinct-ui.vercel.app/sound/?lang=en"><img src="previews/sound.jpg" alt="A cable car moves over the mountains while the audio plays" width="100%"></a>
+<h3><a href="https://distinct-ui.vercel.app/sound/?lang=en">Three Sounds of Almaty · portfolio</a></h3>
 <p>Play a track: its cable car moves through a mountain landscape. Each piece has a scene of its own.</p>
 </td>
 </tr>

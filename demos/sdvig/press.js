@@ -1,12 +1,14 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const root=document.documentElement;
+const english=window.sdvigEnglish===true;
+const say=(ru,en)=>english?en:ru;
 const all=(selector,fn)=>document.querySelectorAll(selector).forEach(fn);
 const W=1536,H=1024;
 const front=$('front'),back=$('reverse');
 const inks=[
- ['Ультрамарин','#172bbd'],['Изумруд','#00805a'],['Фиалка','#7940af'],
- ['Киноварь','#ff4522'],['Малина','#ea246a'],['Янтарь','#ffb913'],['Уголь','#252629']
+ [say('Ультрамарин','Ultramarine'),'#172bbd'],[say('Изумруд','Emerald'),'#00805a'],[say('Фиалка','Violet'),'#7940af'],
+ [say('Киноварь','Vermilion'),'#ff4522'],[say('Малина','Magenta'),'#ea246a'],[say('Янтарь','Amber'),'#ffb913'],[say('Уголь','Charcoal'),'#252629']
 ];
 const inkOrder=[0,1,2,3,4,5,6],selected=[0,3],shown=[true,true];
 const pigment=n=>inks[selected[n]][1];
@@ -46,7 +48,7 @@ function updateTools(){
    root.style.setProperty('--script',({3:'#be361a',5:'#8a6100',4:'#b2164d'})[selected[0]]||pigment(0));
    $('choice'+n).textContent=inks[selected[n]][0];
    const eye=$('eye'+n);
-   eye.title=shown[n]?'Скрыть слой':'Показать слой';
+   eye.title=shown[n]?say('Скрыть слой','Hide ink'):say('Показать слой','Show ink');
    eye.setAttribute('aria-pressed',String(shown[n]));
    eye.querySelector('use').setAttribute('href',shown[n]?'#seen':'#unseen');
    $('ink'+n).classList.toggle('isOff',!shown[n]);
@@ -55,7 +57,7 @@ function updateTools(){
  $('hideNotice').hidden=shown.every(Boolean);
  $('shift').disabled=!shown[1];
  $('rule').classList.toggle('off',!shown[1]);
- $('hint').textContent=shown[1]?'Потяни за солнце прямо на открытке.':'Включи слой с солнцем, чтобы его сдвинуть.';
+ $('hint').textContent=shown[1]?say('Потяни за солнце прямо на открытке.','Drag the sun on the postcard.'):say('Включи слой с солнцем, чтобы его сдвинуть.','Show the sun layer to move it.');
  front.style.cursor=shown[1]?'':'default';
 }
 /* The red and blue primaries in the source encode the two independent ink masks.
@@ -101,12 +103,12 @@ function setShift(x,y){
  dx=limit(x);dy=limit(y);
  const f=n=>String(n).replace('.',',').replace('-','−');
  $('shift').value=String(dx);
- $('amount').textContent=dy?'X '+f(dx)+' · Y '+f(dy)+' мм':f(dx)+' мм';
- $('shift').setAttribute('aria-valuetext',f(dx)+' мм');
+ $('amount').textContent=dy?'X '+f(dx)+' · Y '+f(dy)+(english?' mm':' мм'):f(dx)+(english?' mm':' мм');
+ $('shift').setAttribute('aria-valuetext',f(dx)+(english?' mm':' мм'));
  if(!drawing)drawing=requestAnimationFrame(render);
 }
 $('shift').oninput=e=>setShift(Number(e.target.value),dy);
-$('reset').onclick=()=>{setShift(0,0);status('Слои совмещены')};
+$('reset').onclick=()=>{setShift(0,0);status(say('Слои совмещены','Inks aligned'))};
 let drag=null;
 front.onpointerdown=e=>{
  if(e.button!==0||!shown[1]||reverse||drag)return;
@@ -133,9 +135,9 @@ function turn(){
  front.tabIndex=reverse?-1:0;front.setAttribute('aria-hidden',String(reverse));
  back.setAttribute('aria-hidden',String(!reverse));
  $('inks').hidden=reverse;$('writing').hidden=!reverse;
- $('go').querySelector('span').textContent=reverse?'К выбору красок':'Подписать открытку';
- $('flip').querySelector('span').textContent=reverse?'На лицевую сторону':'Перевернуть';
- status(reverse?'Оборот открытки':'Лицевая сторона');
+ $('go').querySelector('span').textContent=reverse?say('К выбору красок','Choose inks'):say('Подписать открытку','Write a message');
+ $('flip').querySelector('span').textContent=reverse?say('На лицевую сторону','Front side'):say('Перевернуть','Flip over');
+ status(reverse?say('Оборот открытки','Postcard back'):say('Лицевая сторона','Postcard front'));
 }
 $('flip').onclick=turn;
 $('go').onclick=()=>{
@@ -146,8 +148,8 @@ $('message').oninput=e=>{
  const t=e.target;
  if(t.value.split('\n').length>9){
    t.value=t.value.split('\n').slice(0,9).join('\n')+' '+t.value.split('\n').slice(9).join(' ');
-   $('writeHint').textContent='На открытке помещается до девяти абзацев. Остальные строки соединены пробелом.';
- }else $('writeHint').textContent='Подпись останется в этом окне и в файле, который ты сохранишь.';
+   $('writeHint').textContent=say('На открытке помещается до девяти абзацев. Остальные строки соединены пробелом.','Up to nine paragraphs fit on the postcard. Extra lines are joined.');
+ }else $('writeHint').textContent=say('Подпись останется в этом окне и в файле, который ты сохранишь.','Your message stays here and in the file you save.');
  inscription();
 };
 $('name').oninput=inscription;
@@ -162,14 +164,14 @@ all('dialog',d=>d.addEventListener('click',e=>{
 }));
 async function download(kind){
  $('pdf').disabled=$('png').disabled=true;
- $('notice').textContent='Подготовка файла…';
+ $('notice').textContent=say('Подготовка файла…','Preparing file…');
  try{
    render();inscription();
    const out=kind==='pdf'?await makePDF(front,back):await fileFromCanvas(front);
    deliver(out,'almaty-sdvig.'+kind);
-   $('notice').textContent='Файл готов.';
+   $('notice').textContent=say('Файл готов.','File ready.');
  }catch(error){
-   $('notice').textContent='Не удалось создать файл. Открой страницу в браузере и попробуй ещё раз.';
+   $('notice').textContent=say('Не удалось создать файл. Открой страницу в браузере и попробуй ещё раз.','Could not create the file. Open this page in a browser and try again.');
    console.error(error);
  }finally{$('pdf').disabled=$('png').disabled=false}
 }
@@ -183,10 +185,10 @@ async function setup(){
    splitArtwork(image);ready=true;render();
    $('loading').hidden=true;
    $('save').disabled=$('go').disabled=$('flip').disabled=false;
-   await Promise.all([document.fonts.load('510 45px "Caveat Variable"','Привет Алматы'),document.fonts.ready]);
+   await Promise.all([document.fonts.load('510 45px "Caveat Variable"',say('Привет Алматы','Hello Almaty')),document.fonts.ready]);
    if(reverse)inscription();
  }catch(err){
-   if(!ready)$('loading').textContent='Рисунок не загрузился. Обнови страницу.';
+   if(!ready)$('loading').textContent=say('Рисунок не загрузился. Обнови страницу.','The artwork did not load. Refresh the page.');
    console.error(err);
  }
 }

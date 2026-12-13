@@ -64,6 +64,7 @@ async function makePDF(front,back) {
 
 function backDesign(target,front,primary,accent,message,name){
   const c=target.getContext('2d');
+  const english=window.sdvigEnglish===true;
   const pen='#282b35',sheet='#fffdf3';
   const font=(size,weight=520,face='Onest')=>weight+' '+size+'px "'+face+' Variable",sans-serif';
   function line(x1,y1,x2,y2,color,width=2){
@@ -72,8 +73,8 @@ function backDesign(target,front,primary,accent,message,name){
   c.save();
   c.fillStyle=sheet;c.fillRect(0,0,1536,1024);
   c.fillStyle=accent;c.font=font(78,850,'Unbounded');
-  c.fillText('Алматы',85,148);
-  c.globalCompositeOperation='multiply';c.fillStyle=primary;c.fillText('Алматы',80,143);
+  c.fillText(english?'ALMATY':'Алматы',85,148);
+  c.globalCompositeOperation='multiply';c.fillStyle=primary;c.fillText(english?'ALMATY':'Алматы',80,143);
   c.globalCompositeOperation='source-over';
   line(836,201,836,868,'#929186',2);
   c.strokeStyle=pen;c.lineWidth=2;c.strokeRect(1194,60,276,208);
@@ -88,7 +89,7 @@ function backDesign(target,front,primary,accent,message,name){
     c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.stroke();
   }
   c.textAlign='center';c.textBaseline='middle';c.font=font(26,610);
-  const text='АЛМАТЫ  ✳  ALMATY  ✳  АЛМАТЫ  ✳  ALMATY  ✳  ';
+  const text=english?'ALMATY  ✳  ALMATY  ✳  ALMATY  ✳  ALMATY  ✳  ':'АЛМАТЫ  ✳  ALMATY  ✳  АЛМАТЫ  ✳  ALMATY  ✳  ';
   [...text].forEach((ch,i)=>{c.save();c.rotate(2*Math.PI*i/[...text].length);c.fillText(ch,0,-106);c.restore()});
   c.font=font(26,700);c.fillText(new Date().toLocaleDateString('ru-RU'),0,0);
   for(const y of [-27,27]){
@@ -99,7 +100,7 @@ function backDesign(target,front,primary,accent,message,name){
     c.bezierCurveTo(200,-10+i*18,237,50+i*18,308,17+i*18);c.stroke();
   }
   c.restore();
-  c.font=font(25,475);c.fillStyle='#53534e';c.fillText('Кому',919,490);
+  c.font=font(25,475);c.fillStyle='#53534e';c.fillText(english?'TO':'Кому',919,490);
   for(const y of [590,696,802])line(920,y,1454,y,'#86867d',2);
   c.fillStyle=pen;
   function linesFor(str,maxWidth){
@@ -127,7 +128,7 @@ function backDesign(target,front,primary,accent,message,name){
   write(name.trim(),923,503,522,80,68);
   write(message.trim(),82,228,685,620,70);
   c.font=font(22,540);c.fillStyle='#575650';
-  c.fillText('«Выше крыш»    /    Алматы',80,949);
-  c.fillStyle=primary;c.font=font(33,800,'Unbounded');c.textAlign='right';c.fillText('сдвиг',1450,953);
+  c.fillText(english?'“Above the rooftops”    /    ALMATY':'«Выше крыш»    /    Алматы',80,949);
+  c.fillStyle=primary;c.font=font(33,800,'Unbounded');c.textAlign='right';c.fillText(english?'SDVIG':'сдвиг',1450,953);
   c.restore();
 }

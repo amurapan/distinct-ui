@@ -326,7 +326,40 @@ dialog{padding:32px 24px}.mail{flex-wrap:wrap}
 </dialog>
 <audio id="audio" preload="auto"></audio>
 <script>
+const english=new URLSearchParams(location.search).get('lang')==='en';
+const say=(ru,en)=>english?en:ru;
 const tracks=[{"name":"Над Медеу","genre":"Звуковой пейзаж","desc":"Ветер в ущелье, гул троса и звон колокольчика на верхней станции.","duration":21,"wave":[51,106,107,99,92,86,94,103,109,120,131,131,133,127,115,105,88,89,94,90,88,83,79,82,83,87,89,79,70,71,65,72,80,92,97,107,109,117,115,110,112,103,104,104,102,104,98,106,108,119,116,122,113,102,81,71,70,69,80,86,101,99,104,104,114,119,117,125,127,133,141,153,169,190,192,198,204,195,184,182,179,187,180,191,184,182,188,174,167,156,141,134,121,113,105,103,99,113,124,124,131,115,108,101,95,95,97,103,115,119,119,125,125,121,121,117,113,96,89,92,84,86,93,100,110,99,96,87,81,78,88,98,114,128,139,149,157,160,163,163,152,150,139,124,120,114,114,126,127,141,133,125,109,86,87,83,79,76,81,82,88,93,90,83,90,88,81,82,74,74,79,96,109,122,123,126,121,111,97,93,85,79,75,75,63,57,46,37,28,20,11,4],"audio":"media/track-1.mp3","pic":"media/landscape-1.webp"},{"name":"Синий час","genre":"Музыка к фильму","desc":"Мелодия на электропиано тонет в мягком хоре синтезаторов.","duration":24,"wave":[4,109,130,125,129,136,124,117,107,102,109,100,106,109,114,113,106,116,124,147,134,136,128,126,131,125,117,104,97,111,129,120,112,121,121,115,109,139,139,147,159,141,142,130,106,102,100,99,91,89,95,103,103,103,109,104,103,109,125,138,129,134,136,136,126,122,128,118,92,82,82,78,79,127,145,150,154,149,143,132,132,130,115,113,109,113,118,121,119,122,129,125,124,113,105,107,115,108,101,117,132,140,144,140,126,110,94,93,86,116,131,143,135,127,115,104,95,85,72,64,67,68,70,87,89,92,84,85,90,97,108,107,95,113,130,129,129,111,100,87,82,88,108,102,91,135,151,146,149,135,128,114,110,110,113,104,109,111,112,115,108,125,128,135,129,125,114,122,130,114,96,86,73,76,80,77,74,69,64,64,56,39,32,28,22,15,11,8,5,3,2,1],"audio":"media/track-2.mp3","pic":"media/landscape-2.webp"},{"name":"Огни Алматы","genre":"Заставка для радио","desc":"Пульс ночного проспекта и четыре ноты позывных над городом.","duration":16,"wave":[0,1,3,6,10,16,22,26,183,106,74,119,87,45,196,117,70,101,71,39,163,117,100,82,59,42,212,178,119,81,52,36,190,131,81,121,90,44,174,151,112,81,57,46,193,188,128,109,77,47,104,94,73,57,42,29,190,117,86,125,92,50,201,130,79,105,74,42,168,124,105,86,61,46,213,179,120,82,51,36,160,157,109,96,65,41,195,145,102,85,55,46,169,128,106,90,63,46,198,116,74,104,74,40,186,113,80,122,89,47,202,128,80,105,74,43,172,129,107,86,62,47,109,108,93,71,53,21,191,127,81,125,90,45,176,151,114,82,55,45,62,59,46,37,29,25,19,76,114,125,139,141,152,156,174,167,155,151,146,144,146,158,163,180,182,170,161,154,137,140,129,128,115,95,83,65,51,37,28,22,15,11,7,6,4,3,2,2,1,0,0,0],"audio":"media/track-3.mp3","pic":"media/landscape-3.webp"}]
+if(english){
+ document.documentElement.lang='en';
+ document.title='Arman Kerei — sound designer in Almaty';
+ const translations=[
+  ['Above Medeu','Soundscape','Wind through the gorge, the cable hum and a bell at the upper station.'],
+  ['Blue Hour','Film score','An electric piano melody sinks into a soft choir of synthesizers.'],
+  ['Almaty Lights','Radio ident','The pulse of a night drive and four notes calling across the city.']
+ ];
+ tracks.forEach((t,i)=>{[t.name,t.genre,t.desc]=translations[i]});
+ const dict=new Map(Object.entries({
+  'Саунд-дизайнер':'Sound designer','Алматы':'ALMATY','Об авторе':'About','Связаться':'Contact',
+  'Проигрыватель':'Audio player','Все работы':'Selected work','Воспроизвести':'Play','Позиция воспроизведения':'Playback position',
+  'Выключить звук':'Mute','Включить звук':'Unmute','Закрыть':'Close','Скопировать адрес почты':'Copy email address',
+  'Пишу музыку для короткого метра, озвучиваю анимацию и собираю звуковые пейзажи на синтезаторе. Для этой серии я выбрал три момента одного дня в Алматы.':'I compose for short films, score animation and build soundscapes. This series follows three moments from one day in Almaty.',
+  'Это портфолио вымышленного автора. Адрес указан для примера.':'This is a fictional portfolio. The contact address is an example.',
+  'Арман Керей':'Arman Kerei','Связаться со мной':'Get in touch','Скопировано':'Copied',
+  'Над Медеу':'Above Medeu','Звуковой пейзаж':'Soundscape','Синий час':'Blue Hour','Музыка к фильму':'Film score','Огни Алматы':'Almaty Lights','Заставка для радио':'Radio ident',
+  'Не удалось включить звук. Попробуйте другой браузер.':'Could not play audio. Try another browser.',
+  'Адрес скопирован':'Email copied','Адрес выделен. Скопируйте его вручную.':'Email selected. Copy it manually.'
+ }));
+ function translate(n){
+  if(n.nodeType===Node.TEXT_NODE){const v=n.nodeValue.trim();if(dict.has(v))n.nodeValue=n.nodeValue.replace(v,dict.get(v));return}
+  if(n.nodeType!==Node.ELEMENT_NODE)return;
+  for(const a of ['aria-label','title']){const v=n.getAttribute(a);if(v&&dict.has(v))n.setAttribute(a,dict.get(v))}
+  n.childNodes.forEach(translate);
+ }
+ translate(document.body);
+ const obs=new MutationObserver(rs=>rs.forEach(r=>{if(r.type==='characterData')translate(r.target);r.addedNodes.forEach(translate)}));
+ obs.observe(document.body,{subtree:true,childList:true,characterData:true});
+}
+if(english)translate(document.body);
 tracks.forEach((tr,i)=>document.documentElement.style.setProperty("--scene"+i,"url("+tr.pic+")"))
 const get=id=>document.getElementById(id)
 const body=document.body,player=get('audio'),slider=get('seek'),buttons=[...document.querySelectorAll('.item')]
@@ -337,7 +370,7 @@ let current=0,frame=0
 function update(){
  const t=player.currentTime||0,d=tracks[current].duration,p=Math.min(1,t/d)
  slider.value=t
- slider.setAttribute('aria-valuetext',stamp(t)+' из '+stamp(d))
+ slider.setAttribute('aria-valuetext',stamp(t)+(english?' of ':' из ')+stamp(d))
  get('clock').textContent=stamp(t)
  slider.parentNode.style.setProperty('--meter',p*100+'%')
  const m=reduced.matches?0:p
@@ -355,9 +388,9 @@ function loop(){
 function reflect(){
  const playing=!player.paused&&!player.ended
  body.dataset.playing=playing?'yes':'no'
- const label=(isCurrent)=>isCurrent&&playing?'Пауза — ':'Слушать — '
+ const label=(isCurrent)=>isCurrent&&playing?say('Пауза — ','Pause — '):say('Слушать — ','Play — ')
  get('play').setAttribute('aria-label',label(true)+tracks[current].name)
- buttons.forEach((b,i)=>b.setAttribute('aria-label',label(i===current)+tracks[i].name+', '+tracks[i].duration+' с'))
+ buttons.forEach((b,i)=>b.setAttribute('aria-label',label(i===current)+tracks[i].name+', '+tracks[i].duration+say(' с',' sec')))
  cancelAnimationFrame(frame);loop()
 }
 function select(index){
@@ -388,7 +421,7 @@ async function toggle(){
  if(!player.paused){player.pause();return}
  if(player.ended)player.currentTime=0
  try{await player.play()}catch(err){
-    if(err.name!=='AbortError'){get('notice').textContent='Не удалось включить звук. Попробуйте другой браузер.';get('notice').hidden=false}
+    if(err.name!=='AbortError'){get('notice').textContent=say('Не удалось включить звук. Попробуйте другой браузер.','Could not play audio. Try another browser.');get('notice').hidden=false}
  }
 }
 for(const ev of ['play','pause','ended'])player.addEventListener(ev,reflect)
@@ -398,7 +431,7 @@ buttons.forEach((b,i)=>b.onclick=()=>{if(current!==i)select(i);toggle()})
 get('mute').onclick=()=>{
  player.muted=!player.muted
  get('mute').setAttribute('aria-pressed',String(player.muted))
- get('mute').setAttribute('aria-label',player.muted?'Включить звук':'Выключить звук')
+ get('mute').setAttribute('aria-label',player.muted?say('Включить звук','Unmute'):say('Выключить звук','Mute'))
 }
 slider.oninput=()=>{player.currentTime=Number(slider.value);update()}
 slider.onkeydown=ev=>{
@@ -412,7 +445,7 @@ document.addEventListener('keydown',ev=>{
  if(ev.code==='Space'&&!ev.repeat&&!get('bio').open&&(ev.target===document.body||ev.target===slider)){ev.preventDefault();toggle()}
 })
 function openBio(contact){
- get('intro').textContent=contact?'Связаться со мной':'Арман Керей'
+ get('intro').textContent=contact?say('Связаться со мной','Get in touch'):say('Арман Керей','Arman Kerei')
  get('copied').hidden=true;get('bio').showModal()
 }
 get('about').onclick=()=>openBio(false)
@@ -424,11 +457,11 @@ get('bio').onclick=e=>{if(e.target===get('bio')&&!document.elementFromPoint(e.cl
 }}
 get('copy').onclick=async()=>{
  const addr=document.querySelector('.mail a')
- try{await navigator.clipboard.writeText(addr.textContent);get('copied').textContent='Адрес скопирован'}
- catch{const range=document.createRange();range.selectNodeContents(addr);window.getSelection().removeAllRanges();window.getSelection().addRange(range);get('copied').textContent='Адрес выделен. Скопируйте его вручную.'}
+ try{await navigator.clipboard.writeText(addr.textContent);get('copied').textContent=say('Адрес скопирован','Email copied')}
+ catch{const range=document.createRange();range.selectNodeContents(addr);window.getSelection().removeAllRanges();window.getSelection().addRange(range);get('copied').textContent=say('Адрес выделен. Скопируйте его вручную.','Email selected. Copy it manually.')}
  get('copied').hidden=false
 }
-const format=new Intl.DateTimeFormat('ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Almaty'})
+const format=new Intl.DateTimeFormat(english?'en-US':'ru-RU',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Almaty'})
 function local(){get('localtime').textContent=format.format(new Date())}
 local();setInterval(local,15000)
 addEventListener("resize",update);reduced.addEventListener("change",reflect)
