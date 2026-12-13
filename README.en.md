@@ -1,50 +1,77 @@
+<div align="center">
+
 # Distinct UI
 
-[Русский](README.md) · [Skill](skills/distinct-ui/SKILL.md) · [Postcard](https://distinct-ui.vercel.app/sdvig/) · [Sound portfolio](https://distinct-ui.vercel.app/sound/) · [Download ZIP](https://github.com/amurapan/distinct-ui/releases/download/v0.1.0/distinct-ui.zip) · [Offline demos](https://github.com/amurapan/distinct-ui/releases/tag/v0.1.0)
+**Invents expressive interface concepts and turns one into a working product.**
 
-A skill for Codex and Claude Code. It looks for something specific to the project, develops different ideas for the interface, picks one and builds it.
+[Install](#installation) · [Explore demos](#demos) · [How to use](#how-to-use) · [Русский](README.md)
 
-[![Two-color Almaty postcard with a snow leopard](previews/sdvig.jpg)](https://distinct-ui.vercel.app/sdvig/)
+[![Latest release](https://img.shields.io/github/v/release/amurapan/distinct-ui?label=release&color=4d55d9)](https://github.com/amurapan/distinct-ui/releases/latest)
+[![Open demos](https://img.shields.io/badge/demo-Vercel-black?logo=vercel)](https://distinct-ui.vercel.app/)
+[![Codex](https://img.shields.io/badge/Codex-supported-111111?logo=openai&logoColor=white)](https://developers.openai.com/codex/skills/)
+[![Claude Code](https://img.shields.io/badge/Claude_Code-supported-d97757?logo=claude&logoColor=white)](https://code.claude.com/docs/en/skills)
 
-**[Sdvig](https://distinct-ui.vercel.app/sdvig/)** is a two-ink printing studio. Drag the sun. The rooftops and apples shift with it because they share the same ink. Pick your colors, sign the back and save both sides as a 15 × 10 cm PDF.
+</div>
 
-[![A gondola over the mountains moves during playback](previews/sound.jpg)](https://distinct-ui.vercel.app/sound/)
+## Demos
 
-**[Three sounds of Almaty](https://distinct-ui.vercel.app/sound/)** is a sound designer’s portfolio. Play the first track and scrub the waveform. The gondola shows your position in the piece. The other recordings each have a different scene.
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://distinct-ui.vercel.app/sdvig/"><img src="previews/sdvig.jpg" alt="Sdvig postcard: a snow leopard over Almaty in two print colors" width="100%"></a>
+<h3><a href="https://distinct-ui.vercel.app/sdvig/">Sdvig · risograph studio</a></h3>
+<p>Shift an ink layer, choose its color, flip the card and write a note. Save the finished piece as a print-ready PDF.</p>
+</td>
+<td width="50%" valign="top">
+<a href="https://distinct-ui.vercel.app/sound/"><img src="previews/sound.jpg" alt="A cable car moves over the mountains while the audio plays" width="100%"></a>
+<h3><a href="https://distinct-ui.vercel.app/sound/">Three Sounds of Almaty · portfolio</a></h3>
+<p>Play a track: its cable car moves through a mountain landscape. Each piece has a scene of its own.</p>
+</td>
+</tr>
+</table>
 
-## Install
+## Installation
 
-From a project directory with Node.js available, run the following command for both clients.
+Install the skill for Codex and Claude Code with one command from your project directory:
 
 ```sh
 npx skills add amurapan/distinct-ui --skill distinct-ui --agent codex claude-code
 ```
 
-For a single client, keep its name after `--agent`. For manual installation, copy the whole [skills/distinct-ui](skills/distinct-ui) folder into [`.agents/skills/` for Codex](https://developers.openai.com/codex/skills/) or [`.claude/skills/` for Claude Code](https://code.claude.com/docs/en/skills). The demos are separate. No MCP server is needed.
+For one agent, keep just its name after `--agent`. The command adds the skill files to your project. You do not need to install the demos.
 
-## Try it
+<details>
+<summary>Manual installation</summary>
 
-Use `$distinct-ui` in Codex or `/distinct-ui` in Claude Code. The instructions are written in Russian and ask the agent to respond in your language.
+Copy the entire [`skills/distinct-ui`](skills/distinct-ui) folder into either location:
 
-> $distinct-ui Build a website for a film camera repair shop. We have photos of the same camera before and after a repair. Visitors need to identify a fault and book a repair. Explore different concepts, choose one and build it.
+- Codex — `.agents/skills/distinct-ui/`
+- Claude Code — `.claude/skills/distinct-ui/`
 
-To pick a direction yourself, ask for ideas only.
+</details>
 
-> /distinct-ui Give me three concepts for my portfolio. Describe the opening view and the first interaction in each. No code yet.
+## How to use
 
-## How it works
+Use `$distinct-ui` in Codex or `/distinct-ui` in Claude Code.
 
-1. Separate fixed requirements from creative choices.
-2. For open briefs, develop at least three directions. Compare the focal point, composition and visitor action.
-3. Build the part that makes the concept work first. If the concept depends on hearing a piece, the audio needs to play.
-4. When browser tools are available, test the main action, check wide and narrow screens and fix issues.
+For example, ask it to build a site:
 
-You can supply references and explain what worked for you. To reuse this feedback, keep an optional `UI-PREFERENCES.md` at your project root. A useful preference might be “For scheduling, show overlapping times immediately. For a concert page, lead with the atmosphere of the venue.” Keep private notes out of version control.
+> Build a website for a film camera repair shop. Show before-and-after repair photos and help visitors book a repair. Develop several distinct concepts, choose one and implement it.
 
-## About the demos
+Or ask for ideas only:
 
-Both projects are fictional. The first uses an AI-generated illustration, with browser-based ink separation, lettering and file export. The second uses synthesized audio, programmatically drawn landscapes and an example contact address. The second brief ran in a separate context. These are two examples. Results depend on the brief, model and available tools.
+> Suggest three concepts for my portfolio. Describe the first thing I would see and what I could do. No code yet.
 
-Find the source in [demos](demos). To run locally, use `npx serve demos`, then open `/sdvig/` or `/sound/` at the printed address. Other local servers should support HTTP Range requests for MP3 seeking.
+For each new task, the skill reviews its requirements, develops distinct creative directions, selects one and builds the interface. When browser tools are available, it checks the main interaction.
 
-No project license has been selected yet. [Caveat, Onest and Unbounded](demos/sdvig/fonts) carry their own licenses.
+### Make it yours
+
+Share examples you like and explain what works for you. You can save preferences for future projects in a `UI-PREFERENCES.md` file at your project root. For example, “Show me when both people are free in the schedule. Lead a concert page with the feeling of the venue.”
+
+## About
+
+Both demos are fictional. The postcard uses an AI-generated illustration. The sound portfolio was developed in a separate context, using music generated for the demo. Results depend on the prompt and the available tools.
+
+The demo sources are in [`demos/`](demos/). To run them locally, use `npx serve demos` and open `/sdvig/` or `/sound/`. Your local server needs HTTP Range support for audio seeking.
+
+**The repository license is yet to be chosen.** Caveat, Onest and Unbounded each have their own license in [`demos/sdvig/fonts/`](demos/sdvig/fonts/).
