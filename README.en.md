@@ -1,6 +1,6 @@
 # Distinct UI
 
-[Русский](README.md) · [Skill](skills/distinct-ui/SKILL.md) · [Postcard](https://distinct-ui.vercel.app/sdvig/) · [Sound portfolio](https://distinct-ui.vercel.app/sound/)
+[Русский](README.md) · [Skill](skills/distinct-ui/SKILL.md) · [Postcard](https://distinct-ui.vercel.app/sdvig/) · [Sound portfolio](https://distinct-ui.vercel.app/sound/) · [Download ZIP](https://github.com/amurapan/distinct-ui/releases/download/v0.1.0/distinct-ui.zip) · [Offline demos](https://github.com/amurapan/distinct-ui/releases/tag/v0.1.0)
 
 A skill for Codex and Claude Code. It looks for something specific to the project, develops different ideas for the interface, picks one and builds it.
 

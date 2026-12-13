@@ -1,6 +1,6 @@
 # Distinct UI
 
-[English](README.en.md) · [Скилл](skills/distinct-ui/SKILL.md) · [Открытка](https://distinct-ui.vercel.app/sdvig/) · [Звуковое портфолио](https://distinct-ui.vercel.app/sound/)
+[English](README.en.md) · [Скилл](skills/distinct-ui/SKILL.md) · [Открытка](https://distinct-ui.vercel.app/sdvig/) · [Звуковое портфолио](https://distinct-ui.vercel.app/sound/) · [Скачать ZIP](https://github.com/amurapan/distinct-ui/releases/download/v0.1.0/distinct-ui.zip) · [Офлайн-демо](https://github.com/amurapan/distinct-ui/releases/tag/v0.1.0)
 
 Скилл для Codex и Claude Code. Агент находит характерную деталь в задаче, придумывает несколько способов показать её, выбирает один и сразу делает работающий интерфейс.
 
