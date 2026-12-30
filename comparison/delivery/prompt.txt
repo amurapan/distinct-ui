@@ -1,0 +1,1 @@
+Make a dashboard for the dispatcher of a local delivery company with 12 drivers. They need to spot late deliveries and decide what to do. Build it as a single self-contained index.html in the current directory, in English, with no external images or libraries. It should work on desktop and mobile.

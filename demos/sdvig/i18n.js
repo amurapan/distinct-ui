@@ -6,7 +6,7 @@
   document.title = 'Sdvig — an Almaty postcard';
   document.querySelector('meta[name="description"]').content = 'A two-color Almaty postcard. Shift the sun, choose your inks, add a message and save your own print.';
   const words = new Map(Object.entries({
-    'сдвиг':'sdvig','Алматы':'Almaty','в две краски':'in two inks','Мастерская':'Print studio','ризографии':'Riso print',
+    'Сделано со скиллом':'Made with','сдвиг':'sdvig','Алматы':'Almaty','в две краски':'in two inks','Мастерская':'Print studio','ризографии':'Riso print',
     'Как это работает':'How it works','Сохранить':'Save','Готовим краски…':'Mixing inks…',
     '«Выше крыш»':'“Above the rooftops”','Перевернуть':'Flip over','Барс и город':'Leopard & city',
     'Солнце и крыши':'Sun & rooftops','Ультрамарин':'Ultramarine','Изумруд':'Emerald','Фиалка':'Violet','Киноварь':'Vermilion','Малина':'Magenta','Янтарь':'Amber','Уголь':'Charcoal','см':'cm','мм':'mm','Сдвиг':'Misregistration','Слои совмещены':'Inks aligned',

@@ -4,7 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f1e3">
+<meta name="description" content="Three soundscapes from one day in Almaty. Press play and the landscape moves with the music.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='17' fill='%23e74420'/%3E%3Cpath d='M13 10v16l13-8z' fill='%23f5f1e3'/%3E%3C/svg%3E">
 <title>Арман Керей — саунд-дизайнер из Алматы</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Distinct UI">
+<meta property="og:title" content="Three Sounds of Almaty">
+<meta property="og:description" content="Press play and a cable car crosses the mountains with the music. Built with the Distinct UI skill.">
+<meta property="og:url" content="https://distinct-ui.vercel.app/sound/?lang=en">
+<meta property="og:image" content="https://distinct-ui.vercel.app/sound/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red cable car above blue mountain ridges">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{--paper:#f5f1e3;--navy:#102941;--red:#e74420;--ink:var(--navy);--contrast:var(--paper);--accent:#e74420;--gutter:clamp(25px,5.3vw,120px);--head:clamp(75px,10.8svh,109px);--tray:clamp(132px,18.5svh,204px);--mono:"Liberation Mono","Courier New",monospace}
 *{box-sizing:border-box}
@@ -89,6 +101,7 @@ dialog::backdrop{background:#081e32a3}
 dialog h2{font-size:clamp(32px,4.2vw,56px);letter-spacing:-.062em;line-height:1.04;margin:15px 0 22px}
 dialog p{font-size:18px;line-height:1.41;letter-spacing:-.016em}
 dialog .kind{font-size:12px}
+.made{padding:14px var(--gutter) 18px;font-size:13px;background:var(--paper);color:var(--navy)}.made a{text-decoration:underline;text-underline-offset:3px}
 #close{position:absolute;top:16px;right:16px;width:40px;height:40px}
 #close svg{width:22px}
 #close:hover{color:var(--red)}
@@ -136,6 +149,7 @@ dialog{padding:32px 24px}.mail{flex-wrap:wrap}
 }
 @media(max-width:760px){
  .brand p:after{content:" · Алматы"}
+ html[lang="en"] .brand p:after{content:" · Almaty"}
  .landscape{right:-16%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -313,6 +327,7 @@ dialog{padding:32px 24px}.mail{flex-wrap:wrap}
 </svg>
 </span><span class="trackname"><strong>Над Медеу</strong><small>Звуковой пейзаж</small></span><span class="total"><time>0:21</time><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="on" d="M6 3Q6 1 8 2L22 11Q23 12 22 13L8 22Q6 23 6 21Z"/><path class="off" d="M5 3h5v18H5ZM14 3h5v18h-5Z"/></svg></span></button><button class="item"><span class="cover cover1" aria-hidden="true"></span><span class="trackname"><strong>Синий час</strong><small>Музыка к фильму</small></span><span class="total"><time>0:24</time><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="on" d="M6 3Q6 1 8 2L22 11Q23 12 22 13L8 22Q6 23 6 21Z"/><path class="off" d="M5 3h5v18H5ZM14 3h5v18h-5Z"/></svg></span></button><button class="item"><span class="cover cover2" aria-hidden="true"></span><span class="trackname"><strong>Огни Алматы</strong><small>Заставка для радио</small></span><span class="total"><time>0:16</time><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="on" d="M6 3Q6 1 8 2L22 11Q23 12 22 13L8 22Q6 23 6 21Z"/><path class="off" d="M5 3h5v18H5ZM14 3h5v18h-5Z"/></svg></span></button></section>
 </main>
+<footer class="made"><span>Сделано со скиллом</span> <a href="https://github.com/amurapan/distinct-ui">Distinct UI on GitHub</a></footer>
 <dialog id="bio" aria-labelledby="intro">
 <button id="close" aria-label="Закрыть" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
 <p class="kind">Саунд-дизайнер <i></i> Алматы</p>
@@ -339,7 +354,7 @@ if(english){
  ];
  tracks.forEach((t,i)=>{[t.name,t.genre,t.desc]=translations[i]});
  const dict=new Map(Object.entries({
-  'Саунд-дизайнер':'Sound designer','Алматы':'ALMATY','Об авторе':'About','Связаться':'Contact',
+  'Сделано со скиллом':'Made with','Саунд-дизайнер':'Sound designer','Алматы':'ALMATY','Об авторе':'About','Связаться':'Contact',
   'Проигрыватель':'Audio player','Все работы':'Selected work','Воспроизвести':'Play','Позиция воспроизведения':'Playback position',
   'Выключить звук':'Mute','Включить звук':'Unmute','Закрыть':'Close','Скопировать адрес почты':'Copy email address',
   'Пишу музыку для короткого метра, озвучиваю анимацию и собираю звуковые пейзажи на синтезаторе. Для этой серии я выбрал три момента одного дня в Алматы.':'I compose for short films, score animation and build soundscapes. This series follows three moments from one day in Almaty.',

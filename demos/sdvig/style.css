@@ -172,3 +172,4 @@ dialog p.credit{border-top:1px solid var(--rule);padding-top:15px;color:var(--mu
 .leaf{scroll-margin-top:24px}
 .leaf.back #front{pointer-events:none}
 .solid:disabled,.next:disabled,.file:disabled{opacity:.65}
+.made{padding:14px 0 18px;font-size:13px;color:var(--muted)}.made a{color:var(--ink);text-underline-offset:3px}

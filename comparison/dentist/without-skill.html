@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alder Street Dental: your first visit</title>
+<meta name="description" content="A small neighborhood dental clinic. See what happens in a first visit, step by step, and request a time.">
+<meta name="theme-color" content="#f5c3ca">
+<style>
+:root {
+  color-scheme: light;
+  --green: #143d30;
+  --green-soft: #3d5f53;
+  --pink: #f5c3ca;
+  --pink-pale: #fdf0f2;
+  --berry: #b92f49;
+  --mint: #a5d6bb;
+  --mint-pale: #e3f3ea;
+  --yellow: #f4c04a;
+  --line: #c9d8d0;
+  --face: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "Segoe UI", "DejaVu Sans", sans-serif;
+  --wrap: 1120px;
+  --turn: .7s cubic-bezier(.3, .8, .3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--green); font: 1.125rem/1.55 var(--face); }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+ul, ol { list-style: none; }
+h1, h2 { line-height: 1.06; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.6vw, 4.5rem); }
+h2 { font-size: clamp(2rem, 3.8vw, 3rem); }
+h3 { font-size: 1.375rem; line-height: 1.25; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; }
+.wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+.section { padding-block: clamp(64px, 9vw, 112px); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 20px; top: -80px; background: #fff; padding: 10px 16px; z-index: 20; }
+.skip:focus { top: 12px; }
+[hidden] { display: none !important; }
+
+.btn {
+  display: inline-block; border: 2px solid var(--green); border-radius: 12px;
+  background: var(--green); color: #fff; font: 700 1.125rem/1.2 var(--face);
+  padding: 14px 24px; text-decoration: none; cursor: pointer; transition: background .15s, color .15s;
+}
+.btn:hover { background: #0b2a20; }
+.btn.plain { background: transparent; color: var(--green); }
+.btn.plain:hover { background: var(--green); color: #fff; }
+.btn[disabled] { opacity: .6; cursor: wait; }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 10; background: var(--pink); }
+.top .wrap { display: flex; align-items: center; gap: 28px; min-height: 72px; }
+.name { font-weight: 700; font-size: 1.25rem; text-decoration: none; margin-right: auto; line-height: 1.1; }
+.top nav { display: flex; gap: 24px; }
+.top nav a, .top .tel { text-decoration: none; white-space: nowrap; padding-block: 8px; }
+.top nav a:hover, .top .tel:hover { text-decoration: underline; }
+.top .btn { padding: 11px 18px; font-size: 1rem; white-space: nowrap; }
+
+/* Hero */
+.hero { background: var(--pink); padding-block: clamp(28px, 5vw, 64px) clamp(56px, 7vw, 88px); }
+.hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.hero p { font-size: 1.25rem; max-width: 34em; margin-top: 24px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.clock { width: 100%; max-width: 440px; margin-inline: auto; }
+.clock svg { display: block; width: 100%; height: auto; }
+.hero figcaption { text-align: center; margin-top: 16px; font-size: 1.125rem; }
+.ring, .num, .hand { transition: transform var(--turn); }
+.num { transform-box: fill-box; transform-origin: center; font: 700 11px var(--face); text-anchor: middle; dominant-baseline: central; }
+
+/* Steps */
+.steps-head { display: grid; grid-template-columns: 1fr auto; gap: 24px 48px; align-items: end; margin-bottom: 40px; }
+.steps-head legend { padding: 0; margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick { position: relative; display: block; }
+.pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pick span {
+  display: block; text-align: center; padding: 10px 14px; border: 2px solid var(--line); border-radius: 10px;
+  background: #fff; line-height: 1.3; font-variant-numeric: tabular-nums; transition: background .15s, border-color .15s;
+}
+.pick input:hover + span { border-color: var(--green); }
+.pick input:checked + span { background: var(--green); border-color: var(--green); color: #fff; }
+.pick input:focus-visible + span { outline: 3px solid var(--berry); outline-offset: 2px; }
+.pick input:disabled { cursor: not-allowed; }
+.pick input:disabled + span { background: transparent; border-color: transparent; color: #6b7f76; }
+
+.step { display: grid; grid-template-columns: 84px 150px 1fr; gap: 8px 32px; padding-block: 28px; border-top: 2px solid var(--line); align-items: start; }
+.step svg { width: 84px; height: 84px; display: block; }
+.when strong { display: block; font-size: 1.375rem; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.when { color: var(--green-soft); }
+.when strong { color: var(--green); }
+.step p { max-width: 38em; margin-top: 6px; }
+
+/* Nervous */
+.calm { background: var(--green); color: #fff; }
+.calm :focus-visible { outline-color: var(--yellow); }
+.calm .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 32px clamp(32px, 6vw, 80px); }
+.calm h2 { font-size: clamp(2.4rem, 5vw, 4rem); }
+.calm p + p { margin-top: 18px; }
+
+/* Prepare */
+.prep .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px clamp(32px, 6vw, 80px); }
+.prep h2 { margin-bottom: 24px; }
+.bring li { padding-block: 12px; border-top: 2px solid var(--line); }
+.bring b { display: block; }
+details { border-top: 2px solid var(--line); }
+summary { cursor: pointer; font-weight: 700; font-size: 1.1875rem; padding: 14px 36px 14px 0; position: relative; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: 6px; top: 8px; font-size: 1.6rem; font-weight: 400; }
+details[open] summary::after { content: "\2212"; }
+details p { padding: 0 36px 20px 0; max-width: 38em; }
+
+/* Booking */
+.book { background: var(--mint-pale); }
+.book-head p { margin-top: 14px; max-width: 38em; }
+.book-grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px clamp(32px, 5vw, 64px); margin-top: 40px; align-items: start; }
+form { display: grid; gap: 40px; }
+form legend { font-weight: 700; font-size: 1.375rem; padding: 0; margin-bottom: 14px; }
+.cal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; max-width: 560px; }
+.cal .dow { text-align: center; color: var(--green-soft); font-size: 1rem; }
+.cal .pick span { padding: 8px 2px; }
+.cal .pick b { display: block; font-size: 1.25rem; }
+.cal .pick small { font-size: .875rem; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 640px; }
+.wide { grid-column: 1 / -1; }
+.field label { display: block; font-weight: 700; margin-bottom: 6px; }
+.field label i { font-style: normal; font-weight: 400; color: var(--green-soft); }
+.field input, .field textarea {
+  width: 100%; font: inherit; color: inherit; background: #fff; border: 2px solid #6f9181; border-radius: 10px; padding: 11px 14px;
+}
+.field textarea { min-height: 96px; resize: vertical; display: block; }
+.field input:hover, .field textarea:hover { border-color: var(--green); }
+[aria-invalid="true"] { border-color: var(--berry) !important; }
+.hint { color: var(--green-soft); font-size: 1rem; margin-top: 6px; }
+.err { color: #a3213a; font-weight: 700; margin-top: 8px; font-size: 1rem; }
+.check { display: flex; gap: 12px; align-items: flex-start; padding-block: 6px; cursor: pointer; }
+.check input { width: 22px; height: 22px; margin: 3px 0 0; accent-color: var(--green); flex: none; }
+.callout { background: var(--yellow); border-radius: 10px; padding: 14px 18px; margin-top: 8px; }
+.sum { position: sticky; top: 96px; background: #fff; border-radius: 16px; padding: 24px; }
+.sum svg { width: 132px; height: 132px; display: block; margin-bottom: 16px; }
+.sum dl { margin-top: 12px; }
+.sum dt { color: var(--green-soft); font-size: 1rem; }
+.sum dd { font-weight: 700; margin-bottom: 10px; }
+.done { background: #fff; border-radius: 16px; padding: clamp(24px, 4vw, 40px); }
+.done h3 { font-size: 1.75rem; }
+.done p { margin-top: 12px; max-width: 38em; }
+.done pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--mint-pale); border-radius: 10px; padding: 18px; margin: 20px 0 0; }
+
+/* Find us */
+.find .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 6vw, 80px); }
+.find address { font-style: normal; font-size: 1.25rem; margin-top: 20px; }
+.find address p + p { margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 700; font-size: 1.375rem; padding-bottom: 12px; }
+th, td { text-align: left; font-weight: 400; padding: 10px 0; border-top: 2px solid var(--line); }
+td { text-align: right; }
+footer { background: var(--pink); padding-block: 28px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
+@media (max-width: 960px) {
+  .top nav { display: none; }
+  .book-grid { grid-template-columns: minmax(0, 1fr); }
+  .sum { position: static; display: grid; grid-template-columns: 100px 1fr; gap: 0 20px; align-items: center; }
+  .sum svg { width: 100px; height: 100px; margin: 0; }
+}
+@media (max-width: 760px) {
+  .hero .wrap, .steps-head, .calm .wrap, .prep .wrap, .find .wrap { grid-template-columns: minmax(0, 1fr); }
+  .top .tel { display: none; }
+  .top .wrap { min-height: 64px; gap: 12px; }
+  .clock { max-width: 320px; }
+  .step { grid-template-columns: 60px minmax(0, 1fr); gap: 6px 18px; }
+  .step svg { width: 60px; height: 60px; grid-row: 1 / 3; }
+  .when { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; }
+  .step .what { grid-column: 2; }
+}
+@media (max-width: 520px) {
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .cal { gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="name" href="#main" data-clinic>Alder Street Dental</a>
+    <nav aria-label="Main">
+      <a href="#visit">The visit</a>
+      <a href="#prepare">Questions</a>
+      <a href="#find">Find us</a>
+    </nav>
+    <a class="tel" data-phone href="tel:+15555550142">(555) 555-0142</a>
+    <a class="btn" href="#book">Book a first visit</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Your first visit takes an hour. Here’s how it goes.</h1>
+        <p>We’re a small dental clinic in the neighborhood. You’ll sit down and talk first, then have a check-up and a clean, and go home with a written plan.</p>
+        <div class="actions">
+          <a class="btn" href="#book">Book a first visit</a>
+          <a class="btn plain" href="#visit">See the five steps</a>
+        </div>
+      </div>
+      <figure class="clock">
+        <div id="heroClock"></div>
+        <figcaption id="heroCap">Five steps, one hour</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="steps-head">
+        <h2 id="visit-h">What happens, and when</h2>
+        <fieldset>
+          <legend>If you arrived at</legend>
+          <div class="chips" id="previewTimes"></div>
+        </fieldset>
+      </div>
+      <ol id="steps">
+        <li class="step"><div class="dial"></div><div class="when"><strong></strong>5 minutes</div>
+          <div class="what"><h3>1. You arrive</h3><p>Give your name at the desk and hand over your medication list if you have one. There’s a short health form to fill in.</p></div></li>
+        <li class="step"><div class="dial"></div><div class="when"><strong></strong>10 minutes</div>
+          <div class="what"><h3>2. We talk</h3><p>You and the dentist, sitting upright, no tools out. Tell us what hurts, what you’d like to change, and how past visits have gone.</p></div></li>
+        <li class="step"><div class="dial"></div><div class="when"><strong></strong>10 minutes</div>
+          <div class="what"><h3>3. X-rays, if you need them</h3><p>They show what can’t be seen between and under teeth. If you have recent ones from another clinic, bring them and we may not need new ones.</p></div></li>
+        <li class="step"><div class="dial"></div><div class="when"><strong></strong>25 minutes</div>
+          <div class="what"><h3>4. Check-up and clean</h3><p>The chair goes back. We check your teeth, gums and jaw and say what we see as we go, then clean and polish. You may feel scraping and cold water. If your gums need more care first, we’ll explain and plan the clean for another day.</p></div></li>
+        <li class="step"><div class="dial"></div><div class="when"><strong></strong>10 minutes</div>
+          <div class="what"><h3>5. Your plan</h3><p>Chair up again. We go through what we found, what can wait and what each treatment would cost. You take it home in writing and decide in your own time.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section calm" aria-labelledby="calm-h">
+    <div class="wrap">
+      <h2 id="calm-h">Raise a hand and we stop.</h2>
+      <div>
+        <p>Plenty of people dread the dentist. If you do, tick the box when you book and we’ll know before you walk in.</p>
+        <p>You can ask for a pause at any point, bring someone into the room with you, or wear headphones. If you’d rather only talk the first time, that’s a perfectly good first visit.</p>
+        <p>If it’s been years, just tell us roughly how long. You won’t get a lecture.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section prep" id="prepare">
+    <div class="wrap">
+      <div>
+        <h2>What to bring</h2>
+        <ul class="bring">
+          <li><b>A list of your medications</b>A photo of the boxes works too.</li>
+          <li><b>Your insurance card</b>Only if you have dental insurance.</li>
+          <li><b>Recent X-rays</b>Your last clinic can send them to you.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Before you book</h2>
+        <details open><summary>What will it cost?</summary><p>Ask when we confirm your time and we’ll tell you the first-visit fee before you come in. Anything beyond that visit is priced in your written plan, and nothing starts until you say yes.</p></details>
+        <details><summary>Will it hurt?</summary><p>A check-up shouldn’t. Cleaning can feel sensitive, especially if it’s been a while. Tell us and we’ll slow down, or talk about numbing the area.</p></details>
+        <details><summary>Will you do fillings on the same day?</summary><p>Usually not. The first visit is for finding out what’s going on. If something is urgent or painful, we’ll talk about dealing with it sooner.</p></details>
+        <details><summary>Can I bring my child?</summary><p>Yes. For a child’s own first visit, put their name and age in the notes when you book. You can stay in the room the whole time.</p></details>
+        <details><summary>What if I need to change my time?</summary><p>Call us as early as you can on <a data-phone href="tel:+15555550142">(555) 555-0142</a> and we’ll find another one.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section book" id="book" aria-labelledby="book-h">
+    <div class="wrap">
+      <div class="book-head">
+        <h2 id="book-h">Book a first visit</h2>
+        <p>Choose the time that suits you best. We’ll call to confirm it, or to offer the nearest one if it’s taken. Prefer to talk? Call <a data-phone href="tel:+15555550142">(555) 555-0142</a>.</p>
+        <noscript><p><strong>The booking form needs JavaScript. Please call us to book.</strong></p></noscript>
+      </div>
+
+      <div class="book-grid" id="bookGrid">
+        <form id="form" novalidate>
+          <fieldset id="dayset" aria-describedby="dayErr">
+            <legend>Day</legend>
+            <div class="cal" id="cal"></div>
+            <p class="err" id="dayErr" hidden>Choose a day.</p>
+          </fieldset>
+          <fieldset id="timeset" aria-describedby="timeHint timeErr">
+            <legend>Arrival time</legend>
+            <p id="timeHint">Choose a day to see its times.</p>
+            <div class="chips" id="times"></div>
+            <p class="err" id="timeErr" hidden>Choose a time.</p>
+          </fieldset>
+          <fieldset>
+            <legend>About you</legend>
+            <div class="fields">
+              <div class="field wide"><label for="fname">Name</label>
+                <input id="fname" name="name" autocomplete="name" required aria-describedby="fnameErr">
+                <p class="err" id="fnameErr" hidden>Enter your name.</p></div>
+              <div class="field"><label for="fphone">Phone</label>
+                <input id="fphone" name="phone" type="tel" autocomplete="tel" required aria-describedby="fphoneErr">
+                <p class="err" id="fphoneErr" hidden>Enter a phone number we can call, with area code.</p></div>
+              <div class="field"><label for="femail">Email <i>(optional)</i></label>
+                <input id="femail" name="email" type="email" autocomplete="email" aria-describedby="femailErr">
+                <p class="err" id="femailErr" hidden>Check this address. It should look like name@example.com.</p></div>
+              <div class="wide">
+                <label class="check"><input type="checkbox" id="nervous"> <span>I’m nervous about dental visits</span></label>
+                <label class="check"><input type="checkbox" id="pain"> <span>I’m in pain now</span></label>
+                <div role="status"><p class="callout" id="painNote" hidden>Please call <a data-phone href="tel:+15555550142">(555) 555-0142</a> instead of waiting for us to reply. If you have swelling that affects breathing or swallowing, go to an emergency room now.</p></div>
+              </div>
+              <div class="field wide"><label for="fnotes">Notes <i>(optional)</i></label>
+                <textarea id="fnotes" name="notes" aria-describedby="notesHint"></textarea>
+                <p class="hint" id="notesHint">Access needs, a child’s name and age, times to call. Leave medical details for the visit.</p></div>
+            </div>
+          </fieldset>
+          <div>
+            <button class="btn" id="submit" type="submit">Request this time</button>
+            <p class="hint" id="submitHint"></p>
+            <p class="err" id="sendErr" role="alert" hidden>Your request didn’t send. Try again, or call <a data-phone href="tel:+15555550142">(555) 555-0142</a>.</p>
+          </div>
+        </form>
+
+        <aside class="sum" aria-label="Your visit">
+          <div id="sumClock"></div>
+          <div>
+            <h3>Your visit</h3>
+            <dl aria-live="polite">
+              <dt>Day</dt><dd id="sumDay">Not chosen yet</dd>
+              <dt>Time</dt><dd id="sumTime">Not chosen yet</dd>
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      <div class="done book-grid" id="done" tabindex="-1" hidden>
+        <div>
+          <h3 id="doneH"></h3>
+          <p id="doneP"></p>
+          <pre id="doneText"></pre>
+          <div class="actions">
+            <button class="btn" type="button" id="copy">Copy request</button>
+            <button class="btn plain" type="button" id="back">Change something</button>
+          </div>
+          <p role="status" id="copyMsg"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section find" id="find" aria-labelledby="find-h">
+    <div class="wrap">
+      <div>
+        <h2 id="find-h">Find us</h2>
+        <address>
+          <p data-address>14 Alder Street</p>
+          <p><a data-phone href="tel:+15555550142">(555) 555-0142</a></p>
+          <p><a data-email href="mailto:hello@alderstreetdental.example">hello@alderstreetdental.example</a></p>
+        </address>
+      </div>
+      <table>
+        <caption>Opening hours</caption>
+        <tbody>
+          <tr><th scope="row">Monday to Thursday</th><td>8:30 am – 5:30 pm</td></tr>
+          <tr><th scope="row">Friday</th><td>8:30 am – 1:30 pm</td></tr>
+          <tr><th scope="row">Saturday and Sunday</th><td>Closed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span data-clinic>Alder Street Dental</span><a href="#book">Book a first visit</a></div></footer>
+
+<script>
+/* ---------- Clinic settings: edit these ---------- */
+const CLINIC = {
+  name: "Alder Street Dental",
+  phone: "(555) 555-0142",
+  phoneLink: "+15555550142",
+  email: "hello@alderstreetdental.example",
+  address: "14 Alder Street",
+  // URL that accepts a JSON POST. While empty, the form opens an email draft instead.
+  bookingEndpoint: "",
+  // First-visit arrival times by weekday (1 = Monday), in minutes after midnight.
+  slots: {
+    1: [540, 630, 810, 900, 990],
+    2: [540, 630, 810, 900, 990],
+    3: [540, 630, 810, 900, 990],
+    4: [540, 630, 810, 900, 990],
+    5: [540, 630, 720]
+  },
+  // Closed days: "MM-DD" repeats every year, "YYYY-MM-DD" is a single date.
+  closed: ["01-01", "07-04", "12-25"],
+  weeksShown: 3
+};
+/* ------------------------------------------------- */
+
+const $ = id => document.getElementById(id);
+const all = s => [...document.querySelectorAll(s)];
+
+all("[data-clinic]").forEach(e => e.textContent = CLINIC.name);
+all("[data-phone]").forEach(e => { e.textContent = CLINIC.phone; e.href = "tel:" + CLINIC.phoneLink; });
+all("[data-email]").forEach(e => { e.textContent = CLINIC.email; e.href = "mailto:" + CLINIC.email; });
+all("[data-address]").forEach(e => e.textContent = CLINIC.address);
+
+const STEPS = [
+  { at: 0,  len: 5,  fill: "#143d30", ink: "#fff" },
+  { at: 5,  len: 10, fill: "#b92f49", ink: "#fff" },
+  { at: 15, len: 10, fill: "#f4c04a", ink: "#143d30" },
+  { at: 25, len: 25, fill: "#a5d6bb", ink: "#143d30" },
+  { at: 50, len: 10, fill: "#3f7f67", ink: "#fff" }
+];
+const state = { day: null, time: null, preview: 630 };
+
+const clockTime = m => {
+  const h = Math.floor(m / 60);
+  return (h % 12 || 12) + ":" + String(m % 60).padStart(2, "0") + (h < 12 ? " am" : " pm");
+};
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const longDay = d => d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+
+/* A clock face whose ring shows the visit's steps at their real position in the hour. */
+function drawClock(el, only) {
+  const single = only !== undefined;
+  let ring = "", ticks = "";
+  STEPS.forEach((s, i) => {
+    if (single && i !== only) return;
+    ring += `<circle cx="100" cy="100" r="80" fill="none" stroke="${s.fill}" stroke-width="${single ? 34 : 26}" pathLength="60"
+      stroke-dasharray="${s.len - .5} ${60.5 - s.len}" stroke-dashoffset="${-(s.at + .25)}"/>`;
+    if (!single) {
+      const a = (s.at + s.len / 2) * Math.PI / 30;
+      ring += `<text class="num" x="${100 + 80 * Math.cos(a)}" y="${100 + 80 * Math.sin(a)}" fill="${s.ink}">${i + 1}</text>`;
+    }
+  });
+  if (!single) for (let i = 0; i < 12; i++)
+    ticks += `<line x1="100" y1="${i % 3 ? 42 : 39}" x2="100" y2="47" stroke="#143d30" stroke-width="${i % 3 ? 1.5 : 3}" transform="rotate(${i * 30} 100 100)"/>`;
+  const track = single ? `<circle cx="100" cy="100" r="80" fill="none" stroke="#e3f3ea" stroke-width="34"/>` : "";
+  const hands = single ? "" : `
+    <line class="hand hour" x1="100" y1="100" x2="100" y2="68" stroke="#143d30" stroke-width="6" stroke-linecap="round" style="transform-origin:100px 100px"/>
+    <line class="hand minute" x1="100" y1="100" x2="100" y2="52" stroke="#143d30" stroke-width="3.5" stroke-linecap="round" style="transform-origin:100px 100px"/>
+    <circle cx="100" cy="100" r="5.5" fill="#143d30"/>`;
+  el.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#fff"/>${track}${ticks}
+    <g class="ring" style="transform-origin:100px 100px">${ring}</g>${hands}</svg>`;
+}
+
+function setClocks() {
+  const t = state.preview, turn = (t % 60) * 6 - 90;
+  all(".ring").forEach(e => e.style.transform = `rotate(${turn}deg)`);
+  all(".num").forEach(e => e.style.transform = `rotate(${-turn}deg)`);
+  all(".hour").forEach(e => e.style.transform = `rotate(${t / 2}deg)`);
+  all(".minute").forEach(e => e.style.transform = `rotate(${(t % 60) * 6}deg)`);
+  $("heroCap").textContent = `Arrive at ${clockTime(t)}, done by ${clockTime(t + 60)}`;
+  all("#steps .when strong").forEach((e, i) => e.textContent = clockTime(t + STEPS[i].at));
+}
+
+function timeChips(box, group, times, checked) {
+  box.innerHTML = times.map(t => `<label class="pick"><input type="radio" name="${group}" value="${t}"${t === checked ? " checked" : ""}><span>${clockTime(t)}</span></label>`).join("");
+}
+
+/* Calendar: Monday to Friday, starting with the first week that still has an open day. */
+const days = {};
+function drawCalendar() {
+  const first = new Date(); first.setHours(12, 0, 0, 0); first.setDate(first.getDate() + 1);
+  const isOpen = d => d >= first && CLINIC.slots[d.getDay()] &&
+    !CLINIC.closed.includes(iso(d)) && !CLINIC.closed.includes(iso(d).slice(5));
+  const mon = new Date(first); mon.setDate(mon.getDate() - (mon.getDay() + 6) % 7);
+  let html = ["Mon", "Tue", "Wed", "Thu", "Fri"].map(d => `<div class="dow" aria-hidden="true">${d}</div>`).join("");
+  let shown = 0;
+  for (let w = 0; shown < CLINIC.weeksShown && w < 20; w++) {
+    const week = [0, 1, 2, 3, 4].map(i => { const d = new Date(mon); d.setDate(d.getDate() + w * 7 + i); return d; });
+    if (!shown && !week.some(isOpen)) continue;
+    shown++;
+    html += week.map(d => {
+      const open = isOpen(d); if (open) days[iso(d)] = d;
+      return `<label class="pick"><input type="radio" name="day" value="${iso(d)}" aria-label="${longDay(d)}"${open ? "" : " disabled"}><span><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-US", { month: "short" })}</small></span></label>`;
+    }).join("");
+  }
+  $("cal").innerHTML = html;
+}
+
+function refresh() {
+  if (state.time !== null) state.preview = state.time;
+  setClocks();
+  all("#previewTimes input").forEach(e => e.checked = +e.value === state.preview);
+  if (state.day) {
+    $("timeHint").hidden = true;
+    timeChips($("times"), "time", CLINIC.slots[days[state.day].getDay()], state.time);
+  }
+  $("sumDay").textContent = state.day ? longDay(days[state.day]) : "Not chosen yet";
+  $("sumTime").textContent = state.time !== null ? `${clockTime(state.time)} to ${clockTime(state.time + 60)}` : "Not chosen yet";
+}
+
+drawClock($("heroClock"));
+drawClock($("sumClock"));
+all("#steps .dial").forEach((e, i) => drawClock(e, i));
+timeChips($("previewTimes"), "preview", CLINIC.slots[1], state.preview);
+drawCalendar();
+refresh();
+if (!CLINIC.bookingEndpoint) $("submitHint").textContent = "This opens an email to us with your request filled in. You press send.";
+
+$("previewTimes").addEventListener("change", e => {
+  const t = +e.target.value;
+  // Carry the choice into the form, unless the chosen day doesn't offer it.
+  if (!state.day || CLINIC.slots[days[state.day].getDay()].includes(t)) state.time = t;
+  else state.time = null;
+  state.preview = t;
+  refresh();
+});
+$("cal").addEventListener("change", e => {
+  state.day = e.target.value;
+  if (!CLINIC.slots[days[state.day].getDay()].includes(state.time)) state.time = null;
+  showErr("day", false);
+  refresh();
+});
+$("times").addEventListener("change", e => {
+  state.time = +e.target.value;
+  showErr("time", false);
+  refresh();
+  $("times").querySelector("input:checked").focus({ preventScroll: true });
+});
+$("pain").addEventListener("change", e => $("painNote").hidden = !e.target.checked);
+
+/* Validation */
+const checks = {
+  fname: v => v.trim().length > 0,
+  fphone: v => v.replace(/\D/g, "").length >= 10,
+  femail: v => !v.trim() || /^\S+@\S+\.\S+$/.test(v.trim())
+};
+function showErr(id, bad) {
+  $(id + "Err").hidden = !bad;
+  if (checks[id]) $(id).setAttribute("aria-invalid", bad);
+}
+Object.keys(checks).forEach(id => $(id).addEventListener("input", () => {
+  if (!$(id + "Err").hidden) showErr(id, !checks[id]($(id).value));
+}));
+
+function requestText() {
+  const lines = [
+    "First visit request", "",
+    "Day: " + longDay(days[state.day]) + ", " + days[state.day].getFullYear(),
+    "Arrival time: " + clockTime(state.time),
+    "Name: " + $("fname").value.trim(),
+    "Phone: " + $("fphone").value.trim()
+  ];
+  if ($("femail").value.trim()) lines.push("Email: " + $("femail").value.trim());
+  if ($("nervous").checked) lines.push("Nervous about dental visits: yes");
+  if ($("pain").checked) lines.push("In pain now: yes");
+  if ($("fnotes").value.trim()) lines.push("Notes: " + $("fnotes").value.trim());
+  return lines.join("\n");
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("sendErr").hidden = true;
+  showErr("day", !state.day);
+  showErr("time", !!state.day && state.time === null);
+  Object.keys(checks).forEach(id => showErr(id, !checks[id]($(id).value)));
+  const target = !state.day ? $("cal").querySelector("input:not(:disabled)")
+    : state.time === null ? $("times").querySelector("input")
+    : $("form").querySelector('[aria-invalid="true"]');
+  if (target) {
+    target.focus({ preventScroll: true });
+    (target.closest(".field") || target.closest("fieldset")).scrollIntoView({ block: "start" });
+    return;
+  }
+
+  const text = requestText();
+  if (CLINIC.bookingEndpoint) {
+    const btn = $("submit"); btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const r = await fetch(CLINIC.bookingEndpoint, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          date: state.day, time: clockTime(state.time), name: $("fname").value.trim(), phone: $("fphone").value.trim(),
+          email: $("femail").value.trim(), nervous: $("nervous").checked, inPain: $("pain").checked, notes: $("fnotes").value.trim()
+        })
+      });
+      if (!r.ok) throw new Error(r.status);
+      $("doneH").textContent = "We have your request";
+      $("doneP").textContent = "We’ll call you to confirm the time. It isn’t booked until you hear from us.";
+      $("copy").hidden = $("back").hidden = true;
+    } catch {
+      $("sendErr").hidden = false;
+      return;
+    } finally {
+      btn.disabled = false; btn.textContent = "Request this time";
+    }
+  } else {
+    $("doneH").textContent = "One step left: send the email";
+    $("doneP").textContent = `Your email app should have opened with this request ready to go. Press send, and we’ll call to confirm the time. If nothing opened, copy the request and email it to ${CLINIC.email}, or call ${CLINIC.phone}.`;
+    location.href = `mailto:${CLINIC.email}?subject=${encodeURIComponent("First visit request")}&body=${encodeURIComponent(text.replace(/\n/g, "\r\n"))}`;
+  }
+  $("doneText").textContent = text;
+  $("copyMsg").textContent = "";
+  $("bookGrid").hidden = true;
+  $("done").hidden = false;
+  $("done").focus({ preventScroll: true });
+  $("book").scrollIntoView();
+});
+
+$("copy").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("doneText").textContent);
+    $("copyMsg").textContent = "Copied.";
+  } catch {
+    getSelection().selectAllChildren($("doneText"));
+    $("copyMsg").textContent = "The request is selected. Copy it with your keyboard or the copy menu.";
+  }
+});
+$("back").addEventListener("click", () => {
+  $("done").hidden = true;
+  $("bookGrid").hidden = false;
+  $("submit").focus({ preventScroll: true });
+  $("book").scrollIntoView();
+});
+</script>
+</body>
+</html>

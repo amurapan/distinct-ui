@@ -1,11 +1,11 @@
-# Как работать с отзывами
+# Working with Feedback
 
-Когда пользователь прислал подборку с оценками, сопоставь номера с самими экранами. Используй доступные изображения и комментарии. Если видишь только текст, сохрани этот предел в выводах.
+When the user shares a set of rated examples, match each label or number back to the actual screen. Use available images and comments. If you only have text, note that limit in your conclusions.
 
-1. Сначала сравни примеры с похожей задачей. Проверь, что было заранее задано, а что выбрал дизайнер. Отметь разные языки, площадки, содержание и степень готовности, если это меняет сравнение.
-2. Раздели оценку целого экрана, прямую причину и своё наблюдение. «Спорно» оставляет вопрос открытым. «Бесит» без объяснения характеризует экран целиком. Отсутствие комментария к шрифту ничего не говорит об отношении к нему.
-3. Для каждого возможного правила найди исключение. Если и в любимом, и в отклонённом примере есть карточки, сравни их роль, наполнение и форму. Если отклонены все примеры типа, зафиксируй неопределённость положительного образца.
-4. Запиши вывод как решение для конкретного контекста. Например, «в мобильном трекере убрать совет, повторяющий очередь дел» можно проверить на следующем экране. «Никаких приветствий ни в одном приложении» требует гораздо больше оснований.
-5. Для новой проверки сохрани задачу, данные и язык. Если нужна причина, меняй один признак за раз. Если сравниваешь разные композиции, вывод относится к вариантам в целом. Покажи их без подсказки, какой должен понравиться. Допусти ответ «ни один».
+1. Compare examples with similar tasks first. Check what was fixed by the brief versus chosen by the designer. Account for differences in language, platform, content, and polish where they affect the comparison.
+2. Separate a judgment of the whole screen, an explicitly stated reason, and your own observation. "Mixed" leaves the question open. "Annoying" without explanation describes the entire screen. Silence about a font says nothing about whether the user likes it.
+3. Look for a counterexample to every proposed rule. If cards appear in both a liked and a rejected screen, compare their role, content, and form. If every example of a type was rejected, record that you still lack a positive reference.
+4. Write conclusions as testable decisions for a specific context. For example, "in a mobile tracker, remove advice that repeats the task queue" can be tested on the next screen. "No greetings in any app" requires far more evidence.
+5. For the next test, keep the task, data, and language constant. When isolating a cause, change one variable at a time. When comparing full compositions, conclusions apply to the whole options. Show options without hinting which one should win. Allow "none of these" as an answer.
 
-Если пользователь собирает профиль, держи его в файле проекта `UI-PREFERENCES.md`. Укажи для каждого контекста подтверждённые предпочтения, открытые гипотезы и номера примеров. При новых данных исправляй спорный вывод в его контексте. Не переноси личные отзывы, переписку и чужие скриншоты в распространяемую версию скилла.
+If the user is building a preference profile, keep it in `UI-PREFERENCES.md` at the project root. Record confirmed preferences per context, open hypotheses, and example numbers. Revise disputed conclusions within their context when new evidence arrives. Never copy personal feedback, chats, or third-party screenshots into a distributable version of the skill.

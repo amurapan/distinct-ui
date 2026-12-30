@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loud Spoon Coffee: six coffees, black or with milk</title>
+<meta name="description" content="A small roaster with six coffees. See what each one tastes like black, then pour in the milk and see what changes.">
+<meta name="theme-color" content="#9dbdf0">
+<style>
+:root{
+  --table:#9dbdf0; --table-deep:#7fa4de; --ink:#24140d; --tape:#ffd84a; --white:#fff;
+  --bag:#ffd84a;
+  font-family:"Gill Sans","Gill Sans Nova","Gill Sans MT","Trebuchet MS",Calibri,sans-serif;
+  color:var(--ink); background:var(--table);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+body{margin:0; font-size:17px; line-height:1.4}
+h1,h2,h3,p,ol,ul,dl,dd,fieldset{margin:0; padding:0}
+fieldset{border:0; min-width:0}
+button,select{font:inherit; color:inherit}
+button{cursor:pointer; background:none; border:0; padding:0; touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink); outline-offset:3px}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.wrap{width:min(1400px,100%); margin:0 auto; padding-inline:clamp(16px,3vw,40px)}
+.link{text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:2px; font-weight:700; padding:6px 0}
+
+/* header */
+header{position:sticky; top:0; z-index:10; background:var(--table)}
+header .wrap{display:flex; align-items:center; gap:28px; min-height:64px}
+.logo{font-size:24px; font-weight:800; letter-spacing:-.02em; color:inherit; text-decoration:none; margin-right:auto; white-space:nowrap}
+header nav{display:flex; gap:24px}
+header nav a{color:inherit; text-underline-offset:4px}
+.cart-btn{background:var(--ink); color:#fff; border-radius:99px; padding:9px 18px; min-height:44px; font-weight:700; white-space:nowrap}
+
+/* the table */
+.shop{display:grid; grid-template-columns:minmax(0,1fr) 372px; gap:clamp(24px,3.5vw,56px); align-items:start; padding-block:14px 72px}
+h1{font-size:clamp(33px,3.7vw,54px); line-height:1.02; letter-spacing:-.03em; font-weight:800; text-wrap:balance}
+.ask{display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; margin-top:16px}
+.jug{display:flex; align-items:center; gap:10px; background:#fff; border-radius:99px; padding:4px 22px 4px 12px; min-height:56px; font-weight:800; font-size:19px}
+.jug svg{width:44px; height:44px; transform-origin:30% 40%; transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.jug:hover svg{transform:rotate(-12deg)}
+.milky .jug svg{transform:rotate(-42deg)}
+.brew{display:flex; flex-wrap:wrap; align-items:center; gap:4px}
+.brew legend{float:left; margin-right:10px; padding:0}
+.brew label{position:relative; cursor:pointer}
+.brew input,.sizes input{position:absolute; inset:0; opacity:0; width:100%; height:100%; margin:0; cursor:pointer}
+.brew span{display:flex; align-items:center; min-height:44px; padding:0 14px; border-radius:99px}
+.brew label:hover span{background:var(--table-deep)}
+.brew input:checked+span{background:var(--ink); color:#fff; font-weight:700}
+.brew input:focus-visible+span,.sizes input:focus-visible+span{outline:3px solid var(--ink); outline-offset:3px}
+.advice{margin-top:12px; font-size:18px; max-width:66ch; min-height:2.8em}
+
+.bowls{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px clamp(12px,2vw,32px); margin:14px 0 0; padding:0; list-style:none}
+.bowls li{display:flex; justify-content:center}
+.bowls li:nth-child(3n+2){translate:0 20px}
+.bowl{position:relative; width:min(100%,clamp(230px,32vh,300px)); display:flex; flex-direction:column; align-items:center}
+.bowl:focus-visible{outline:0}
+.dish{position:relative; display:block; width:100%; aspect-ratio:1; container-type:inline-size; border-radius:50%;
+  box-shadow:14px 20px 26px -6px rgba(28,48,98,.42), 3px 4px 5px rgba(28,48,98,.25); transition:box-shadow .2s, transform .25s}
+.bowl:hover .dish{transform:translateY(-4px)}
+.bowl[aria-pressed=true] .dish{box-shadow:0 0 0 5px var(--ink),14px 20px 26px -2px rgba(28,48,98,.42)}
+.bowl:focus-visible .dish{outline:4px dashed var(--ink); outline-offset:8px}
+.dish>svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible; display:block}
+.liquid{fill:var(--c)}
+.milk{fill:var(--m); opacity:0; transition:opacity .5s calc(var(--i)*80ms)}
+.swirl{fill:none; stroke:#fff8ec; stroke-width:9; stroke-linecap:round; stroke-dasharray:1 1; stroke-dashoffset:1; opacity:0}
+.milky .milk{opacity:1; transition:opacity .7s calc(.45s + var(--i)*80ms)}
+.milky .swirl{animation:pour 1.3s calc(var(--i)*80ms) both ease-out}
+@keyframes pour{0%{stroke-dashoffset:1;opacity:1}60%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:.2}}
+.taste{position:absolute; inset:0; display:grid; place-content:center; justify-items:center; text-align:center;
+  font-size:max(14px,9.2cqw); line-height:1.08; font-weight:700; letter-spacing:-.01em; transition:opacity .3s, visibility .3s; transition-delay:calc(var(--i)*80ms)}
+.taste b{font:inherit; display:block; max-width:68cqw}
+.taste b+b{margin-top:.22em}
+.taste.black{color:#fff}
+.taste.white{color:var(--ink); opacity:0; visibility:hidden}
+.milky .taste.black{opacity:0; visibility:hidden}
+.milky .taste.white{opacity:1; visibility:visible; transition-delay:calc(.6s + var(--i)*80ms)}
+.spoon{opacity:0; transform:translate(16%,-16%); transition:opacity .25s, transform .45s cubic-bezier(.3,1.3,.5,1); pointer-events:none}
+.pick .spoon{opacity:1; transform:none}
+.tape{position:relative; display:block; margin-top:-13%; padding:6px 16px 7px; background:#fff; line-height:1.2; text-align:center; max-width:104%;
+  transform:rotate(var(--r)); clip-path:polygon(0 0,100% 0,98.5% 17%,100% 34%,98.5% 50%,100% 67%,98.5% 84%,100% 100%,0 100%,1.5% 84%,0 67%,1.5% 50%,0 34%,1.5% 17%)}
+.tape strong{font-size:18px; font-weight:800}
+.tape small{display:block; font-size:15px}
+.pick .tape{background:var(--tape)}
+
+/* the bag is the order form */
+.bag{position:relative; margin-top:6px; background:linear-gradient(90deg,rgba(36,20,13,.13),transparent 14px,transparent calc(100% - 14px),rgba(36,20,13,.13)),var(--bag);
+  padding:74px 28px 26px; box-shadow:16px 22px 30px -8px rgba(28,48,98,.45); transition:background-color .3s; border-radius:3px 3px 10px 10px; scroll-margin-top:76px}
+.bag::before{content:""; position:absolute; inset:0 0 auto; height:46px; background:rgba(36,20,13,.12); border-bottom:2px solid rgba(36,20,13,.2)}
+.bag::after{content:""; position:absolute; left:-9px; right:-9px; top:17px; height:12px; background:#fff; border-radius:3px; box-shadow:0 2px 3px rgba(36,20,13,.35)}
+.bag h2{font-size:44px; line-height:.95; letter-spacing:-.035em; font-weight:800}
+.bag h2:focus{outline:0}
+.origin{margin-top:9px}
+.notes{margin-top:14px; border-top:2px solid var(--ink)}
+.notes div{display:grid; grid-template-columns:82px 1fr; padding:7px 0; border-bottom:1px solid rgba(36,20,13,.35)}
+.notes dd{font-weight:700}
+.sizes{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:16px}
+.sizes label{position:relative}
+.sizes span{display:flex; justify-content:space-between; align-items:center; min-height:48px; padding:0 13px; border:2px solid var(--ink); border-radius:6px}
+.sizes input:checked+span{background:var(--ink); color:#fff; font-weight:700}
+.row{display:grid; grid-template-columns:1fr auto; gap:8px; margin-top:8px}
+select{width:100%; min-height:48px; padding:0 10px; background:#fff; border:2px solid var(--ink); border-radius:6px; font-size:17px}
+.step{display:flex; align-items:center; background:#fff; border:2px solid var(--ink); border-radius:6px}
+.step button{width:42px; min-height:44px; font-size:22px; font-weight:700; line-height:1}
+.step button:disabled{opacity:.35; cursor:default}
+.step output,.step span{min-width:22px; text-align:center; font-weight:700; font-variant-numeric:tabular-nums}
+.yield{margin-top:12px; font-size:16px}
+.buy{display:flex; justify-content:space-between; align-items:center; gap:12px; width:100%; min-height:56px; margin-top:14px; padding:0 18px; background:var(--ink); color:#fff; border-radius:6px; font-size:19px; font-weight:800}
+.buy:hover{background:#452a1d}
+.buy:active{transform:translateY(2px)}
+.added{min-height:32px; margin-top:8px; font-size:16px}
+.back{display:none}
+
+/* taster set */
+.set{background:#fff; padding-block:clamp(52px,7vw,96px)}
+.set .wrap{display:grid; grid-template-columns:1fr 1fr; gap:clamp(32px,6vw,96px); align-items:start}
+h2.big{font-size:clamp(32px,4vw,56px); line-height:1; letter-spacing:-.03em; font-weight:800; text-wrap:balance}
+.set p{margin-top:16px; max-width:46ch}
+.set .buy{width:auto; display:inline-flex; margin-top:22px}
+.sachets{display:flex; margin-top:28px; padding:0; list-style:none}
+.sachets li{flex:1; max-width:86px; min-width:0; height:104px; background:var(--b); border-top:14px solid rgba(36,20,13,.22); padding:8px 4px; font-size:14px; font-weight:700; line-height:1.1; text-align:center; transform:rotate(var(--r)); box-shadow:2px 4px 8px rgba(36,20,13,.2)}
+.how h3{font-size:22px; font-weight:800}
+.how ol{list-style:none; margin-top:12px}
+.how li{display:grid; grid-template-columns:104px 1fr; gap:16px; padding:14px 0; border-top:2px solid var(--ink)}
+.how b{font-size:22px; line-height:1.15}
+
+/* dates */
+.dates{padding-block:clamp(52px,7vw,96px)}
+.dates ol{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(20px,4vw,56px); margin-top:32px; padding:0; list-style:none}
+.dates time{display:block; font-size:clamp(30px,3.6vw,50px); line-height:1; font-weight:800; letter-spacing:-.03em}
+.dates li p{margin-top:10px; max-width:34ch}
+.post{margin-top:36px; font-size:19px; max-width:60ch}
+footer{background:var(--ink); color:#fff; padding-block:26px}
+
+/* cart */
+dialog{margin:0 0 0 auto; width:min(440px,100%); max-width:none; height:100vh; height:100dvh; max-height:none; border:0; padding:0; background:#fff; color:var(--ink)}
+dialog::backdrop{background:rgba(24,38,76,.55)}
+.cart{display:flex; flex-direction:column; height:100%; padding:20px 24px 24px}
+.cart-head{display:flex; justify-content:space-between; align-items:center}
+.cart-head h2{font-size:32px; font-weight:800; letter-spacing:-.03em}
+.close{min-height:44px; padding:0 6px}
+.lines{flex:1; overflow:auto; margin:12px -6px 0; padding:0 6px; list-style:none}
+.lines li{display:grid; grid-template-columns:12px 1fr auto; gap:4px 14px; padding:16px 0; border-bottom:1px solid #cfc8c4}
+.chip{grid-row:1/3; background:var(--b); border-radius:2px}
+.lines strong{font-size:19px}
+.lines small{display:block; font-size:15px}
+.line-ctl{grid-column:2/4; display:flex; justify-content:space-between; align-items:center; margin-top:6px}
+.empty{padding:28px 0}
+.empty p{margin-bottom:12px}
+.sums{padding-top:14px; border-top:2px solid var(--ink)}
+.sums div{display:flex; justify-content:space-between; padding:3px 0; font-variant-numeric:tabular-nums}
+.sums .total{font-size:22px; font-weight:800}
+.sums p{font-size:16px; margin-top:6px}
+
+@media (max-width:1040px){
+  .shop{grid-template-columns:minmax(0,1fr); gap:44px}
+  .bag{width:min(460px,calc(100% - 18px)); margin-inline:auto}
+  .back{display:inline-block}
+}
+@media (max-width:700px){
+  header nav{display:none}
+  .shop{padding-top:6px}
+  .ask{gap:12px}
+  .brew legend{float:none; width:100%; margin-bottom:2px}
+  .brew span{padding:0 12px}
+  .bowls{grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 14px; margin-top:18px}
+  .bowls li:nth-child(n){translate:none}
+  .bowls li:nth-child(even){translate:0 16px}
+  .bowl{width:100%}
+  .tape{padding-inline:10px}
+  .tape strong{font-size:16px}
+  .tape small{font-size:14px}
+  .bag{padding-inline:22px}
+  .set .wrap,.dates ol{grid-template-columns:minmax(0,1fr)}
+  .sachets li{font-size:12px}
+}
+@media (max-width:360px){.how li{grid-template-columns:84px 1fr}.bag{padding-inline:16px}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important; animation-delay:0s!important; transition-duration:.01ms!important; transition-delay:0s!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe5ee"/></linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#aeb9ca"/><stop offset=".55" stop-color="#e6ebf2"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <radialGradient id="depth"><stop offset=".72" stop-color="#1a0b05" stop-opacity="0"/><stop offset="1" stop-color="#1a0b05" stop-opacity=".42"/></radialGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfcfe"/><stop offset=".5" stop-color="#aeb8c6"/><stop offset="1" stop-color="#eef1f6"/></linearGradient>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#table">Loud Spoon</a>
+    <nav aria-label="Main"><a href="#set">Taster set</a><a href="#dates">Roasting and delivery</a></nav>
+    <button class="cart-btn" id="openCart" type="button">Cart <span id="count">0</span><span class="sr"> items</span></button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap shop" id="table" style="scroll-margin-top:70px">
+    <section aria-labelledby="title">
+      <h1 id="title">Six coffees, poured. Do&nbsp;you&nbsp;take&nbsp;milk?</h1>
+      <div class="ask">
+        <button class="jug" id="jug" type="button">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M35 17c9-2 10 15-1 15" fill="none" stroke="#24140d" stroke-width="3.5"/><path d="M5 9l8 5-3 25q0 3 4 3h18q4 0 4-3l-3-28z" fill="#dce6f7" stroke="#24140d" stroke-width="2.5" stroke-linejoin="round"/><path d="M12.4 20h21.6l2 19q0 3-4 3h-18q-4 0-4-3z" fill="#fff" stroke="#24140d" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <span id="jugText">Pour some in</span>
+        </button>
+        <fieldset class="brew" id="brew"><legend>I make it with</legend></fieldset>
+      </div>
+      <p class="advice" id="advice" aria-live="polite"></p>
+      <ul class="bowls" id="bowls"></ul>
+    </section>
+
+    <form class="bag" id="bag" aria-labelledby="bagName">
+      <h2 id="bagName" tabindex="-1"></h2>
+      <p class="origin" id="origin"></p>
+      <dl class="notes">
+        <div><dt>Black</dt><dd id="nBlack"></dd></div>
+        <div><dt>With milk</dt><dd id="nMilk"></dd></div>
+      </dl>
+      <fieldset class="sizes"><legend class="sr">Bag size</legend>
+        <label><input type="radio" name="size" value="250" checked><span>250 g <b id="p250"></b></span></label>
+        <label><input type="radio" name="size" value="1000"><span>1 kg <b id="p1000"></b></span></label>
+      </fieldset>
+      <div class="row">
+        <label><span class="sr">Grind</span><select id="grind"></select></label>
+        <div class="step" role="group" aria-label="Number of bags">
+          <button type="button" id="less" aria-label="One fewer">&minus;</button><output id="qty">1</output><button type="button" id="more" aria-label="One more">+</button>
+        </div>
+      </div>
+      <p class="yield" id="yield"></p>
+      <button class="buy" type="submit"><span>Add to cart</span><span id="price"></span></button>
+      <p class="added"><span id="added" role="status"></span> <button type="button" class="link" id="seeCart" hidden>See cart</button></p>
+      <a class="link back" href="#table" style="color:inherit">Back to the bowls</a>
+    </form>
+  </div>
+
+  <section class="set" id="set" style="scroll-margin-top:64px">
+    <div class="wrap">
+      <div>
+        <h2 class="big">Still torn? Set the table at home.</h2>
+        <p>All six coffees in 50 g bags. That is enough to line them up side by side, once black and once with milk.</p>
+        <ul class="sachets" id="sachets" aria-hidden="true"></ul>
+        <button class="buy" id="addSet" type="button"><span>Add the taster set</span><span>£18.00</span></button>
+        <p style="margin-top:10px"><span id="setNote"></span> <span id="setAdded" role="status"></span></p>
+      </div>
+      <div class="how">
+        <h3>How we taste them</h3>
+        <ol>
+          <li><b>12 g</b><span>Grind each coffee coarsely into its own bowl. Pour in 200 ml of water just off the boil.</span></li>
+          <li><b>4 minutes</b><span>Leave it alone. Then push the crust down with a spoon and lift off the foam.</span></li>
+          <li><b>10 minutes</b><span>Wait until it's cool enough to sip. Flavours get easier to tell apart as it cools.</span></li>
+          <li><b>Slurp</b><span>Loudly. The air carries the aroma to your nose, which does most of the tasting.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="dates" id="dates" style="scroll-margin-top:64px">
+    <div class="wrap">
+      <h2 class="big">If you order today</h2>
+      <ol>
+        <li><time id="dRoast"></time><p>We roast your beans. Tuesday is roasting day, and orders close at midnight on Monday.</p></li>
+        <li><time id="dPost"></time><p>Your bag goes in the post with the roast date on it.</p></li>
+        <li><time id="dBest"></time><p>It starts tasting its best. Fresh beans need about a week to settle, then stay good for five more.</p></li>
+      </ol>
+      <p class="post">Delivery is £3.50, or free when your coffee comes to £30 or more.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">Loud Spoon Coffee. Small roaster, noisy tasters.</div></footer>
+
+<dialog id="cart" aria-labelledby="cartTitle">
+  <div class="cart">
+    <div class="cart-head"><h2 id="cartTitle" tabindex="-1">Your cart</h2><button class="link close" id="closeCart" type="button">Close</button></div>
+    <ul class="lines" id="lines"></ul>
+    <div class="empty" id="empty"><p>Nothing in here yet. Pick a bowl and its bag will be ready to add.</p><button class="link" id="emptyBack" type="button">Back to the bowls</button></div>
+    <div class="sums" id="sums">
+      <div><span>Coffee</span><span id="sSub"></span></div>
+      <div><span>Delivery</span><span id="sShip"></span></div>
+      <div class="total"><span>Total</span><span id="sTotal"></span></div>
+      <p id="sNote"></p>
+      <button class="buy" id="checkout" type="button"><span>Check out</span></button>
+      <p id="sMsg" role="status"></p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // c = colour of the brew, m = colour with milk, bag = bag colour, v = [verdict black, verdict with milk]
+  const COFFEES = [
+    {id:'kite', name:'Kite Weather', origin:'Ethiopia, Guji. Light roast.', c:'#823f18', m:'#dfb287', bag:'#ffd84a', p:[12,43],
+      black:['Lemon tea','Apricot'], milk:['Sour','yoghurt'], v:['Bright and delicate','Milk turns it sour']},
+    {id:'bike', name:'Red Bicycle', origin:'Kenya, Nyeri. Light roast.', c:'#74290f', m:'#d6a27a', bag:'#ff8d78', p:[13.5,48.5],
+      black:['Blackcurrant','Grapefruit'], milk:['Berries,','but faint'], v:['Sharp and juicy','Milk hides the fruit']},
+    {id:'monday', name:'Slow Monday', origin:'Colombia, Huila. Medium roast.', c:'#5c2b14', m:'#cd9b6d', bag:'#ffb0cb', p:[11,39],
+      black:['Caramel','Red apple'], milk:['Toffee','Custard'], v:['Round and sweet','Good either way']},
+    {id:'porch', name:'Porch Light', origin:'Guatemala, Huehuetenango. Medium roast.', c:'#4a2010', m:'#c59062', bag:'#ffa552', p:[11,39],
+      black:['Cocoa','Orange peel'], milk:['Chocolate','orange'], v:['Soft and easy','Better with milk']},
+    {id:'ferry', name:'Night Ferry', origin:'Brazil and Sumatra. Dark roast.', c:'#2b130b', m:'#b88458', bag:'#d5c6ff', p:[10,36],
+      black:['Dark chocolate','Walnut'], milk:['Hot chocolate','Hazelnut'], v:['Heavy and bittersweet','Made for milk']},
+    {id:'early', name:'Early Finish', origin:'Colombia, Cauca. Decaf, medium roast.', c:'#53260f', m:'#cb9c72', bag:'#a5dfae', p:[11.5,41],
+      black:['Brown sugar','Plum'], milk:['Malted milk','Biscuit'], v:['Decaf, mellow','Decaf, fine with milk']}
+  ];
+  const SET = {id:'set', name:'Taster set', bag:'#24140d', p:[18]};
+  const byId = Object.fromEntries([...COFFEES, SET].map(c => [c.id, c]));
+  // dose = grams per cup
+  const BREWERS = {
+    any:{label:'Not sure yet', grind:'Whole beans', dose:15},
+    filter:{label:'Filter', grind:'Ground for filter', dose:15},
+    press:{label:'French press', grind:'Ground for French press', dose:18},
+    moka:{label:'Moka pot', grind:'Ground for moka pot', dose:15},
+    espresso:{label:'Espresso', grind:'Ground for espresso', dose:18}
+  };
+  const PICKS = {
+    black:{
+      any:['monday','It is sweet, never sharp, and forgiving however you brew it.'],
+      filter:['kite','Paper filters keep it clean enough to taste the apricot. Want it sharper? Try Red Bicycle.'],
+      press:['porch','A French press gives it more weight, and the orange still comes through.'],
+      moka:['monday','A moka pot brews strong, and the caramel keeps it from turning harsh.'],
+      espresso:['ferry','It makes a thick, chocolatey shot. For something sweeter, try Slow Monday.']
+    },
+    milk:{
+      any:['porch','Milk brings out the chocolate. Of the six, it changes the most for the better.'],
+      filter:['monday','Filter coffee is light, so you want one that stays sweet under the milk.'],
+      press:['porch','It has the weight to stand up to a good splash.'],
+      moka:['ferry','Strong pot, dark roast, hot milk. Think hot chocolate with a kick.'],
+      espresso:['ferry','You can still taste it through a whole flat white.']
+    }
+  };
+  const FREE = 30, SHIP = 3.5, MAX = 20;
+  const S = {milk:false, brewer:'any', sel:'monday', manual:false, qty:1, cart:[]};
+  const money = n => '£' + n.toFixed(2);
+  const sizeText = s => s === 1000 ? '1 kg' : s === 300 ? '6 × 50 g' : s + ' g';
+  const unit = l => byId[l.id].p[l.size === 1000 ? 1 : 0];
+
+  /* ---------- draw the bowls ---------- */
+  let spiral = 'M100 100';
+  for (let a = 0; a <= 7 * Math.PI; a += .2) {
+    const r = 60 * a / (7 * Math.PI);
+    spiral += `L${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`;
+  }
+  const bubbles = i => [0,1,2,3,4,5,6].map(k => {
+    const a = i * 1.3 + k * .13 + (k > 3 ? 2.1 : 0), r = 72 - (k % 3) * 2.5;
+    return `<circle cx="${(100 + r * Math.cos(a)).toFixed(1)}" cy="${(100 + r * Math.sin(a)).toFixed(1)}" r="${1.6 + (k * 7 % 4) * .6}" fill="#e7b98c" fill-opacity=".5" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/>`;
+  }).join('');
+  const words = a => a.map(w => `<b>${w}</b>`).join(' ');
+
+  $('bowls').innerHTML = COFFEES.map((c, i) => `
+    <li><button type="button" class="bowl" data-id="${c.id}" style="--c:${c.c};--m:${c.m};--i:${i};--r:${[-2,1.4,-1,1.8,-1.6,1][i]}deg">
+      <span class="dish">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle cx="100" cy="100" r="100" fill="url(#rim)"/>
+          <circle cx="100" cy="100" r="92" fill="url(#wall)"/>
+          <circle class="liquid" cx="100" cy="100" r="79"/>
+          <circle class="milk" cx="100" cy="100" r="79"/>
+          <path class="swirl" d="${spiral}" pathLength="1"/>
+          <circle cx="100" cy="100" r="79" fill="url(#depth)"/>
+          ${bubbles(i)}
+          <path d="M40 74Q50 48 75 37L80 46Q60 56 50 78Z" fill="#fff" opacity=".2"/>
+        </svg>
+        <span class="taste black">${words(c.black)}</span>
+        <span class="taste white">${words(c.milk)}</span>
+        <svg class="spoon" viewBox="0 0 200 200" aria-hidden="true">
+          <g transform="translate(145 55) rotate(45)">
+            <path d="M-3.5 -14L-5 -78Q-5 -86 0 -86T5 -78L3.5 -14Z" fill="url(#steel)" stroke="#78849a" stroke-width="1"/>
+            <ellipse rx="13" ry="18" fill="url(#steel)" stroke="#78849a" stroke-width="1"/>
+            <ellipse cy="1" rx="9" ry="13.5" fill="#6e7a8e" opacity=".4"/>
+          </g>
+        </svg>
+      </span>
+      <span class="tape"><strong>${c.name}</strong> <small class="verdict"></small></span>
+    </button></li>`).join('');
+
+  $('brew').insertAdjacentHTML('beforeend', Object.entries(BREWERS).map(([k, b]) =>
+    `<label><input type="radio" name="brewer" value="${k}"${k === 'any' ? ' checked' : ''}><span>${b.label}</span></label>`).join(''));
+  $('grind').innerHTML = Object.entries(BREWERS).map(([k, b]) => `<option value="${k}">${b.grind}</option>`).join('');
+  $('sachets').innerHTML = COFFEES.map((c, i) => `<li style="--b:${c.bag};--r:${[-3,2,-1,3,-2,2][i]}deg">${c.name}</li>`).join('');
+
+  /* ---------- table ---------- */
+  const pick = () => PICKS[S.milk ? 'milk' : 'black'][S.brewer];
+
+  function drawTable() {
+    const [pid, why] = pick();
+    if (!S.manual && S.sel !== pid) { S.sel = pid; clearAdded(); }
+    document.body.classList.toggle('milky', S.milk);
+    $('jugText').textContent = S.milk ? 'Back to black' : 'Pour some in';
+    document.querySelectorAll('.bowl').forEach(b => {
+      const c = byId[b.dataset.id];
+      b.setAttribute('aria-pressed', c.id === S.sel);
+      b.classList.toggle('pick', c.id === pid);
+      b.querySelector('.verdict').textContent = c.v[+S.milk];
+    });
+    const keep = document.activeElement && document.activeElement.id === 'pickLink';
+    $('advice').innerHTML = `Our spoon is in <button type="button" class="link" id="pickLink" style="padding:0">${byId[pid].name}</button>. ${why}`;
+    if (keep) $('pickLink').focus();
+    drawBag();
+  }
+
+  function drawBag() {
+    const c = byId[S.sel], size = +document.querySelector('[name=size]:checked').value;
+    const g = BREWERS[$('grind').value];
+    $('bag').style.setProperty('--bag', c.bag);
+    $('bagName').textContent = c.name;
+    $('origin').textContent = c.origin;
+    $('nBlack').textContent = c.black.join(', ').toLowerCase();
+    $('nMilk').textContent = ({kite:'sour yoghurt', bike:'berries, but faint', porch:'chocolate orange'})[c.id] || c.milk.join(', ').toLowerCase();
+    $('p250').textContent = money(c.p[0]);
+    $('p1000').textContent = money(c.p[1]);
+    $('qty').textContent = S.qty;
+    $('less').disabled = S.qty <= 1;
+    $('more').disabled = S.qty >= MAX;
+    $('yield').textContent = `About ${Math.floor(size * S.qty / g.dose)} cups, using ${g.dose} g for each. Roasted ${fmt(roast)}.`;
+    $('price').textContent = money(c.p[size === 1000 ? 1 : 0] * S.qty);
+    $('setNote').textContent = $('grind').value === 'any' ? 'Comes as whole beans.' : `Comes ${g.grind.toLowerCase()}, the grind you chose above.`;
+  }
+
+  function choose(id) {
+    S.sel = id; S.manual = true; S.qty = 1;
+    clearAdded(); drawTable();
+    if (matchMedia('(max-width:1040px)').matches) {
+      $('bag').scrollIntoView();
+      $('bagName').focus({preventScroll:true});
+    }
+  }
+  function clearAdded() { $('added').textContent = ''; $('seeCart').hidden = true; }
+
+  $('jug').onclick = () => { S.milk = !S.milk; drawTable(); };
+  $('brew').onchange = e => { S.brewer = e.target.value; $('grind').value = S.brewer; clearAdded(); drawTable(); };
+  $('bowls').onclick = e => { const b = e.target.closest('.bowl'); if (b) choose(b.dataset.id); };
+  $('advice').onclick = e => { if (e.target.id === 'pickLink') { choose(pick()[0]); S.manual = false; } };
+
+  $('bag').onchange = () => { clearAdded(); drawBag(); };
+  $('less').onclick = () => { S.qty = Math.max(1, S.qty - 1); clearAdded(); drawBag(); };
+  $('more').onclick = () => { S.qty = Math.min(MAX, S.qty + 1); clearAdded(); drawBag(); };
+  $('bag').onsubmit = e => {
+    e.preventDefault();
+    const size = +document.querySelector('[name=size]:checked').value, n = S.qty;
+    const got = add(S.sel, size, $('grind').value, n);
+    $('added').textContent = got ? `${got} × ${byId[S.sel].name} added.` : `That's our limit of ${MAX} per bag type.`;
+    $('seeCart').hidden = false;
+    S.qty = 1; drawBag();
+  };
+  $('addSet').onclick = () => {
+    $('setAdded').textContent = add('set', 300, $('grind').value, 1) ? 'Added to your cart.' : `That's our limit of ${MAX}.`;
+  };
+
+  /* ---------- cart ---------- */
+  const KEY = 'loud-spoon-cart';
+  const keyOf = l => [l.id, l.size, l.grind].join('|');
+  function add(id, size, grind, n) {
+    const key = [id, size, grind].join('|');
+    let l = S.cart.find(x => keyOf(x) === key);
+    if (!l) S.cart.push(l = {id, size, grind, n:0});
+    const before = l.n;
+    l.n = Math.min(MAX, l.n + n);
+    saveCart();
+    return l.n - before;
+  }
+  function saveCart() {
+    try { localStorage.setItem(KEY, JSON.stringify(S.cart)); } catch (_) {}
+    drawCart();
+  }
+  function loadCart() {
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY));
+      if (Array.isArray(d)) S.cart = d.filter(l => l && Object.hasOwn(byId, l.id) && Object.hasOwn(BREWERS, l.grind) &&
+        (l.id === 'set' ? l.size === 300 : [250,1000].includes(l.size)) && Number.isInteger(l.n) && l.n > 0 && l.n <= MAX);
+    } catch (_) {}
+  }
+  function drawCart() {
+    const count = S.cart.reduce((t, l) => t + l.n, 0);
+    const sub = S.cart.reduce((t, l) => t + l.n * unit(l), 0);
+    const ship = sub >= FREE ? 0 : SHIP;
+    $('count').textContent = count;
+    $('lines').hidden = $('sums').hidden = !count;
+    $('empty').hidden = !!count;
+    $('lines').innerHTML = S.cart.map(l => {
+      const c = byId[l.id], k = keyOf(l);
+      return `<li style="--b:${c.bag}"><span class="chip"></span>
+        <span><strong>${c.name}</strong><small>${sizeText(l.size)}, ${BREWERS[l.grind].grind.toLowerCase()}</small></span><b>${money(unit(l) * l.n)}</b>
+        <span class="line-ctl"><span class="step" role="group" aria-label="Quantity of ${c.name}">
+          <button type="button" data-k="${k}" data-a="less" aria-label="One fewer ${c.name}"${l.n <= 1 ? ' disabled' : ''}>&minus;</button><span>${l.n}</span><button type="button" data-k="${k}" data-a="more" aria-label="One more ${c.name}"${l.n >= MAX ? ' disabled' : ''}>+</button></span>
+          <button type="button" class="link" data-k="${k}" data-a="drop" aria-label="Remove ${c.name}">Remove</button></span></li>`;
+    }).join('');
+    $('sSub').textContent = money(sub);
+    $('sShip').textContent = ship ? money(ship) : 'Free';
+    $('sTotal').textContent = money(sub + ship);
+    $('sNote').textContent = ship ? `${money(FREE - sub)} more and delivery is free.` : `Roasted ${fmt(roast)}, posted the day after.`;
+    $('sMsg').textContent = '';
+  }
+  $('lines').onclick = e => {
+    const b = e.target.closest('[data-a]'); if (!b) return;
+    const {k, a} = b.dataset, l = S.cart.find(x => keyOf(x) === k); if (!l) return;
+    if (a === 'drop') S.cart = S.cart.filter(x => x !== l);
+    else l.n = Math.min(MAX, Math.max(1, l.n + (a === 'more' ? 1 : -1)));
+    saveCart();
+    // the list was redrawn, so put keyboard focus back where it was
+    const same = [...$('lines').querySelectorAll('button:not(:disabled)')].filter(x => x.dataset.k === k);
+    (same.find(x => x.dataset.a === a) || same[0] || $('cartTitle')).focus();
+  };
+  const cart = $('cart');
+  const openCart = () => { drawCart(); cart.showModal(); };
+  $('openCart').onclick = $('seeCart').onclick = openCart;
+  $('closeCart').onclick = () => cart.close();
+  $('emptyBack').onclick = () => { cart.close(); $('table').scrollIntoView(); };
+  cart.onclick = e => { if (e.target === cart) cart.close(); };
+  $('checkout').onclick = () => { $('sMsg').textContent = 'Payment isn’t connected in this demo. Your cart is saved on this device.'; };
+
+  /* ---------- dates: next Tuesday after today ---------- */
+  const today = new Date();
+  const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const roast = plus(today, ((2 - today.getDay() + 7) % 7) || 7);
+  function fmt(d) { return new Intl.DateTimeFormat('en-GB', {weekday:'short', day:'numeric', month:'short'}).format(d); }
+  [['dRoast', 0], ['dPost', 1], ['dBest', 7]].forEach(([id, n]) => { $(id).textContent = fmt(plus(roast, n)); });
+
+  // some browsers restore old form choices on reload, so start from a known state
+  document.querySelector('[name=brewer][value=any]').checked = true;
+  document.querySelector('[name=size][value="250"]').checked = true;
+  $('grind').value = 'any';
+  loadCart(); drawTable(); drawCart();
+})();
+</script>
+</body>
+</html>

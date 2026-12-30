@@ -1,19 +1,19 @@
-# Если варианты повторяются
+# When Concepts Start Repeating
 
-Выбери один подход, который меняет решение. Не применяй весь список к каждому проекту.
+Pick one approach that changes the underlying decision. Do not apply the whole list to every project.
 
-## Измени то, с чего начинается знакомство
+## Change where the experience begins
 
-- **Покажи скрытое.** Найди след процесса, который обычно исчезает из готового результата. В портфолио переводчика это может быть одно слово с несколькими одинаково верными переводами. Покажи, как выбор слова меняет голос всего диалога.
-- **Начни с решения посетителя.** Если посетители тратят время на выбор, дай им совершить часть выбора прямо на первом экране. Для театра важным вопросом может быть, что действительно видно с конкретного места.
-- **Сопоставь два факта.** Найди пару, между которой пользователь постоянно переключается. Для команды доставки можно совместить обещанное и реальное время на общей шкале. Даже без отдельных эффектов станет виден момент, где накапливается задержка.
-- **Построй на авторской детали.** Найди смешную оговорку, повторяющийся мотив, реальный масштаб или непривычный ракурс в исходных работах. Один точный неподвижный кадр с нужной фразой может выдержать всю страницу.
-- **Откажись от очевидной метафоры.** Отложи первую ассоциацию с профессией. Посмотри, чем отличается конкретный человек, место или рабочая привычка. Если придуманное действие требует длинного обучения, попробуй выразить связь через последовательность, набор или расположение самого материала.
+- **Reveal what is usually hidden.** Surface a trace of the process that disappears in the finished output. In a translator's portfolio, that might be a single word with several equally valid translations, showing how each choice shifts the tone of the entire dialogue.
+- **Start with the visitor's decision.** If visitors spend time weighing a choice, let them test part of it right on the opening screen. For a theater, the real question might be what the stage actually looks like from a specific seat.
+- **Pair two related facts.** Find the pair users keep switching back and forth between. For a delivery team, place promised and actual times on the same timeline. Even without flashy effects, the exact point where delays pile up becomes clear.
+- **Build around an authorial detail.** Look for a funny slip, a recurring motif, real physical scale, or an unusual angle in the source material. One sharp static frame with the right line of copy can carry the whole page.
+- **Drop the obvious metaphor.** Set aside the first association for the industry. Look at what distinguishes this specific person, place, or working habit. If a clever interaction requires a long explanation, express the connection through sequence, pairing, or arrangement of the material itself.
 
-## Проверь разницу
+## Test the difference
 
-Представь три маленьких силуэта страниц. Для каждого укажи самый крупный объект, куда сначала смотрит посетитель и что он может сделать. Если совпадают все три ответа, замени источник идеи. Смена шрифта годится в качестве самостоятельной концепции, когда сам шрифт раскрывает содержание.
+Picture three tiny silhouettes of the pages. For each one, name the largest object, where the visitor looks first, and what they can do. If all three answers match, replace the concept source. Changing the typeface only counts as its own concept when the typeface itself carries the meaning.
 
-Если два варианта сильны, сравни их с одинаковым содержанием и на одном устройстве. Обоснуй выбор отличием, которое пользователь сможет заметить. Подсказки «оригинальный», «ручной», «смелый» исключи из обоснования.
+When two directions are both strong, compare them with identical content on the same device. Justify the choice using a difference the visitor can actually notice. Exclude words like "original," "handcrafted," or "bold" from the reasoning.
 
-Эти примеры показывают способ искать материал. Ищи новые решения для нового брифа.
+These prompts illustrate how to look for material. Invent fresh solutions for each new brief.

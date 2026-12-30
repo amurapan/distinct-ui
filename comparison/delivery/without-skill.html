@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Dispatch board</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --page:#e9edf0; --panel:#fff; --ink:#16212b; --muted:#53616d; --line:#d7dee3; --rule:#eaeef1;
+  --dot:#7b8a96; --late:#c62f30; --late-ink:#b32425; --warn:#fbb315; --warn-ink:#765000;
+  --good-ink:#006c10; --accent:#1c4c9c; --on-accent:#fff; --tint:#e6eefa;
+}
+@media (prefers-color-scheme:dark){:root{
+  --page:#0e1317; --panel:#182026; --ink:#e8edf1; --muted:#9fadb8; --line:#323d46; --rule:#252e35;
+  --dot:#8595a1; --late:#d23b3c; --late-ink:#ff948f; --warn:#fbb315; --warn-ink:#f7c251;
+  --good-ink:#6bce6e; --accent:#8bb8f5; --on-accent:#0e1a2b; --tint:#20314a;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,p,ul,fieldset{margin:0;padding:0}
+ul{list-style:none} fieldset{border:0;min-width:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px 40px}
+header{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 20px;padding:16px 0}
+h1{font-size:20px;font-weight:700}
+.demo{color:var(--muted);margin-left:auto;font-size:14px}
+.top{display:grid;grid-template-columns:minmax(320px,390px) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:var(--panel);border-radius:10px;min-width:0}
+h2{font-size:17px;font-weight:700}
+.sub{color:var(--muted);font-size:14px}
+
+/* queue */
+.qhead{padding:16px 16px 10px}
+.q{padding:0 8px 8px}
+.item{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:9px 8px}
+.item:hover{background:var(--rule)}
+.item[aria-expanded=true]{background:var(--tint)}
+.mins{text-align:right;color:var(--late-ink);line-height:1.1;font-size:12px}
+.mins b{display:block;font-size:25px;font-weight:700}
+.tight .mins{color:var(--warn-ink)}
+.who{font-weight:600;display:block}
+.item .sub{display:block}
+.group{padding:12px 16px 4px;font-size:14px;font-weight:600;color:var(--muted)}
+.done{border-top:1px solid var(--line);padding:12px 16px 16px}
+.done-h{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.done h3{font-size:14px}
+.done li{padding-top:8px;font-size:14px}
+.link{background:none;border:0;padding:6px 0;color:var(--accent);text-decoration:underline;text-underline-offset:3px;text-align:left}
+.done li .link{padding:0}
+
+/* decision */
+.detail{padding:20px 24px 24px}
+.dh{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;align-items:start}
+.dh h2{font-size:22px;line-height:1.25}
+.calls{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--muted)}
+.situation{margin:12px 0 18px;max-width:70ch}
+.situation strong{font-weight:700}
+.t-late{color:var(--late-ink)} .t-tight{color:var(--warn-ink)} .t-ok{color:var(--good-ink)}
+legend{font-weight:700;padding:0 0 8px}
+.opt{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:2px 12px;padding:11px 14px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer}
+.opt:hover{border-color:var(--muted)}
+.opt:has(:checked){border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.opt input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
+.opt b{font-weight:600}
+.opt .arr{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.opt .eff{grid-column:2/-1;font-size:14px;color:var(--muted)}
+.best{color:var(--ink);font-weight:600}
+.msg{margin-top:14px}
+.msg label{display:flex;gap:10px;align-items:center;min-height:32px;font-weight:600}
+.msg input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+textarea{width:100%;border:1px solid var(--line);border-radius:7px;background:var(--panel);padding:9px 11px;resize:vertical;display:block;margin-top:4px;font-size:16px}
+textarea[hidden]{display:none}
+.go{margin-top:14px;min-height:46px;padding:10px 20px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:700}
+.go:hover{filter:brightness(1.1)}
+.empty{padding:40px 0;max-width:46ch}
+
+/* board */
+.board{margin-top:16px;padding:16px 20px 18px}
+.bh{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-bottom:8px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted);margin-right:auto}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{border:0;background:none;min-height:38px;padding:0 14px;font-size:14px;font-weight:600}
+.seg button:focus-visible{outline-offset:-3px}
+.seg [aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.row{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:center;border-top:1px solid var(--rule)}
+.row.on{background:var(--tint)}
+.name{padding:5px 8px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.name b{font-weight:600}
+.name span{font-size:13px;color:var(--muted);white-space:nowrap}
+.name span.t-late{color:var(--late-ink);font-weight:600}
+.name span.t-tight{color:var(--warn-ink);font-weight:600}
+.track{position:relative;height:36px;margin:0 20px}
+.axis .track{height:26px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.axis{border:0}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.axis .n{color:var(--ink);font-weight:700}
+.g{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.g.n{background:var(--ink)}
+.tail{position:absolute;top:50%;height:4px;margin-top:-2px;background:var(--late);opacity:.55}
+.stop{position:absolute;top:50%;width:24px;height:28px;margin:-14px 0 0 -12px;padding:0;border:0;background:none;display:grid;place-items:center;border-radius:6px}
+.mk{display:block;width:11px;height:11px;border-radius:50%;background:var(--dot)}
+.mk.tight{border-radius:1px;background:var(--warn);width:13px;height:13px;transform:rotate(45deg);box-shadow:0 0 0 1px var(--warn-ink)}
+.mk.late{width:auto;min-width:32px;height:20px;border-radius:4px;background:var(--late);color:#fff;font-size:12.5px;font-weight:700;line-height:20px;text-align:center;padding:0 5px}
+.key .mk.late{min-width:0}
+.mk.pick{background:var(--panel);border:3px solid var(--dot)}
+.stop:hover .mk,.stop.sel .mk{outline:2px solid var(--ink);outline-offset:2px}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--panel);padding:8px 11px;border-radius:7px;font-size:13px;max-width:250px;white-space:pre-line}
+#tip[hidden]{display:none}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-top:1px solid var(--rule);vertical-align:top}
+th{border:0;color:var(--muted);font-weight:600}
+td.num{font-variant-numeric:tabular-nums}
+td .link{padding:0}
+.find{width:min(100%,340px);min-height:42px;border:1px solid var(--line);border-radius:7px;background:var(--panel);padding:0 12px;margin:4px 0 8px;font-size:16px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:8;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--panel);border-radius:9px;padding:8px 18px;display:flex;gap:16px;align-items:center}
+#toast:empty{display:none}
+#toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;min-height:36px}
+
+@media (max-width:860px){
+  .wrap{padding:0 12px 80px}
+  .top{grid-template-columns:minmax(0,1fr)}
+  .demo{margin-left:0;width:100%}
+  .detail{padding:16px}
+  .q .detail{padding:10px 8px 20px}
+  .q .detail .dh h2,.q .detail .dh .sub.addr{font-size:15px}
+  .go{width:100%}
+  .calls .btn{min-height:44px}
+  .board{padding:14px 12px}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .axis .name{display:none}
+  .name{padding:7px 4px 0}
+  .track{margin:0 14px;height:32px}
+  .mk.late{min-width:0;width:14px;height:14px;padding:0;font-size:0;border-radius:3px}
+  .key .mk.late{width:14px}
+  th,td{padding:8px 5px}
+}
+@media (max-width:480px){.opt{grid-template-columns:20px minmax(0,1fr)}.opt .arr{grid-column:2;text-align:left}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Dispatch board</h1>
+    <span>Wednesday 30 December, <b>14:10</b></span>
+    <span class="demo">Sample data, clock paused. No texts are sent.</span>
+  </header>
+  <main>
+    <div class="top">
+      <section class="panel" aria-labelledby="qh">
+        <div class="qhead"><h2 id="qh" tabindex="-1"></h2><p class="sub" id="qs"></p></div>
+        <div id="queue"></div>
+        <div id="done"></div>
+      </section>
+      <section class="panel" id="side" aria-label="Selected delivery"><div class="detail" id="detail"></div></section>
+    </div>
+    <section class="panel board" aria-labelledby="bh">
+      <div class="bh">
+        <h2 id="bh">All 12 drivers</h2>
+        <div class="key" id="key">
+          <span><i class="mk"></i>On time</span>
+          <span><i class="mk tight"></i>10 min spare or less</span>
+          <span><i class="mk late"></i>Late; the line starts when it was due</span>
+          <span id="pickkey" hidden><i class="mk pick"></i>Parcel handover</span>
+        </div>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" data-view="time">Timeline</button><button type="button" data-view="list">List</button>
+        </div>
+      </div>
+      <div id="time"></div>
+      <div id="list" hidden>
+        <input class="find" id="find" type="search" placeholder="Customer, address or driver" aria-label="Find a delivery">
+        <table><thead><tr><th scope="col">Delivery</th><th scope="col">Driver</th><th scope="col">Due by</th><th scope="col">Expected</th></tr></thead><tbody id="rows"></tbody></table>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="tip" hidden></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* Times are minutes from 14:10. Positions are grid units: 3 minutes' drive each.
+   A stop is "customer|address|goods", x, y, end of its two-hour promised window. */
+const NOW = 850, DRIVE = 3, SERVICE = 5, HANDOVER = 5, TIGHT = 10;
+const RAW = [
+ ['Marta Silva',3,4,35,'Flat tyre on Canal Road. The van should be moving again at about 14:45.','Flat tyre',[
+  ['Bloom & Fern|12 Weir Street|wedding flowers',4,6,20],['Ellis Dental|3 Park Row|lab samples kit',6,7,50],['J. Whitlock|41 Park Row|groceries',8,7,80],['Corner Press|9 Station Road|paper stock',8,4,110],['R. Adeyemi|77 Mill Lane|desk chair',5,3,140]]],
+ ['Owen Clarke',5,5,2,'','',[
+  ['Kiln Café|5 Market Square|coffee beans',6,4,50],['S. Duarte|18 Abbey Walk|parcel',7,3,50],['Northside Vets|2 Abbey Walk|pet medicine',9,3,80],['P. Lindqvist|60 Station Road|bookcase',9,6,110]]],
+ ['Priya Nair',10,8,18,'Held at the Harbour Hospital loading bay. Should be released at about 14:28.','Held at loading bay',[
+  ['Harbour Pharmacy|1 Quay Street|prescriptions',11,9,20],['T. Okafor|22 Quay Street|groceries',9,9,50],['The Net Loft|8 Dock Road|table linen',7,9,50],['M. Hughes|31 Dock Road|parcel',6,10,110]]],
+ ['Tomasz Zielinski',1,8,4,'Foundry Street was closed this morning, so this stop was skipped. The street is open again.','Skipped a stop',[
+  ['L. Carver|14 Hill Rise|parcel',2,9,80],['Hilltop School|Hill Rise|art supplies',3,10,80],['D. Moreau|6 Foundry Street|birthday cake',1,6,-10],['Ash Joinery|29 Foundry Street|hinges and screws',3,5,110]]],
+ ['Aisha Khan',7,1,3,'','',[
+  ['C. Bennett|4 Southgate|groceries',8,1,20],['Southgate Gym|50 Southgate|towels',10,1,50],['V. Petrov|13 Orchard Way|parcel',11,3,80],['Orchard Nursery|40 Orchard Way|nappies',11,5,80],['H. Lang|7 Elm Close|lamp',9,5,110]]],
+ ['Luca Romano',4,1,22,'Stuck behind an accident on the southern ring road. Police expect it to clear at about 14:32.','Stuck in traffic',[
+  ['Fig & Olive|16 Mill Lane|fresh fish',2,1,20],['K. Osei|3 Tanner Street|parcel',1,2,50],['Tanner Clinic|20 Tanner Street|dressings',1,4,50],['B. Novak|52 Mill Lane|groceries',3,2,110]]],
+ ['Grace Obi',6,9,1,'','',[
+  ['A. Rossi|11 Chapel Street|parcel',5,8,20],['Chapel Bakery|2 Chapel Street|flour',5,10,50],['F. Jensen|8 Hill Rise|garden tools',3,8,80],['W. Tan|35 Weir Street|parcel',2,7,80]]],
+ ['Ben Fischer',11,1,12,'Ben waited 15 minutes at the last door and has one more stop before this one.','Behind schedule',[
+  ['Y. Haddad|6 Eastfield|parcel',12,2,50],['Eastfield Care Home|30 Eastfield|prescriptions',12,5,20],['G. Murphy|19 Elm Close|groceries',10,6,80],['Dock Road Garage|44 Dock Road|brake pads',9,8,110]]],
+ ['Hana Sato',2,3,0,'','',[
+  ['I. Fraser|27 Canal Road|parcel',2,5,50],['Lock Keepers Inn|1 Canal Road|glassware',4,5,50],['N. Costa|9 Market Square|groceries',4,3,80],['Q. Ferris|33 Abbey Walk|parcel',6,2,80]]],
+ ['Danny Brooks',8,9,5,'','',[
+  ['Pier Hotel|90 Quay Street|laundry',9,10,50],['O. Lindgren|71 Quay Street|parcel',11,10,50],['Saltbox Studio|5 Harbour View|canvas',12,8,80],['E. Mbeki|28 Harbour View|groceries',12,6,110]]],
+ ['Elif Demir',8,5,3,'','',[
+  ['Park Row Deli|15 Park Row|cheese',7,5,20],['Z. Ahmed|58 Park Row|parcel',7,7,50],['U. Keller|20 Weir Street|printer',5,7,80],['Weir Street Library|48 Weir Street|books',4,8,80]]],
+ ['Noah Martin',0,1,6,'','',[
+  ['X. Laurent|2 Westway|parcel',0,3,50],['Westway Motors|39 Westway|headlamps',0,5,50],['J. Sorensen|17 Foundry Street|groceries',2,6,80],['Old Forge Pottery|50 Foundry Street|clay',2,8,110]]]
+];
+const stops = {};
+let plan = RAW.map(([name,x,y,free,cause,short,list],i) => ({
+  name, x, y, free, cause, short, phone:'555-01'+String(10+i),
+  items: list.map(([s,sx,sy,end],j) => {
+    const id = i+'-'+j, [who,addr,goods] = s.split('|');
+    return stops[id] = {id, who, addr, goods, x:sx, y:sy, end, phone:'555-01'+String(30+i*5+j).padStart(2,'0').slice(-2)};
+  })
+})).sort((a,b) => a.name.localeCompare(b.name));
+
+let decided = {}, order = [], past = [], sel = null, view = 'time', opts = [], toastTimer;
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clock = m => { const a = NOW+m; return String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0'); };
+const first = n => n.split(' ')[0];
+const narrow = matchMedia('(max-width:860px)');
+
+/* ---------- planning ---------- */
+function run(p){
+  const out = {};
+  p.forEach(d => {
+    let t = d.free, at = d;
+    d.items.forEach((s,i) => {
+      let eta = t + DRIVE*(Math.abs(s.x-at.x)+Math.abs(s.y-at.y));
+      if (s.pickup) t = eta + HANDOVER;
+      else { eta = Math.max(eta, s.end-120); t = eta + SERVICE; }
+      out[s.id] = {eta, late: s.pickup ? 0 : eta-s.end, d, i, s};
+      at = s;
+    });
+  });
+  return out;
+}
+const state = r => r.late > 0 ? 'late' : r.late >= -TIGHT ? 'tight' : 'ok';
+const copy = p => p.map(d => ({...d, items:[...d.items]}));
+const total = r => Object.values(r).reduce((n,x) => n+Math.max(0,x.late), 0);
+const hasPickup = d => d.items.some(s => s.pickup);
+
+function buildOptions(id){
+  const now = run(plan), cur = now[id], list = [];
+  const add = (key,title,short,p) => { const r = run(p); list.push({key,title,short,plan:p,r,eta:r[id]?.eta,late:r[id]?.late,total:total(r)}); };
+  const D = p => p.find(d => d.name === cur.d.name);
+  const late = cur.late > 0;
+  add('keep', late ? 'Keep the route as it is' : 'Leave as planned', late ? 'Route kept' : 'Left as planned', plan);
+
+  const lead = cur.d.items[0].pickup ? 1 : 0;       // a promised handover always stays first
+  if (cur.i > lead) {
+    const p = copy(plan), it = D(p).items;
+    it.splice(lead, 0, it.splice(cur.i,1)[0]);
+    if (cur.eta - run(p)[id].eta >= 5) add('next', `${first(cur.d.name)} delivers this ${lead ? 'right after the handover' : 'next'}`, 'Moved up the route', p);
+  }
+  if (late && !hasPickup(cur.d)) {
+    const found = [];
+    plan.forEach(h => {
+      if (h.name === cur.d.name || hasPickup(h)) return;
+      const p = copy(plan), from = D(p), to = p.find(d => d.name === h.name);
+      const meet = to.free + DRIVE*(Math.abs(to.x-from.x)+Math.abs(to.y-from.y));
+      from.free = Math.max(from.free, meet+HANDOVER);   // the first van waits for the handover
+      from.items.splice(cur.i,1);
+      to.items.unshift({pickup:true,id:'p'+id,of:id,x:from.x,y:from.y,from:from.name}, cur.s);
+      const r = run(p);
+      if (cur.eta - r[id].eta >= 10) found.push({p,h,meet,t:total(r),eta:r[id].eta});
+    });
+    found.sort((a,b) => a.t-b.t || a.eta-b.eta).slice(0,2).forEach(f =>
+      add('hand'+f.h.name, `Hand over to ${f.h.name}, meeting ${first(cur.d.name)} at ${clock(f.meet)}`, `Handed to ${f.h.name}`, f.p));
+  }
+  const p = copy(plan);
+  D(p).items = D(p).items.filter(s => s.id !== id && s.of !== id);
+  add('rebook','Rebook for tomorrow','Rebooked for tomorrow',p);
+
+  list.forEach(o => o.effect = effect(now,o,id));
+  const real = list.slice(0,-1);
+  const best = real.reduce((a,b) => b.total < a.total ? b : a);
+  best.pick = true;
+  best.best = real.length > 1 && late;
+  return list;
+}
+function effect(now,o,id){
+  if (o.key === 'keep') return 'Nothing changes for other deliveries.';
+  const worse = [], fixed = []; let shorter = 0;
+  Object.keys(now).forEach(k => {
+    if (k === id || !o.r[k] || now[k].s.pickup) return;
+    const a = Math.max(0,now[k].late), b = Math.max(0,o.r[k].late);
+    if (b > a) worse.push(`${now[k].s.who} ${b} min late`);
+    else if (a && !b) fixed.push(now[k].s.who);
+    else if (b < a) shorter++;
+  });
+  const out = [worse.length ? `Makes ${worse.join(', ')}.` : 'Makes no other delivery late.'];
+  if (fixed.length) out.push(`Gets ${fixed.join(', ')} back on time.`);
+  if (shorter) out.push(`Shortens ${shorter} other ${shorter>1?'delays':'delay'}.`);
+  return out.join(' ');
+}
+
+/* ---------- queue ---------- */
+function openItems(r){
+  return Object.values(r).filter(x => !x.s.pickup && state(x) !== 'ok' &&
+    !(decided[x.s.id] && x.eta <= decided[x.s.id].eta+5)).sort((a,b) => b.late-a.late);
+}
+function renderQueue(r){
+  const open = openItems(r), late = open.filter(x => x.late > 0), tight = open.filter(x => x.late <= 0);
+  $('qh').textContent = late.length ? `${late.length} late ${late.length>1?'deliveries need':'delivery needs'} a decision` : 'No late deliveries to decide';
+  $('qs').textContent = late.length ? 'Longest delay first' : tight.length ? 'Some are still close to their limit.' : 'Every late delivery has been dealt with.';
+  const li = x => `<li class="${state(x)}"><button type="button" class="item" data-id="${x.s.id}" aria-expanded="${sel===x.s.id}">
+    <span class="mins"><b>${Math.abs(x.late)}</b>${x.late>0?'min late':'min spare'}</span>
+    <span><span class="who">${esc(x.s.who)}</span><span class="sub">Due by ${clock(x.s.end)}, expected ${clock(x.eta)}</span><span class="sub">${esc(x.d.name)}${decided[x.s.id]?'. Slipped since you decided':x.d.short?', '+x.d.short.toLowerCase():''}</span></span></button></li>`;
+  $('queue').innerHTML = (late.length ? `<ul class="q">${late.map(li).join('')}</ul>` : '') +
+    (tight.length ? `<h3 class="group">Could still slip</h3><ul class="q">${tight.map(li).join('')}</ul>` : '');
+  $('done').innerHTML = order.length ? `<div class="done"><div class="done-h"><h3>Decided</h3><button type="button" class="link" data-undo>Undo last</button></div><ul>${
+    order.slice().reverse().map(id => `<li><b>${esc(stops[id].who)}</b><br><span class="sub">${esc(decided[id].short)}${r[id] ? `, expected ${clock(r[id].eta)}, ${lateness(r[id].late)}` : ''}.${decided[id].tell ? ' Customer text written.' : ''}</span></li>`).join('')}</ul></div>` : '';
+}
+
+/* ---------- decision ---------- */
+const lateness = n => n > 0 ? `${n} min late` : 'on time';
+function message(o){
+  const s = stops[sel];
+  if (o.key === 'rebook') return `Hello, we are sorry, we cannot deliver your ${s.goods} today. We will bring it tomorrow. Reply to this text if that does not suit you.`;
+  return o.late > 0 ? `Hello, your delivery (${s.goods}) is running late. We now expect to arrive at about ${clock(o.eta)}. We are sorry for the wait.`
+    : `Hello, your delivery (${s.goods}) is on its way. We expect to arrive at about ${clock(o.eta)}.`;
+}
+function renderDetail(r){
+  const el = $('detail'), x = r[sel];
+  if (!x) {
+    opts = [];
+    const n = openItems(r).length;
+    el.innerHTML = `<div class="empty"><h2>${n ? 'Choose a delivery' : 'Nothing left to decide'}</h2><p class="sub">${n ? 'Pick one from the list to compare what you can do about it.' : 'You can still open any stop on the board below to change its plan.'}</p></div>`;
+    return;
+  }
+  opts = buildOptions(sel);
+  const s = x.s, st = state(x);
+  const when = st === 'ok' ? `<strong class="t-ok">On time.</strong> Expected ${clock(x.eta)}, due by ${clock(s.end)}.`
+    : st === 'tight' ? `<strong class="t-tight">${-x.late} min to spare.</strong> Expected ${clock(x.eta)}, due by ${clock(s.end)}.`
+    : `<strong class="t-late">${x.late} min late.</strong> It was promised by ${clock(s.end)}${s.end<0?', which has already passed,':''} and is expected at ${clock(x.eta)}.`;
+  el.innerHTML = `<div class="dh"><div><h2 id="dt" tabindex="-1">${esc(s.who)}</h2><p class="sub addr">${esc(s.addr)}, ${esc(s.goods)}</p></div>
+    <div class="calls"><a class="btn" href="tel:${s.phone}">Call customer</a><a class="btn" href="tel:${x.d.phone}">Call ${esc(first(x.d.name))}</a></div></div>
+    <p class="situation">${when} ${st !== 'ok' && x.d.cause ? esc(x.d.cause) : ''}</p>
+    <form id="form"><fieldset><legend>What do you want to do?</legend>${opts.map((o,i) => `<label class="opt"><input type="radio" name="opt" value="${i}" ${o.pick?'checked':''}>
+      <b>${esc(o.title)}</b><span class="arr">${o.eta==null ? 'Not today' : `${clock(o.eta)}, <span class="t-${o.late>0?'late':'ok'}">${lateness(o.late)}</span>`}</span>
+      <span class="eff">${o.best?'<span class="best">Least total lateness.</span> ':''}${esc(o.effect)}</span></label>`).join('')}</fieldset>
+    <div class="msg"><label><input type="checkbox" id="tell"> Text the customer</label><textarea id="text" rows="2" aria-label="Text to the customer"></textarea></div>
+    <button class="go" id="go"></button></form>`;
+  syncOption();
+}
+const chosen = () => opts[+document.querySelector('input[name=opt]:checked').value];
+function syncOption(){
+  const o = chosen();
+  $('tell').checked = o.key === 'rebook' || o.late > 0;
+  $('text').hidden = !$('tell').checked;
+  $('text').value = message(o);
+  syncGo();
+}
+function syncGo(){
+  const o = chosen(), verb = o.key==='keep' ? (o.late>0?'Keep route':'Leave as planned') : o.key==='next' ? 'Move it up' : o.key==='rebook' ? 'Rebook' : 'Hand over';
+  $('go').textContent = verb + ($('tell').checked ? ' and text customer' : '');
+}
+function placeDetail(){
+  const li = narrow.matches && sel && document.querySelector(`.item[data-id="${sel}"]`);
+  (li ? li.parentNode : $('side')).appendChild($('detail'));
+  $('side').hidden = narrow.matches && (!!li || !sel);
+}
+
+/* ---------- board ---------- */
+function renderBoard(r){
+  const all = Object.values(r), end = Math.max(115, ...all.map(x => x.eta+5)), pc = m => (Math.max(-10,m)+10)/(end+10)*100;
+  const ticks = []; for (let m = 20; m <= end; m += 30) ticks.push(m);
+  const grid = ticks.map(m => `<i class="g" style="left:${pc(m)}%"></i>`).join('') + `<i class="g n" style="left:${pc(0)}%"></i>`;
+  $('time').innerHTML = `<div class="row axis" aria-hidden="true"><div class="name"></div><div class="track"><span class="n" style="left:${pc(0)}%">Now</span>${ticks.map(m => `<span style="left:${pc(m)}%">${clock(m)}</span>`).join('')}</div></div>` +
+  plan.map(d => {
+    const xs = d.items.map(s => r[s.id]), late = xs.filter(x => x.late>0).length, tight = xs.some(x => !x.s.pickup && state(x)==='tight');
+    const label = late ? `<span class="t-late">${late} late</span>` : tight ? '<span class="t-tight">Tight</span>' : `<span>${xs.length ? 'On time' : 'Route clear'}</span>`;
+    return `<div class="row ${r[sel]?.d===d?'on':''}"><div class="name"><b>${esc(d.name)}</b>${label}</div><div class="track">${grid}${
+      xs.filter(x => x.late>0).map(x => `<i class="tail" style="left:${pc(x.s.end)}%;width:${pc(x.eta)-pc(x.s.end)}%"></i>`).join('')}${
+      xs.map(x => {
+        const p = x.s.pickup, st = p ? 'pick' : state(x);
+        const tip = p ? `Handover from ${x.s.from}\n${stops[x.s.of].who}, about ${clock(x.eta)}` : `${x.s.who}\nExpected ${clock(x.eta)}, due by ${clock(x.s.end)}\n${x.late>0?x.late+' min late':-x.late+' min to spare'}`;
+        return `<button type="button" class="stop ${sel===x.s.id?'sel':''}" style="left:${pc(x.eta)}%" data-id="${p?x.s.of:x.s.id}" data-tip="${esc(tip)}" aria-label="${esc(tip.replace(/\n/g,'. '))}"><span class="mk ${st}">${st==='late'?'+'+x.late:''}</span></button>`;
+      }).join('')}</div></div>`;
+  }).join('');
+  $('pickkey').hidden = !plan.some(hasPickup);
+  $('pickkey').style.display = plan.some(hasPickup) ? '' : 'none';
+  renderRows(r);
+}
+function renderRows(r){
+  const q = $('find').value.trim().toLowerCase();
+  const xs = Object.values(r).filter(x => !x.s.pickup && (x.s.who+' '+x.s.addr+' '+x.d.name).toLowerCase().includes(q)).sort((a,b) => a.eta-b.eta);
+  $('rows').innerHTML = xs.map(x => `<tr><td><button type="button" class="link" data-id="${x.s.id}">${esc(x.s.who)}</button><br><span class="sub">${esc(x.s.addr)}</span></td><td>${esc(x.d.name)}</td><td class="num">${clock(x.s.end)}</td><td class="num">${clock(x.eta)}<br><span class="t-${state(x)}">${x.late>0?x.late+' min late':state(x)==='tight'?-x.late+' min spare':'On time'}</span></td></tr>`).join('')
+    || '<tr><td colspan="4">No delivery matches that search. Rebooked deliveries are not listed.</td></tr>';
+}
+function setView(v){
+  view = v;
+  $('time').hidden = v !== 'time'; $('list').hidden = v !== 'list';
+  $('key').style.visibility = v === 'time' ? '' : 'hidden';
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
+}
+
+/* ---------- actions ---------- */
+function render(){
+  const r = run(plan);
+  $('side').appendChild($('detail'));      // keep it out of the queue while that is rebuilt
+  renderQueue(r); renderDetail(r); renderBoard(r); placeDetail();
+}
+function selectStop(id, reveal){
+  sel = id; $('tip').hidden = true; render();
+  const item = document.querySelector(`.item[data-id="${id}"]`);
+  if (reveal) { $('dt').focus({preventScroll:true}); (narrow.matches && item ? item : $('detail')).scrollIntoView({block:'start'}); }
+  else if (item) { item.focus({preventScroll:true}); if (narrow.matches) item.scrollIntoView({block:'start'}); }
+}
+function toast(text, undo){
+  clearTimeout(toastTimer);
+  $('toast').innerHTML = `<span>${esc(text)}</span>${undo?'<button type="button" data-undo>Undo</button>':''}`;
+  toastTimer = setTimeout(() => $('toast').innerHTML = '', 8000);
+}
+function advance(){
+  sel = narrow.matches ? null : openItems(run(plan))[0]?.s.id ?? null;
+  render();
+  if (narrow.matches) { $('qh').focus({preventScroll:true}); $('qh').scrollIntoView({block:'center'}); }
+  else ($('dt') || $('qh')).focus({preventScroll:true});
+}
+function confirmOption(){
+  const o = chosen(), id = sel, s = stops[id], tell = $('tell').checked;
+  if (o.key === 'keep' && o.late < -TIGHT && !tell) return advance();
+  past.push({plan, decided:{...decided}, order:[...order], id});
+  plan = o.plan;
+  decided[id] = {eta: o.eta ?? Infinity, short: o.short, tell};
+  order = order.filter(k => k !== id).concat(id);
+  advance();
+  toast(`${s.who}: ${o.short.toLowerCase()}`, true);
+}
+function undo(){
+  const h = past.pop(); if (!h) return;
+  ({plan, decided, order} = h);
+  selectStop(h.id, true);
+  toast(`Undone: ${stops[h.id].who}`);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.view) setView(b.dataset.view);
+  else if ('undo' in b.dataset) undo();
+  else if (b.dataset.id) {
+    const inQueue = b.classList.contains('item');
+    if (inQueue && narrow.matches && sel === b.dataset.id) {
+      const id = sel; sel = null; render(); document.querySelector(`.item[data-id="${id}"]`)?.focus();
+    } else selectStop(b.dataset.id, !inQueue);
+  }
+});
+document.addEventListener('submit', e => { e.preventDefault(); confirmOption(); });
+document.addEventListener('change', e => {
+  if (e.target.name === 'opt') syncOption();
+  if (e.target.id === 'tell') { $('text').hidden = !e.target.checked; syncGo(); }
+});
+$('find').addEventListener('input', () => renderRows(run(plan)));
+narrow.addEventListener('change', placeDetail);
+
+function showTip(b){
+  const t = $('tip'), q = b.getBoundingClientRect();
+  t.textContent = b.dataset.tip; t.hidden = false;
+  t.style.left = Math.max(8, Math.min(innerWidth-t.offsetWidth-8, q.left+q.width/2-t.offsetWidth/2))+'px';
+  t.style.top = (q.top-t.offsetHeight-6 < 8 ? q.bottom+6 : q.top-t.offsetHeight-6)+'px';
+}
+const hideTip = () => $('tip').hidden = true;
+$('time').addEventListener('pointerover', e => { const b = e.target.closest('.stop'); b && e.pointerType === 'mouse' ? showTip(b) : hideTip(); });
+$('time').addEventListener('pointerleave', hideTip);
+$('time').addEventListener('focusin', e => { if (e.target.matches('.stop:focus-visible')) showTip(e.target); });
+$('time').addEventListener('focusout', hideTip);
+addEventListener('scroll', hideTip, {passive:true});
+
+if (!narrow.matches) sel = openItems(run(plan))[0].s.id;
+setView('time');
+render();
+</script>
+</body>
+</html>

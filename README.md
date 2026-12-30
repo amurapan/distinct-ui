@@ -1,13 +1,16 @@
 <div align="center">
 
+<img src="previews/logo.jpg" alt="Distinct UI logo: a blue sheet and a red circle overlapping like two inks" width="180">
+
 # Distinct UI
 
-**Invents expressive interface concepts and turns one into a working product.**
+**Most design skills polish the style. This one finds the idea first, then builds it.**
 
-[Install](#installation) · [Explore demos](#demos) · [How to use](#how-to-use)
+[Install](#installation) · [Explore demos](#demos) · [Compare](#same-brief-with-and-without) · [How to use](#how-to-use)
 
 [![Latest release](https://img.shields.io/github/v/release/amurapan/distinct-ui?label=release&color=4d55d9)](https://github.com/amurapan/distinct-ui/releases/latest)
 [![Open demos](https://img.shields.io/badge/demo-Vercel-black?logo=vercel)](https://distinct-ui.vercel.app/sdvig/?lang=en)
+[![License: MIT](https://img.shields.io/badge/license-MIT-2b7a4b)](LICENSE)
 [![Codex](https://img.shields.io/badge/Codex-supported-111111?logo=openai&logoColor=white)](https://developers.openai.com/codex/skills/)
 [![Claude Code](https://img.shields.io/badge/Claude_Code-supported-d97757?logo=claude&logoColor=white)](https://code.claude.com/docs/en/skills)
 
@@ -29,6 +32,31 @@
 </td>
 </tr>
 </table>
+
+## Same brief, with and without
+
+Same model and same prompt, one run each, unedited. [Prompts, pages and conditions](comparison/).
+
+<table>
+<tr><th>Without the skill</th><th>With Distinct UI</th></tr>
+<tr><td colspan="2"><b>A first visit to a neighborhood dentist</b></td></tr>
+<tr>
+<td width="50%"><a href="comparison/dentist/without-skill.html"><img src="previews/compare-dentist-without.jpg" alt="A first visit to a neighborhood dentist, without the skill" width="100%"></a></td>
+<td width="50%"><a href="comparison/dentist/with-skill.html"><img src="previews/compare-dentist-with.jpg" alt="A first visit to a neighborhood dentist, with the skill" width="100%"></a></td>
+</tr>
+<tr><td colspan="2"><b>A small coffee roaster’s shop</b></td></tr>
+<tr>
+<td width="50%"><a href="comparison/coffee/without-skill.html"><img src="previews/compare-coffee-without.jpg" alt="A small coffee roaster’s shop, without the skill" width="100%"></a></td>
+<td width="50%"><a href="comparison/coffee/with-skill.html"><img src="previews/compare-coffee-with.jpg" alt="A small coffee roaster’s shop, with the skill" width="100%"></a></td>
+</tr>
+<tr><td colspan="2"><b>A dispatcher’s board for 12 drivers</b></td></tr>
+<tr>
+<td width="50%"><a href="comparison/delivery/without-skill.html"><img src="previews/compare-delivery-without.jpg" alt="A dispatcher’s board for 12 drivers, without the skill" width="100%"></a></td>
+<td width="50%"><a href="comparison/delivery/with-skill.html"><img src="previews/compare-delivery-with.jpg" alt="A dispatcher’s board for 12 drivers, with the skill" width="100%"></a></td>
+</tr>
+</table>
+
+The dentist page shows the difference best: the hour is drawn as one pair of lips that opens only when your mouth has to. On the other two briefs the model was already strong on its own, so judge for yourself.
 
 ## Installation
 
@@ -74,4 +102,6 @@ Both demos are fictional. The postcard uses an AI-generated illustration. The so
 
 The demo sources are in [`demos/`](demos/). To run them locally, use `npx serve demos` and open `/sdvig/` or `/sound/`. Your local server needs HTTP Range support for audio seeking.
 
-**The repository license is yet to be chosen.** Caveat, Onest and Unbounded each have their own license in [`demos/sdvig/fonts/`](demos/sdvig/fonts/).
+## License
+
+The skill and the demo code are released under the [MIT License](LICENSE). It does not cover the logo, or the illustrations, music and preview images in `demos/` and `previews/`. Caveat, Onest and Unbounded each have their own license in [`demos/sdvig/fonts/`](demos/sdvig/fonts/).

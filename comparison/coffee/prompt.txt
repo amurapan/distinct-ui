@@ -1,0 +1,1 @@
+Make a website for a small coffee roaster that sells beans online. Help visitors choose a bag and add it to a cart. Build it as a single self-contained index.html in the current directory, in English, with no external images or libraries. It should work on desktop and mobile.

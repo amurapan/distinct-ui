@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunnock Coffee: fresh-roasted beans, picked for how you brew</title>
+<meta name="description" content="Six coffees from a small roaster. Tell us how you brew and what you like, and we'll point you to a bag.">
+<meta name="theme-color" content="#C7D6BE">
+<style>
+/* Ground colour is unroasted coffee: a grey-green. The bags carry the rest. */
+:root{
+  --green:#C7D6BE; --pale:#EFF4EB; --ink:#26161C; --soft:#59474D;
+  --red:#9E2518; --gold:#F2B632; --rule:#A9BB9F;
+  --sans:Seravek,"Gill Sans Nova","Gill Sans",Ubuntu,Calibri,"Segoe UI","DejaVu Sans",sans-serif;
+  --pad:clamp(18px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--green);color:var(--ink);font:400 17px/1.5 var(--sans)}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+ul{list-style:none}
+h2,h3{line-height:1.1;text-wrap:balance}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-80px;z-index:20;background:var(--ink);color:#fff;padding:12px 16px}
+.skip:focus{top:12px}
+svg{display:block}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:var(--green);border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;align-items:center;gap:clamp(10px,3vw,32px);height:66px}
+.logo{font-weight:700;font-size:27px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:clamp(4px,2vw,20px)}
+nav a{padding:10px 6px;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.cartbtn{min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--ink);color:#fff;font-weight:600;white-space:nowrap}
+.cartbtn:hover,.add:hover{background:#4A2C38}
+
+/* Chooser */
+.pick{padding-top:clamp(24px,3.4vw,44px)}
+.pick h1{font-size:18px;font-weight:600;line-height:1.4}
+.sentence{font-size:clamp(27px,3.7vw,50px);line-height:1.5;letter-spacing:-.02em;font-weight:500;max-width:25em;margin-top:6px}
+.word{position:relative;display:inline-block;white-space:nowrap;line-height:1.2;color:var(--red);font-weight:700;border-bottom:3px solid currentColor;padding-right:.72em}
+.word::after{content:"";position:absolute;right:.12em;top:.52em;width:.26em;height:.26em;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.word select{position:absolute;inset:-4px 0;width:100%;height:calc(100% + 8px);opacity:0;cursor:pointer;font-size:17px}
+.word select option{color:#26161C;background:#fff}
+.word:hover{background:#DAE6D3}
+.word:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+
+/* Shelf: the ink band is both the board and the shelf-edge label */
+.shelf{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(2px,1.2vw,18px);max-width:1180px;margin:0 auto;padding:clamp(26px,4.4vw,58px) clamp(14px,4vw,40px) 0}
+.shelf button{border:0;background:none;padding:0;transform:scale(.84);transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.shelf button:hover{transform:scale(.9)}
+.shelf button[aria-pressed=true]{transform:scale(1.14)}
+.shelf svg,.bag svg{width:100%;height:auto}
+.edge{background:var(--ink);color:#fff}
+.edge .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;align-items:center;padding-block:26px 28px;min-height:158px}
+.edge h2{font-size:clamp(27px,3vw,38px);letter-spacing:-.02em}
+.edge p{max-width:62ch;margin-top:8px;color:#EBDFE3}
+.edge .add{background:var(--gold);color:var(--ink);min-height:54px;padding-inline:24px}
+.edge .add:hover{background:#FFD064}
+.edge :focus-visible{outline-color:#fff}
+
+.add{min-height:46px;padding:8px 18px;border:0;border-radius:6px;background:var(--ink);color:#fff;font-weight:700}
+
+/* Coffees */
+.sec{padding-block:clamp(52px,7vw,96px)}
+.shop{background:var(--pale)}
+.sec h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.025em}
+.sec .lead{max-width:58ch;margin-top:12px;color:var(--soft)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,76px);margin-top:36px}
+.item{display:grid;grid-template-columns:clamp(96px,13vw,176px) minmax(0,1fr);gap:clamp(18px,2.4vw,32px);padding-block:32px;border-top:2px solid var(--ink)}
+.item h3{font-size:27px;letter-spacing:-.02em}
+.origin{color:var(--soft);font-size:16px}
+.notes{font-weight:700;margin-top:10px}
+.facts{margin:12px 0 18px;font-size:16px}
+.facts div{display:flex;gap:10px}
+.facts dt{color:var(--soft);flex:0 0 4.2em}
+.beans{display:inline-flex;gap:4px;margin-left:8px;vertical-align:-1px}
+.beans i{width:9px;height:13px;border-radius:50%;border:1.5px solid var(--ink);transform:rotate(20deg)}
+.beans i.on{background:var(--ink)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts label{font-size:15px;color:var(--soft);min-width:0}
+.opts select{display:block;width:100%;height:46px;margin-top:3px;padding:0 8px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;color:var(--ink);font-size:16px}
+.item .add{width:100%;margin-top:12px}
+
+/* Brewing */
+.tablebox{margin-top:32px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:15px 16px 15px 0;border-top:1px solid #8FA485;vertical-align:top}
+thead th{border:0;font-weight:500;color:#46353B;padding-block:0 10px}
+tbody th{font-size:20px;line-height:1.3}
+tr.mine th,tr.mine td{background:var(--ink);color:#fff}
+tr.mine th,tbody th{padding-left:14px}
+thead th:first-child{padding-left:14px}
+.keep{max-width:62ch;margin-top:28px}
+footer{border-top:2px solid var(--ink);padding-block:26px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+
+/* Cart */
+dialog{position:fixed;inset:0 0 0 auto;width:min(460px,100%);max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--pale);color:var(--ink)}
+dialog::backdrop{background:rgba(38,22,28,.6)}
+dialog[open]{animation:in .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{transform:translateX(60px);opacity:0}}
+body:has(dialog[open]){overflow:hidden}
+.panel{display:flex;flex-direction:column;height:100%}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:2px solid var(--ink)}
+.top h2{font-size:27px;letter-spacing:-.02em}
+.plain{border:0;background:none;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:4px}
+.lines{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 22px}
+.line{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 16px;padding-block:18px;border-bottom:1px solid var(--rule)}
+.line .bag{grid-row:span 2}
+.line small{display:block;font-size:15px;color:var(--soft)}
+.price{font-weight:700;font-variant-numeric:tabular-nums}
+.qty{grid-column:2/-1;display:flex;align-items:center;justify-content:space-between}
+.step{display:flex;align-items:center;border:1.5px solid var(--ink);border-radius:6px;background:#fff}
+.step button{width:44px;height:42px;border:0;background:none;font-size:21px}
+.step span{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.empty{padding-block:36px}
+.empty .add{margin-top:18px}
+.sum{padding:18px 22px 22px;border-top:2px solid var(--ink)}
+.sum .price{display:flex;justify-content:space-between;font-size:21px}
+.sum p{font-size:16px;color:var(--soft)}
+.sum .add{width:100%;min-height:52px;margin-top:14px}
+#note:not(:empty){margin-top:12px;color:var(--ink)}
+[hidden]{display:none!important}
+
+@media(max-width:940px){.list{grid-template-columns:1fr}}
+@media(max-width:720px){
+  .edge .wrap{grid-template-columns:1fr}
+  .edge .add{width:100%}
+  /* Table rows become stacked recipes */
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table,tbody{display:block}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:16px 14px;border-top:1px solid #8FA485}
+  tbody th,tbody td,tr.mine th{border:0;padding:0}
+  tbody th{grid-column:1/-1}
+  tbody td::before{content:attr(data-l);display:block;font-size:15px;opacity:.8}
+  tr.mine{background:var(--ink)}
+}
+@media(max-width:430px){
+  nav a[href="#brew"]{display:none}
+  .logo{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#coffees">Skip to all coffees</a>
+<header><div class="wrap">
+  <a class="logo" href="#top">Dunnock</a>
+  <nav aria-label="Main"><a href="#coffees">Coffees</a><a href="#brew">Brewing</a></nav>
+  <button class="cartbtn" id="openCart" type="button" aria-haspopup="dialog">Cart (<span id="count">0</span>)</button>
+</div></header>
+
+<main id="top">
+  <section class="pick" aria-label="Find your coffee">
+    <div class="wrap">
+      <h1>Six coffees, roasted in small batches. Finish the sentence and we’ll pick your bag.</h1>
+      <p class="sentence" id="sentence"></p>
+    </div>
+    <div class="shelf" id="shelf" role="group" aria-label="The six coffees"></div>
+    <div class="edge"><div class="wrap">
+      <div aria-live="polite"><h2 id="pickName"></h2><p id="pickWhy"></p></div>
+      <button class="add" id="pickAdd" type="button"></button>
+    </div></div>
+    <noscript><p class="wrap">This shop needs JavaScript to show the coffees and the cart.</p></noscript>
+  </section>
+
+  <section class="shop" id="coffees"><div class="wrap sec">
+    <h2>All six coffees</h2>
+    <p class="lead">A 250 g bag makes about 15 mugs, and a 1 kg bag about 60. If you own a grinder, buy whole beans: they keep their flavour far longer.</p>
+    <ul class="list" id="list"></ul>
+  </div></section>
+
+  <section id="brew"><div class="wrap sec">
+    <h2>A recipe to start from</h2>
+    <p class="lead" style="color:inherit">If it tastes sour, grind finer. If it tastes bitter, grind coarser. Change one thing at a time.</p>
+    <div class="tablebox"><table>
+      <thead><tr><th scope="col">Brewer</th><th scope="col">Coffee</th><th scope="col">Water</th><th scope="col">Time</th><th scope="col">Grind</th></tr></thead>
+      <tbody id="recipes"></tbody>
+    </table></div>
+    <p class="keep">Keep the bag sealed, in a cupboard rather than the fridge. Whole beans are at their best for about six weeks after roasting; ground coffee for about two.</p>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><span>Dunnock Coffee</span><span>Named after a small brown bird that’s easy to overlook.</span></div></footer>
+
+<dialog id="cart" aria-labelledby="cartTitle"><div class="panel">
+  <div class="top"><h2 id="cartTitle">Your cart</h2><button class="plain" id="closeCart" type="button">Close</button></div>
+  <div class="lines" id="lines"></div>
+  <div class="sum" id="sum">
+    <div class="price"><span>Subtotal</span><span id="total"></span></div>
+    <p>Shipping is worked out at checkout.</p>
+    <button class="add" id="checkout" type="button">Check out</button>
+    <p id="note" role="status"></p>
+  </div>
+</div></dialog>
+<div class="sr" role="status" id="say"></div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+
+/* ---------- Edit your coffees here ----------
+   t: how well it matches each taste (0-3); b: how well it suits each brewer (0-2) */
+const COFFEES = [
+  {id:'shed', name:'Morning Shed', lines:['Morning','Shed'], origin:'Cerrado, Brazil. Natural.', notes:'Milk chocolate, hazelnut, toast', roast:4, roastName:'Medium-dark', price:[14,48],
+   bg:'#F2B632', fg:'#26161C', t:{choc:3,fruit:0,floral:0,dark:1}, b:{espresso:2,moka:2,press:2,aero:1,pour:1}, milk:2, black:1,
+   desc:'Milk chocolate and hazelnut, low in acidity and hard to get wrong.'},
+  {id:'mirador', name:'El Mirador', lines:['El','Mirador'], origin:'Huila, Colombia. Washed.', notes:'Caramel, red apple, almond', roast:3, roastName:'Medium', price:[16,55],
+   bg:'#C6361F', fg:'#FFFFFF', t:{choc:2,fruit:3,floral:1,dark:0}, b:{espresso:2,moka:2,press:2,aero:2,pour:2}, milk:2, black:1,
+   desc:'Caramel sweetness with a crisp red-apple edge. The all-rounder of the six.'},
+  {id:'kochere', name:'Kochere', lines:['Kochere'], origin:'Yirgacheffe, Ethiopia. Washed.', notes:'Jasmine, lemon, black tea', roast:1, roastName:'Light', price:[19,66],
+   bg:'#F3B4C4', fg:'#26161C', t:{choc:0,fruit:2,floral:3,dark:0}, b:{espresso:0,moka:0,press:1,aero:2,pour:2}, milk:-1, black:2,
+   desc:'Jasmine and lemon, as light in the cup as black tea.'},
+  {id:'karatina', name:'Karatina', lines:['Karatina'], origin:'Nyeri, Kenya. Washed.', notes:'Blackcurrant, grapefruit, brown sugar', roast:2, roastName:'Light-medium', price:[20,70],
+   bg:'#4E2A6E', fg:'#FFFFFF', t:{choc:0,fruit:3,floral:2,dark:0}, b:{espresso:0,moka:0,press:1,aero:2,pour:2}, milk:2, black:2,
+   desc:'Blackcurrant and grapefruit, juicy and intense.'},
+  {id:'harbour', name:'Old Harbour', lines:['Old','Harbour'], origin:'Aceh, Sumatra. Wet-hulled.', notes:'Dark cocoa, clove, molasses', roast:5, roastName:'Dark', price:[14,48],
+   bg:'#1D4A47', fg:'#FFFFFF', t:{choc:1,fruit:0,floral:0,dark:3}, b:{espresso:2,moka:2,press:2,aero:1,pour:0}, milk:2, black:1,
+   desc:'Dark cocoa, clove and molasses, thick and smoky.'},
+  {id:'hours', name:'Small Hours', lines:['Small','Hours'], origin:'Cauca, Colombia. Sugarcane decaf.', notes:'Fudge, dates, orange peel', roast:3, roastName:'Medium', price:[17,58], decaf:true,
+   bg:'#24458A', fg:'#FFFFFF', t:{}, b:{espresso:2,moka:2,press:2,aero:2,pour:2}, milk:2, black:1,
+   desc:'Our decaf: fudge, dates and a little orange peel, for after dinner.'}
+];
+const SIZES = ['250 g','1 kg'];
+const BREWERS = {
+  press:   {name:'French press', recipe:['30 g','500 g','4 min','Coarse']},
+  pour:    {name:'Pour-over',    recipe:['15 g','250 g','3 min','Medium']},
+  espresso:{name:'Espresso',     recipe:['18 g','36 g in the cup','25–30 sec','Very fine']},
+  moka:    {name:'Moka pot',     recipe:['Fill the basket','Up to the valve','About 5 min','Fine']},
+  aero:    {name:'AeroPress',    recipe:['15 g','220 g','2 min','Medium-fine']}
+};
+const inline = k => /^(espresso|press)$/.test(k) ? {espresso:'espresso',press:'French press'}[k] : {pour:'pour-over',moka:'moka pot',aero:'AeroPress'}[k];
+const GRINDS = {whole:'Whole bean'};
+for (const k in BREWERS) GRINDS[k] = 'Ground for ' + inline(k);
+
+/* ---------- Bag drawings ---------- */
+const petal = (x,y,s) => `<g transform="translate(${x} ${y}) scale(${s})">${[0,72,144,216,288].map(a=>`<ellipse cy="-19" rx="11" ry="18" fill="#fff" transform="rotate(${a})"/>`).join('')}<circle r="8" fill="#3F7A4C"/></g>`;
+const ART = {
+  shed:`<circle cx="100" cy="176" r="62" fill="#C6361F"/><path d="M0 150H200V162H0zM0 170H200V178H0z" fill="#F2B632"/><path d="M0 184H200V192H0z" fill="#6B2A1B"/>`,
+  mirador:`<path d="M0 192 62 92 124 192z" fill="#F6B08E"/><path d="M62 192 134 74 206 192z" fill="#26161C"/><path d="M134 74 113 108 128 102 137 114 156 110z" fill="#fff"/>`,
+  kochere:petal(66,122,1.15)+petal(136,102,.9)+petal(130,162,1),
+  karatina:[[70,108],[104,96],[136,114],[86,138],[120,146],[100,176]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="19" fill="${i%2?'#F0688F':'#D93A69'}"/><circle cx="${x-6}" cy="${y-6}" r="4" fill="#fff"/>`).join(''),
+  harbour:[96,122,148,174].map((y,i)=>`<path d="M-10 ${y}q18-24 36 0t36 0 36 0 36 0 36 0 36 0" fill="none" stroke="${['#F2B632','#8CC7BC','#8CC7BC','#EFF4EB'][i]}" stroke-width="10"/>`).join(''),
+  hours:`<path d="M122 84a50 50 0 1 0 26 82 42 42 0 1 1-26-82z" fill="#F7E6A0"/><g fill="#F3B4C4"><circle cx="150" cy="102" r="5"/><circle cx="46" cy="98" r="4"/><circle cx="160" cy="138" r="3.5"/></g>`
+};
+let uid = 0;
+const bag = c => {
+  const id = 'b' + (++uid), y = c.lines.length > 1 ? 232 : 258;
+  return `<svg viewBox="0 0 200 292" aria-hidden="true" focusable="false"><defs><clipPath id="${id}"><path d="M16 36H184L180 284Q180 290 174 290H26Q20 290 20 284z"/></clipPath></defs>
+  <g clip-path="url(#${id})"><path d="M0 0H200V292H0z" fill="${c.bg}"/>${ART[c.id]}<path d="M16 36H30L32 292H16zM184 36H170L168 292H184z" fill="#000" opacity=".13"/></g>
+  <path d="M12 12q0-4 4-4H184q4 0 4 4V42H12z" fill="${c.bg}"/><path d="M12 8H188V42H12z" fill="#000" opacity=".2"/><path d="M4 21H196V30H4z" fill="#EFF4EB"/>
+  <text x="38" y="64" font-size="15" font-weight="600" fill="${c.fg}">Dunnock</text>
+  <text font-size="32" font-weight="700" letter-spacing="-.8" fill="${c.fg}">${c.lines.map((l,i)=>`<tspan x="38" y="${y+i*31}">${l}</tspan>`).join('')}</text></svg>`;
+};
+
+/* ---------- Chooser ---------- */
+const Q = {
+  brew: ['Brewing method', Object.keys(BREWERS).map(k => [k, inline(k)])],
+  milk: ['Black or with milk', [['black','black'],['milk','with milk']]],
+  taste:['Taste', [['choc','chocolatey'],['fruit','sweet and fruity'],['floral','bright and floral'],['dark','dark and smoky']]],
+  grinder:['Grinder', [['yes','own a grinder'],['no','need it ground']]],
+  caf:  ['Regular or decaf', [['reg','regular'],['decaf','decaf']]]
+};
+const ans = {brew:'press', milk:'black', taste:'choc', grinder:'yes', caf:'reg'};
+const word = k => `<span class="word"><span aria-hidden="true" id="w-${k}">${Q[k][1].find(o=>o[0]===ans[k])[1]}</span><select id="q-${k}" aria-label="${Q[k][0]}">${Q[k][1].map(([v,l])=>`<option value="${v}"${v===ans[k]?' selected':''}>${l}</option>`).join('')}</select></span>`;
+$('sentence').innerHTML = `I make ${word('brew')} coffee, drink it ${word('milk')} and like it ${word('taste')}. I ${word('grinder')} and want ${word('caf')}.`;
+
+const find = id => COFFEES.find(c => c.id === id);
+const grind = () => ans.grinder === 'yes' ? 'whole' : ans.brew;
+const money = n => '$' + n.toFixed(2);
+let shown;
+
+function best() {
+  if (ans.caf === 'decaf') return COFFEES.find(c => c.decaf);
+  const score = c => c.t[ans.taste] * 2 + c.b[ans.brew] + c[ans.milk];
+  return COFFEES.filter(c => !c.decaf).reduce((a, c) => score(c) > score(a) ? c : a);
+}
+function why(c) {
+  const s = [c.desc];
+  if (c.decaf) return s[0] + ' It’s the only decaf we roast, and it suits any brewer.';
+  if (c.t[ans.taste] < 2) s.push('It’s less floral than you asked for, but our floral coffees turn sharp in espresso-style drinks with milk.');
+  else if (c.b[ans.brew] === 0) s.push(c.roast > 3 ? 'For pour-over, let the kettle cool for a couple of minutes first so it stays sweet.' : `Light roasts can taste sharp as ${inline(ans.brew)} coffee, so grind a touch finer.`);
+  else if (c.b[ans.brew] === 2) s.push(`It suits ${inline(ans.brew)} well${ans.milk === 'milk' && c.milk === 2 ? ', and the flavour comes through milk' : ''}.`);
+  else if (ans.milk === 'milk') s.push('The flavour comes through milk.');
+  return s.join(' ');
+}
+function show(c, picked) {
+  shown = c;
+  $('pickName').textContent = picked ? `Your bag: ${c.name}` : c.name;
+  $('pickWhy').textContent = picked ? why(c) : `${c.desc} ${c.roastName} roast.`;
+  labelPick();
+  for (const b of $('shelf').children) b.setAttribute('aria-pressed', b.dataset.id === c.id);
+}
+function labelPick() {
+  clearTimeout($('pickAdd').timer);
+  $('pickAdd').textContent = `Add 250 g, ${GRINDS[grind()].replace(/^./, m => m.toLowerCase())}, ${money(shown.price[0])}`;
+}
+$('shelf').innerHTML = COFFEES.map(c => `<button type="button" data-id="${c.id}" aria-label="${c.name}: ${c.notes}">${bag(c)}</button>`).join('');
+$('shelf').onclick = e => { const b = e.target.closest('button'); if (b) show(find(b.dataset.id), b.dataset.id === best().id); };
+
+/* ---------- Coffee list and recipes ---------- */
+$('list').innerHTML = COFFEES.map(c => `<li class="item" data-id="${c.id}"><div class="bag">${bag(c)}</div><div>
+  <h3>${c.name}</h3><p class="origin">${c.origin}</p><p class="notes">${c.notes}</p>
+  <dl class="facts"><div><dt>Roast</dt><dd>${c.roastName}<span class="beans" aria-hidden="true">${[1,2,3,4,5].map(n=>`<i${n<=c.roast?' class="on"':''}></i>`).join('')}</span></dd></div>
+  <div><dt>Best as</dt><dd>${Object.values(c.b).every(v=>v===2) ? 'Anything you like' : Object.keys(c.b).filter(k=>c.b[k]===2).map(inline).join(', ').replace(/^./,m=>m.toUpperCase())}</dd></div></dl>
+  <div class="opts"><label>Size<select class="size" aria-label="Size of ${c.name}">${SIZES.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select></label>
+  <label>Grind<select class="grind" aria-label="Grind for ${c.name}">${Object.entries(GRINDS).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></label></div>
+  <button class="add" type="button"></button></div></li>`).join('');
+const labelItem = li => {
+  const c = find(li.dataset.id), b = li.querySelector('.add');
+  clearTimeout(b.timer);
+  b.textContent = `Add to cart, ${money(c.price[li.querySelector('.size').value])}`;
+  b.setAttribute('aria-label', `Add ${c.name} to cart, ${money(c.price[li.querySelector('.size').value])}`);
+};
+document.querySelectorAll('.item').forEach(li => {
+  labelItem(li);
+  li.querySelector('.size').onchange = () => labelItem(li);
+  li.querySelector('.grind').onchange = e => { e.target.dataset.touched = 1; };
+  li.querySelector('.add').onclick = e => {
+    add(li.dataset.id, +li.querySelector('.size').value, li.querySelector('.grind').value);
+    flash(e.currentTarget, () => labelItem(li));
+  };
+});
+$('recipes').innerHTML = Object.entries(BREWERS).map(([k,b]) => `<tr data-k="${k}"><th scope="row">${b.name}</th>${b.recipe.map((r,i)=>`<td data-l="${['Coffee','Water','Time','Grind'][i]}">${r}</td>`).join('')}</tr>`).join('');
+
+function sync() {
+  show(best(), true);
+  // Carry the grind down to the list, unless the visitor set one there by hand
+  document.querySelectorAll('.grind').forEach(s => { if (!s.dataset.touched) s.value = grind(); });
+  document.querySelectorAll('#recipes tr').forEach(r => r.classList.toggle('mine', r.dataset.k === ans.brew));
+}
+for (const k in Q) $('q-' + k).onchange = e => {
+  ans[k] = e.target.value;
+  $('w-' + k).textContent = e.target.selectedOptions[0].text;
+  sync();
+};
+
+/* ---------- Cart ---------- */
+const KEY = 'dunnock-cart';
+let cart = [];
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY));
+  if (Array.isArray(saved)) cart = saved.filter(l => l && find(l.id) && SIZES[l.size] && GRINDS[l.grind] && Number.isInteger(l.qty) && l.qty > 0);
+} catch {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch {} };
+
+function add(id, size, g) {
+  const l = cart.find(l => l.id === id && l.size === size && l.grind === g);
+  if (l) l.qty++; else cart.push({id, size, grind:g, qty:1});
+  save(); draw();
+  $('say').textContent = '';
+  setTimeout(() => $('say').textContent = `${find(id).name}, ${SIZES[size]}, added to cart.`, 50);
+}
+function flash(b, reset) {
+  clearTimeout(b.timer);
+  b.textContent = 'Added to cart';
+  b.timer = setTimeout(reset, 1600);
+}
+$('pickAdd').onclick = e => { add(shown.id, 0, grind()); flash(e.currentTarget, labelPick); };
+
+function draw() {
+  const n = cart.reduce((a, l) => a + l.qty, 0);
+  $('count').textContent = n;
+  $('sum').hidden = !n;
+  $('note').textContent = '';
+  $('total').textContent = money(cart.reduce((a, l) => a + l.qty * find(l.id).price[l.size], 0));
+  $('lines').innerHTML = n ? cart.map((l, i) => {
+    const c = find(l.id);
+    return `<div class="line"><div class="bag">${bag(c)}</div><div><strong>${c.name}</strong><small>${SIZES[l.size]}, ${GRINDS[l.grind].toLowerCase().replace('french','French').replace('aeropress','AeroPress')}</small></div><span class="price">${money(l.qty * c.price[l.size])}</span>
+    <div class="qty"><div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="One fewer ${c.name}">−</button><span aria-label="Quantity ${l.qty}">${l.qty}</span><button type="button" data-i="${i}" data-d="1" aria-label="One more ${c.name}">+</button></div>
+    <button class="plain" type="button" data-i="${i}" data-d="0" aria-label="Remove ${c.name}">Remove</button></div></div>`;
+  }).join('') : `<div class="empty"><p>Nothing in here yet. Not sure where to start? Finish the sentence at the top of the page and we’ll suggest a bag.</p><button class="add" type="button" data-shop>Back to the coffees</button></div>`;
+}
+$('lines').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if ('shop' in b.dataset) return $('cart').close();
+  const i = +b.dataset.i, d = +b.dataset.d, l = cart[i];
+  l.qty = d ? l.qty + d : 0;
+  const gone = l.qty < 1;
+  if (gone) cart.splice(i, 1);
+  save(); draw();
+  // The list was redrawn, so put keyboard focus back where it was
+  (gone ? $('closeCart') : $('lines').querySelector(`[data-i="${i}"][data-d="${d}"]`)).focus();
+};
+$('openCart').onclick = () => $('cart').showModal();
+$('closeCart').onclick = () => $('cart').close();
+$('cart').onclick = e => { if (e.target === $('cart')) $('cart').close(); };
+/* Connect your payment provider here; `cart` holds the order. */
+$('checkout').onclick = () => { $('note').textContent = 'Online payment isn’t open yet, so nothing has been charged. Your cart is saved on this device.'; };
+
+draw();
+sync();
+})();
+</script>
+</body>
+</html>

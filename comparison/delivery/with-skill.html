@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatch: who is running late</title>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#16212c; --soft:#4d5b68; --line:#d5dce2; --ground:#e8edf1; --paper:#fff;
+  --late:#ff9f1c; --late-pale:#ffe9c9; --plan:#1d4ed8; --plan-pale:#e7edfd;
+  --sign:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;
+  --text:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.45 var(--text)}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:3px solid var(--plan);outline-offset:2px}
+h2:focus{outline:none}
+.wrap{max-width:1480px;margin:0 auto;padding:20px 24px 28px}
+
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:18px}
+h1{font:700 clamp(30px,4vw,46px)/1.05 var(--sign);letter-spacing:-.01em;text-wrap:balance}
+#sub{margin-top:6px;color:var(--soft);font-size:16px}
+.clock{font:700 30px/1 var(--sign);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.clock small{display:block;font:14px/1.4 var(--text);color:var(--soft);margin-top:4px}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:20px;align-items:start}
+#board{grid-column:1;grid-row:1;background:var(--paper);border-radius:6px;overflow:hidden}
+#panel{grid-column:2;grid-row:1;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border-radius:6px;padding:20px 20px 0}
+#panel>:last-child:not(.go){margin-bottom:20px}
+
+/* Board */
+.tools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;padding:12px 16px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft)}
+.key li{display:flex;align-items:center;gap:6px}
+.key i{flex:none;width:13px;height:13px;border-radius:50%;background:#5c6c7a}
+.key .k-late{width:24px;border-radius:7px;background:var(--ink)}
+.key .k-told{background:#fff;border:3px solid #5c6c7a}
+.key .k-plan{background:var(--plan)}
+.sort{display:flex;border:1px solid #8996a2;border-radius:5px;overflow:hidden}
+.sort button{border:0;background:none;padding:7px 11px;font-size:13px;min-height:34px}
+.sort button[aria-pressed=true]{background:var(--ink);color:#fff}
+.sort button:focus-visible{outline-offset:-3px}
+.row{display:grid;grid-template-columns:176px minmax(0,1fr);border-top:1px solid var(--line);transition:opacity .2s}
+.row.dim{opacity:.42}
+.who{border:0;background:none;text-align:left;padding:6px 8px 6px 16px;min-width:0;line-height:1.25}
+.who:hover b{text-decoration:underline}
+.who:focus-visible{outline-offset:-3px}
+.who b{font:700 18px/1.2 var(--sign)}
+.who span{display:block;font-size:12.5px;color:var(--soft)}
+.who .why{color:var(--ink);font-weight:600}
+.track{padding:0 22px;overflow:hidden}
+.in{position:relative;height:54px}
+.zone{position:absolute;top:0;bottom:0;left:60%;right:-22px;background:var(--late);border-left:3px solid var(--ink)}
+.tick{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.axis .track{font-size:12.5px;color:var(--soft)}
+.axis .in{height:46px}
+.axis .cap,.axis .n{position:absolute;white-space:nowrap}
+.axis .cap{top:5px;font:700 15px/1.2 var(--sign);color:var(--ink)}
+.axis .n{bottom:4px;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.axis .n.on{color:var(--ink)}
+.bead{position:absolute;top:50%;padding:0;border:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#5c6c7a;box-shadow:0 0 0 2px #fff;z-index:2}
+.bead::after{content:"";position:absolute;inset:-5px}
+.bead:hover,.bead:focus-visible{z-index:4}
+.bead.told{background:#fff;border:3px solid #5c6c7a}
+.bead.late{width:36px;height:18px;margin:-9px 0 0 -18px;border-radius:9px;background:var(--ink);color:#fff;font:700 14px/18px var(--sign);font-variant-numeric:tabular-nums;box-shadow:none;z-index:3}
+.bead.plan{background:var(--plan);border-color:var(--plan);box-shadow:0 0 0 2px #fff}
+.bead.focus{outline:3px solid var(--plan);outline-offset:2px}
+.ghost{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px dashed var(--ink);opacity:.6;z-index:1}
+
+/* Panel */
+#panel h2{font:700 25px/1.15 var(--sign);text-wrap:balance}
+#panel h3{font:700 17px/1.2 var(--sign);margin:22px 0 8px}
+.lead{color:var(--soft);margin-top:4px}
+.back{border:0;background:none;padding:8px 0;margin:-8px 0 4px;color:var(--plan);font-weight:600;min-height:40px}
+.list{margin:14px -20px 0;border-bottom:1px solid var(--line)}
+.item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;padding:12px 20px;min-height:52px}
+.item:hover{background:#f3f6f8}
+.item:focus-visible{outline-offset:-3px}
+.tag{align-self:start;border-radius:4px;padding:4px 0;text-align:center;font:700 19px/1.15 var(--sign);font-variant-numeric:tabular-nums;background:#edf1f4}
+.tag.late{background:var(--late)}
+.tag small{display:block;font:11.5px/1.2 var(--text)}
+.item b{display:block}
+.item span span{display:block;font-size:13.5px;color:var(--soft)}
+.item .do{color:var(--plan);font-weight:600}
+.stepnote{padding:10px 20px 10px 84px;border-top:1px solid var(--line);font-size:13.5px;color:var(--plan);font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:10px;margin-top:14px;padding:12px 14px;background:#f0f3f6;border-radius:5px}
+.facts.late{background:var(--late-pale)}
+.facts dt{font-size:12.5px;color:var(--soft)}
+.facts dd{margin:0;font:700 22px/1.15 var(--sign);font-variant-numeric:tabular-nums}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font:700 17px/1.2 var(--sign);padding:0;margin:20px 0 8px}
+.opt{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;padding:12px;border:1px solid #a9b4be;border-radius:5px;margin-bottom:8px;cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt:has(input:checked){border-color:var(--plan);background:var(--plan-pale);box-shadow:inset 0 0 0 1px var(--plan)}
+.opt input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--plan)}
+.opt .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-weight:650}
+.opt .best{color:var(--plan);font-size:13px}
+.opt p{font-size:13.5px;color:var(--soft);margin-top:2px}
+.opt p.res{color:var(--ink)}
+.opt .harm{color:var(--ink);background:var(--late-pale);padding:2px 6px;margin:4px 0 0 -6px;border-radius:3px}
+.note{padding:12px 14px;border:1px solid var(--line);border-radius:5px;font-size:14px;margin-top:4px}
+.note label{font-weight:600;display:block;margin-bottom:6px}
+textarea{width:100%;min-height:112px;border:1px solid #8996a2;border-radius:4px;padding:8px;font-size:16px;line-height:1.4;resize:vertical;background:#fff}
+.plain{border:1px solid #8996a2;background:#fff;border-radius:5px;padding:8px 13px;min-height:40px;font-weight:600}
+.plain:hover{border-color:var(--ink)}
+.go{position:sticky;bottom:0;margin:12px -20px 0;padding:12px 20px 16px;background:#fff;border-top:1px solid var(--line);z-index:5}
+.go button{width:100%;border:0;border-radius:5px;background:var(--ink);color:#fff;min-height:48px;padding:10px;font-weight:700}
+.go button:hover{background:#2b3b4a}
+.log li{padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.log{margin-bottom:10px}
+.strip{display:none}
+#tip{position:fixed;z-index:20;max-width:260px;background:var(--ink);color:#fff;padding:8px 11px;border-radius:5px;font-size:13.5px;line-height:1.35;pointer-events:none;white-space:pre-line}
+#tip[hidden]{display:none}
+footer{margin-top:16px;font-size:13px;color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media(max-width:999px){
+  .wrap{padding:16px 12px 24px}
+  header{align-items:flex-start;gap:14px;padding:0 4px}
+  .clock{font-size:23px}
+  main{display:block}
+  #panel{position:static;max-height:none;overflow:visible;margin-bottom:16px;padding:18px 16px 0;scroll-margin-top:8px}
+  .list{margin-inline:-16px}.item{padding-inline:16px}.stepnote{padding-left:80px}
+  .go{margin:12px -16px 0;padding:12px 16px max(12px,env(safe-area-inset-bottom))}
+  .row{display:block}
+  .axis>span{display:none}
+  .who{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;width:100%;min-height:44px;padding:11px 12px 6px}
+  .in{height:58px}
+  .sort button{min-height:42px}
+  .strip{display:block;margin:4px -16px 0}
+  .strip .who{pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.bead,.zone,.tag{border:1px solid CanvasText}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1 id="head"></h1><p id="sub"></p></div>
+    <div class="clock">14:10<small id="left"></small></div>
+  </header>
+  <main>
+    <section id="panel" aria-label="Decisions"></section>
+    <section id="board" aria-label="All drivers, by time to spare"></section>
+  </main>
+  <footer>Sample data, frozen at 14:10. Arrival times are estimated from distance and stop time. Decisions stay on this page: nothing is sent to drivers or customers.</footer>
+</div>
+<div id="tip" hidden></div>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<script>
+'use strict';
+const NOW = 14*60+10, DROP = 3, SWAP = 2;   // minutes: now, time at a door, time to swap a parcel
+const $ = s => document.querySelector(s);
+
+/* Sample fleet. Coordinates are km on a town grid.
+   Stop: [customer, street, x, y, minutes to spare at the start (negative = late), 'L' = large parcel] */
+const FLEET = [
+ {id:'marek',name:'Marek',van:'Van',pos:[3,3],hold:22,why:'Flat tyre, 22 min',where:'the van on Mill Road',stops:[
+  ['Harbour Pharmacy','4 Quay Street',3.8,2.2,-14],['Bell & Rowe Dental','31 Castle Road',4.5,2.6,-9],['J. Whitlock','8 Fern Close',4.9,3.4,7],['Corner Books','12 Market Row',4.2,4.1,24]]},
+ {id:'priya',name:'Priya',van:'Van',pos:[3.6,3.4],hold:0,stops:[
+  ['M. Okafor','19 Station Road',3.2,4.2,38],['Green Kitchen','2 Abbey Lane',2.6,4.6,46],['Tilly\'s Flowers','40 High Street',2.1,3.9,31],['R. Lindqvist','7 Orchard Way',1.6,3.2,52]]},
+ {id:'lena',name:'Lena',van:'Cargo bike',pos:[6,6],hold:0,stops:[
+  ['Studio Nine','66 Canal Walk',6.4,6.4,34],['P. Marsh','3 Lock Cottages',7.2,6.2,41],['Northside Vets','25 Weir Road',6.2,7,-7],['A. Demir','18 Heron Court',5.6,7.3,17]]},
+ {id:'owen',name:'Owen',van:'Van',pos:[5.5,1.5],hold:10,why:'Queue at loading bay, 10 min',where:'the Eastgate loading bay',stops:[
+  ['Eastgate Hotel','1 Eastgate',5.9,1.1,8],['Fold Laundry','14 Tanner Street',6.6,1.2,-6],['C. Beaumont','52 Hill Rise',7.3,1.9,-11,'L'],['Summit Cycles','9 Hill Rise',7,2.8,15]]},
+ {id:'tess',name:'Tess',van:'Van',pos:[1.2,5.2],hold:0,stops:[
+  ['Old Mill Café','Mill Lane, Upper Weir',.6,7.6,-5],['H. Novak','2 Glebe Cottages',1.1,7.9,9],['Weir Farm Shop','Weir Farm',1.9,7.6,14],['St Anne\'s School','School Lane',2.4,6.9,27,'L']]},
+ {id:'aisha',name:'Aisha',van:'Van',pos:[4.4,5.2],hold:0,stops:[
+  ['Copper Pan','28 Market Row',4.1,4.7,12],['D. Fraser','5 Priory Gardens',4.8,5.6,29],['Lumen Opticians','71 High Street',5.4,5.2,36],['G. Santos','16 Bridge Street',5.7,4.5,44]]},
+ {id:'kofi',name:'Kofi',van:'Van',pos:[6,1.9],hold:0,stops:[
+  ['Parkside Gym','Unit 4, Parkside',6.3,2.5,33],['L. Hartley','88 Park Road',6.8,3.3,42],['Ivy House Care','Ivy House, Park Road',7.4,3.7,37],['Redwood Tools','Unit 11, Parkside',7.1,4.4,54]]},
+ {id:'dan',name:'Dan',van:'Van',pos:[1.4,1.6],hold:0,stops:[
+  ['Westfield Clinic','Westfield Avenue',1,1.1,6],['B. Kaur','23 Westfield Avenue',.5,1.7,18],['Paper & Twine','6 Dock Street',1.3,2.3,21],['N. Ellis','49 Dock Street',2,2.1,32]]},
+ {id:'ines',name:'Ines',van:'Cargo bike',pos:[4,3.9],hold:0,stops:[
+  ['Loaf Bakery','15 Market Row',4.3,3.8,14],['F. Moretti','37 Castle Road',4.6,3.1,26],['Hatch Coffee','3 Castle Yard',4,2.9,28],['Town Library','1 Library Square',3.5,3.7,58]]},
+ {id:'ruth',name:'Ruth',van:'Van',pos:[7.4,5],hold:0,stops:[
+  ['K. Adeyemi','10 Mariner Close',7.8,5.4,11],['Boathouse Bar','The Boathouse',7.6,6.1,23],['S. Petrov','44 Canal Walk',6.9,5.8,39],['Vale Interiors','Unit 2, Vale Yard',6.1,5.3,49,'L']]},
+ {id:'sam',name:'Sam',van:'Cargo bike',pos:[2.8,5.9],hold:0,stops:[
+  ['Needle & Thread','61 Abbey Lane',2.6,5.3,16],['T. Walsh','9 Abbey Lane',2.2,4.9,19],['Mango Tree','33 Station Road',3.1,4.8,35]]},
+ {id:'tom',name:'Tom',van:'Van',pos:[2.6,.8],hold:0,stops:[
+  ['Quayside Print','20 Quay Street',3.1,1.2,20],['E. Novotny','57 Quay Street',3.7,1.4,25],['Anchor Supplies','Dock Gate 3',4.3,.9,30],['V. Clarke','11 Tanner Street',5,1,47]]}
+];
+
+/* ---------- Schedule model ---------- */
+const D = {}, S = {};
+const travel = (a,b) => { const km = Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]); return km ? km*2.6+1 : 0; };
+
+function walk(d, items){
+  let t = NOW + d.hold, p = d.pos; const out = [];
+  for (const it of items){
+    if (typeof it === 'object'){
+      t += travel(p,it.xy); out.push({meet:it, eta:Math.round(t)});
+      t = Math.max(t,it.at)+SWAP; p = it.xy;
+    } else {
+      const s = S[it]; t += travel(p,s.xy); out.push({id:it, eta:Math.round(t), raw:t});
+      t += DROP; p = s.xy;
+    }
+  }
+  return out;
+}
+
+let state = {runs:{}, told:{}, gone:{}, log:[]};
+const past = [];
+for (const d of FLEET){
+  D[d.id] = d;
+  state.runs[d.id] = d.stops.map((a,i) => {
+    const id = d.id+i;
+    S[id] = {id, name:a[0], street:a[1], xy:[a[2],a[3]], spare:a[4], large:a[5]==='L'};
+    return id;
+  });
+  for (const w of walk(d,state.runs[d.id])) S[w.id].due = Math.round((w.raw+S[w.id].spare)/5)*5;
+}
+
+const copy = o => JSON.parse(JSON.stringify(o));
+const dueOf = (st,id) => st.told[id] || S[id].due;
+function evaluate(st){
+  const at = {}, late = []; let mins = 0;
+  for (const d of FLEET) for (const w of walk(d,st.runs[d.id])) if (w.id){
+    const slack = dueOf(st,w.id)-w.eta;
+    at[w.id] = {eta:w.eta, slack, d:d.id};
+    if (slack < 0){ late.push(w.id); mins -= slack; }
+  }
+  return {at, late, mins};
+}
+const hasMeet = run => run.some(x => typeof x === 'object');
+const lockOf = run => { let n = 0; run.forEach((x,i) => { if (typeof x === 'object') n = i+1; }); return n; };
+
+const hm = x => { const t = Math.round(x); return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0'); };
+const minutes = n => n+' min';
+const spareText = s => s < 0 ? minutes(-s)+' late' : s === 0 ? 'right on time' : minutes(s)+' to spare';
+const plural = (n,w) => n+' '+(n === 1 ? w : w.replace(/y$/,'ie')+'s');
+
+/* Every option is a full re-run of the day, so its side effects are real within the model. */
+function optionsFor(id){
+  const base = evaluate(state), me = base.at[id]; if (!me) return [];
+  const a = D[me.d], run = state.runs[a.id], lock = lockOf(run), idx = run.indexOf(id), opts = [];
+  const add = (kind,key,title,detail,st) => {
+    const ev = evaluate(st), now = ev.at[id];
+    const o = {kind,key,title,detail,st,ev,now,harm:ev.late.filter(x => !base.late.includes(x))};
+    return o;
+  };
+  const better = (x,y) => x.harm.length-y.harm.length || x.ev.mins-y.ev.mins || x.now.eta-y.now.eta;
+
+  // 1. Same driver, earlier in the run
+  const re = [];
+  if (idx >= lock) for (let p = lock; p < idx; p++){
+    const st = copy(state), r = st.runs[a.id]; r.splice(idx,1); r.splice(p,0,id);
+    const before = S[run[p]];
+    re.push(add('order','order','Have '+a.name+' go there sooner','Drop it before '+before.name+'.',st));
+  }
+  re.sort(better); if (re[0] && me.eta-re[0].now.eta >= 2) opts.push(re[0]);
+
+  // 2. Another driver meets the van and takes the parcel
+  const canGive = a.hold > 0 || (!hasMeet(run) && idx > 0);
+  if (canGive){
+    const place = a.hold ? a.pos : S[run[0]].xy;
+    const where = a.hold ? a.where : S[run[0]].street;
+    const ready = a.hold ? NOW : base.at[run[0]].eta+DROP;
+    const hand = [];
+    for (const b of FLEET){
+      if (b === a || b.hold || hasMeet(state.runs[b.id]) || (S[id].large && b.van !== 'Van')) continue;
+      const arrive = NOW+travel(b.pos,place), tries = [];
+      for (let p = 0; p <= state.runs[b.id].length; p++){
+        const st = copy(state), ra = st.runs[a.id], rb = st.runs[b.id];
+        ra.splice(idx,1);
+        ra.splice(a.hold ? 0 : 1, 0, {xy:place, at:arrive, who:b.name, where, gives:true});
+        rb.splice(p,0,id);
+        rb.unshift({xy:place, at:ready, who:a.name, where, gives:false});
+        tries.push(add('hand','hand-'+b.id,'Hand it to '+b.name,
+          b.name+' meets '+a.name+' at '+where+' around '+hm(Math.max(arrive,ready))+'.',st));
+      }
+      tries.sort(better); if (me.eta-tries[0].now.eta >= 3) hand.push(tries[0]);
+    }
+    hand.sort(better); opts.push(...hand.slice(0,2));
+  }
+
+  // 3. Keep the plan, move the promise
+  if (me.slack < 0){
+    const st = copy(state), t = Math.ceil((me.eta+5)/5)*5; st.told[id] = t;
+    const o = add('tell','tell','Agree a new time with the customer','Keep the route and promise '+hm(t)+' instead.',st);
+    o.time = t; opts.push(o);
+  }
+  // 4. Take it off today
+  if (idx >= lock){
+    const st = copy(state); st.runs[a.id].splice(idx,1); st.gone[id] = a.id;
+    opts.push(add('gone','gone','Deliver it tomorrow',a.name+' skips this stop and brings it back.',st));
+  }
+  if (me.slack < 0){
+    const good = opts.filter(o => (o.kind === 'order' || o.kind === 'hand') && o.now.slack >= 0 && !o.harm.length).sort(better);
+    const pick = good[0] || opts.find(o => o.kind === 'tell');
+    if (pick) pick.best = true;
+  }
+  return opts;
+}
+
+/* ---------- View ---------- */
+let view = {type:'queue'}, opts = [], sort = 'late', order = [];
+const narrow = matchMedia('(max-width:999px)'), still = matchMedia('(prefers-reduced-motion:reduce)');
+const chosen = () => view.type === 'stop' ? opts.find(o => o.key === view.opt) : null;
+const pct = s => (60-Math.max(-40,Math.min(60,s)));   // 60 min to spare at left, 40 min late at right
+
+function setOrder(){
+  const ev = evaluate(state);
+  const worst = d => Math.min(999,...state.runs[d.id].filter(x => typeof x === 'string').map(x => ev.at[x].slack));
+  order = FLEET.slice().sort((a,b) => sort === 'late' ? worst(a)-worst(b) : a.name.localeCompare(b.name));
+}
+
+function changes(base, o){
+  const ids = new Set(), rows = new Set();
+  if (o) for (const id in base.at){
+    const p = base.at[id], n = o.ev.at[id];
+    if (!n || n.d !== p.d || n.slack !== p.slack){ ids.add(id); rows.add(p.d); if (n) rows.add(n.d); }
+  }
+  return {ids, rows};
+}
+
+function rowHTML(d, base, o, ch, width, strip){
+  const ev = o ? o.ev : base, st = o ? o.st : state, marks = [];
+  for (const id in ev.at) if (ev.at[id].d === d.id) marks.push({id, s:ev.at[id].slack, w:ev.at[id].slack < 0 ? 40 : 20});
+  marks.sort((a,b) => a.s-b.s);
+  if (o) for (const id of ch.ids) if (base.at[id].d === d.id) marks.push({id, s:base.at[id].slack, w:18, ghost:true});
+  const placed = [];
+  const html = marks.map(m => {
+    const x = pct(m.s)/100*width;
+    let lane = [0,-18,18].find(y => !placed.some(q => q.y === y && Math.abs(q.x-x) < (q.w+m.w)/2));
+    if (lane === undefined) lane = 0;
+    placed.push({x, y:lane, w:m.w});
+    const pos = `left:${pct(m.s)}%;transform:translateY(${lane}px)`;
+    if (m.ghost) return `<span class="ghost" style="${pos}"></span>`;
+    const late = m.s < 0, cls = ['bead', late && 'late', !late && st.told[m.id] && 'told', ch.ids.has(m.id) && 'plan', view.id === m.id && 'focus'].filter(Boolean).join(' ');
+    const label = `${S[m.id].name}, ${d.name}, ${spareText(m.s)}`;
+    return `<button class="${cls}" style="${pos}" data-stop="${m.id}" ${strip ? 'tabindex="-1"' : `data-k="b-${m.id}"${late ? '' : ' tabindex="-1"'}`} aria-label="${label}">${late ? '+'+(-m.s) : ''}</button>`;
+  }).join('');
+  const n = state.runs[d.id].filter(x => typeof x === 'string').length;
+  return `<div class="row${o && !ch.rows.has(d.id) ? ' dim' : ''}">
+    <button class="who" ${strip ? 'tabindex="-1"' : `data-k="d-${d.id}"`} data-driver="${d.id}"><b>${d.name}</b><span>${d.van}, ${plural(n,'stop')} left</span>${d.why ? `<span class="why">${d.why}</span>` : ''}</button>
+    <div class="track"><div class="in">${[60,45,30,15].map(t => `<i class="tick" style="left:${pct(t)}%"></i>`).join('')}<div class="zone"></div>${html}</div></div></div>`;
+}
+
+const axisHTML = () => `<div class="row axis"><span></span><div class="track"><div class="in"><div class="zone"></div>
+  <span class="cap" style="left:0">Minutes to spare</span><span class="cap" style="left:calc(60% + 12px)">Minutes late</span>
+  ${[[60,'60+'],[45,'45'],[30,'30'],[15,'15'],[-15,'15'],[-30,'30']].map(([v,t]) => `<span class="n${v < 0 ? ' on' : ''}" style="left:${pct(v)}%">${t}</span>`).join('')}
+  </div></div></div>`;
+
+const trackWidth = () => Math.max(120,$('#board').clientWidth-44-(narrow.matches ? 0 : 176));
+
+function drawBoard(base,o,ch){
+  const el = $('#board'), box = el.getBoundingClientRect(), old = {};
+  el.querySelectorAll('.bead').forEach(b => { const r = b.getBoundingClientRect(); old[b.dataset.stop] = [r.left+r.width/2-box.left, r.top+r.height/2-box.top]; });
+  const w = trackWidth();
+  el.innerHTML = `<div class="tools"><ul class="key"><li><i></i>On time</li><li><i class="k-late"></i>Will be late</li><li><i class="k-told"></i>New time agreed</li>${o ? '<li><i class="k-plan"></i>If you choose this</li>' : ''}</ul>
+    <div class="sort" role="group" aria-label="Sort drivers"><button data-sort="late" data-k="s-late" aria-pressed="${sort === 'late'}">Most late first</button><button data-sort="name" data-k="s-name" aria-pressed="${sort === 'name'}">A to Z</button></div></div>`
+    + axisHTML() + order.map(d => rowHTML(d,base,o,ch,w)).join('');
+  if (still.matches) return;
+  const nb = el.getBoundingClientRect();
+  el.querySelectorAll('.bead').forEach(b => {
+    const p = old[b.dataset.stop]; if (!p || !b.animate) return;
+    const r = b.getBoundingClientRect(), dx = p[0]-(r.left+r.width/2-nb.left), dy = p[1]-(r.top+r.height/2-nb.top);
+    if (Math.abs(dx)+Math.abs(dy) < 2) return;
+    const end = b.style.transform;
+    b.animate([{transform:`translate(${dx}px,${dy}px) ${end}`},{transform:end}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
+  });
+}
+
+const tag = s => `<span class="tag${s < 0 ? ' late' : ''}">${s < 0 ? '+'+(-s) : s}<small>${s < 0 ? 'late' : 'spare'}</small></span>`;
+
+function queueHTML(ev){
+  const ids = ev.late.slice().sort((a,b) => dueOf(state,a)-dueOf(state,b));
+  let h;
+  if (ids.length){
+    h = `<h2 tabindex="-1">Decide these first</h2><p class="lead">In order of promised time.</p><ul class="list">`+ids.map(id => {
+      const m = ev.at[id], best = optionsFor(id).find(o => o.best);
+      return `<li><button class="item" data-stop="${id}" data-k="q-${id}">${tag(m.slack)}<span><b>${S[id].name}</b><span>${D[m.d].name}. Promised ${hm(dueOf(state,id))}, arriving ${hm(m.eta)}</span>${best ? `<span class="do">Suggested: ${best.title.charAt(0).toLowerCase()+best.title.slice(1)}</span>` : ''}</span></button></li>`;
+    }).join('')+'</ul>';
+  } else {
+    const next = Object.keys(ev.at).sort((a,b) => ev.at[a].slack-ev.at[b].slack).slice(0,3);
+    h = `<h2 tabindex="-1">Nothing is late</h2><p class="lead">These three have the least time to spare.</p><ul class="list">`+next.map(id => `<li><button class="item" data-stop="${id}" data-k="q-${id}">${tag(ev.at[id].slack)}<span><b>${S[id].name}</b><span>${D[ev.at[id].d].name}. Promised ${hm(dueOf(state,id))}, arriving ${hm(ev.at[id].eta)}</span></span></button></li>`).join('')+'</ul>';
+  }
+  if (state.log.length) h += `<h3>Decided</h3><ul class="log">${state.log.slice().reverse().map(t => `<li>${t}</li>`).join('')}</ul><button class="plain" data-undo data-k="undo">Undo last decision</button>`;
+  return h;
+}
+
+function runHTML(ev){
+  const d = D[view.id], steps = walk(d,state.runs[d.id]);
+  return `<button class="back" data-back data-k="back">‹ Back to late deliveries</button><h2 tabindex="-1">${d.name}'s run</h2><p class="lead">${d.why ? d.why+'. ' : ''}${d.van}. Stops in driving order.</p><ol class="list">`+steps.map(w => {
+    if (w.meet) return `<li class="stepnote">${w.meet.gives ? 'Hand parcel to' : 'Collect parcel from'} ${w.meet.who} at ${w.meet.where}, ${hm(Math.max(w.eta,w.meet.at))}</li>`;
+    const m = ev.at[w.id];
+    return `<li><button class="item" data-stop="${w.id}" data-k="r-${w.id}">${tag(m.slack)}<span><b>${S[w.id].name}</b><span>${S[w.id].street}</span><span>Promised ${hm(dueOf(state,w.id))}, arriving ${hm(m.eta)}</span></span></button></li>`;
+  }).join('')+'</ol>'+(steps.length ? '' : '<p class="lead">No stops left.</p>');
+}
+
+function optHTML(o,base){
+  const lateLine = o.ev.late.length === base.late.length ? `Late across the fleet: still ${base.late.length}` : `Late across the fleet: ${base.late.length} → ${o.ev.late.length}`;
+  const result = o.kind === 'gone' ? 'Off today\'s list.' : o.kind === 'tell' ? `Arrives ${hm(o.now.eta)}, as now.` : `Arrives ${hm(o.now.eta)}, ${spareText(o.now.slack)}.`;
+  return `<label class="opt"><input type="radio" name="opt" value="${o.key}" data-k="o-${o.key}" ${view.opt === o.key ? 'checked' : ''}><span><span class="t">${o.title}${o.best ? '<span class="best">Suggested</span>' : ''}</span>
+    <p>${o.detail}</p><p class="res">${result} ${lateLine}.</p>${o.harm.length ? `<p class="harm">Makes late: ${o.harm.map(x => `${S[x].name} (+${-o.ev.at[x].slack})`).join(', ')}</p>` : ''}</span></label>`;
+}
+
+const verb = o => ({order:'Change the stop order',hand:o.title,tell:'Save the new time',gone:'Move it to tomorrow'})[o.kind];
+
+function stopHTML(base,o,ch){
+  const id = view.id, s = S[id], m = base.at[id], d = D[m.d];
+  let h = `<button class="back" data-back data-k="back">‹ Back to late deliveries</button><h2 tabindex="-1">${s.name}</h2><p class="lead">${s.street}. With ${d.name}${s.large ? '. Large parcel, van only' : ''}.</p>
+  <dl class="facts${m.slack < 0 ? ' late' : ''}"><div><dt>${state.told[id] ? 'New promise' : 'Promised by'}</dt><dd>${hm(dueOf(state,id))}</dd></div><div><dt>Arriving</dt><dd>${hm(m.eta)}</dd></div><div><dt>${m.slack < 0 ? 'Late by' : 'To spare'}</dt><dd>${minutes(Math.abs(m.slack))}</dd></div></dl>`;
+  if (d.why) h += `<p class="lead" style="margin-top:10px">Why: ${d.why.charAt(0).toLowerCase()+d.why.slice(1)}.</p>`;
+  if (!opts.length) return h+'<p class="lead" style="margin-top:16px">This stop is tied to a planned handover, so its order is fixed.</p>';
+  h += `<fieldset><legend>${m.slack < 0 ? 'What do you want to do?' : 'On time. You can still change it.'}</legend>${opts.map(x => optHTML(x,base)).join('')}</fieldset>`;
+  if (o){
+    if (o.kind === 'tell') h += `<div class="note"><label for="msg">Message for the customer</label><textarea id="msg" data-k="msg"></textarea><button class="plain" data-copy data-k="copy" style="margin-top:8px">Copy message</button></div>`;
+    if (ch.rows.size) h += `<div class="strip"><h3 style="padding:0 16px">What moves</h3>${axisHTML()}${order.filter(x => ch.rows.has(x.id)).map(x => rowHTML(x,base,o,ch,trackWidth(),true)).join('')}</div>`;
+    h += `<div class="go"><button data-commit data-k="commit">${verb(o)}</button></div>`;
+  }
+  return h;
+}
+
+const draft = o => `Hi, your delivery to ${S[view.id].street} is running late. It should now reach you by ${hm(o.time)}. Sorry for the wait. If that doesn't work, reply and we'll find another time.`;
+
+function render(newView){
+  const key = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null;
+  const scroll = $('#panel').scrollTop, base = evaluate(state);
+  $('#tip').hidden = true;
+  if (view.type === 'stop') opts = optionsFor(view.id);
+  const o = chosen(), ch = changes(base,o);
+  const n = base.late.length, total = Object.keys(base.at).length;
+  $('#head').textContent = n ? `${plural(n,'delivery')} will be late` : 'Every delivery is on time';
+  if (n){
+    const f = base.late.slice().sort((a,b) => dueOf(state,a)-dueOf(state,b))[0], t = dueOf(state,f);
+    $('#sub').textContent = `${t > NOW ? `First missed promise in ${minutes(t-NOW)}` : 'Already past its promised time'}: ${S[f].name}, with ${D[base.at[f].d].name}.`;
+  } else $('#sub').textContent = 'No decisions waiting.';
+  $('#left').textContent = `${FLEET.length} drivers, ${total} stops left`;
+  $('#panel').innerHTML = view.type === 'queue' ? queueHTML(base) : view.type === 'run' ? runHTML(base) : stopHTML(base,o,ch);
+  if ($('#msg')) $('#msg').value = view.msg || draft(o);
+  drawBoard(base,o,ch);
+  if (newView){
+    $('#panel').scrollTop = 0;
+    $('#panel h2').focus({preventScroll:true});
+    if (narrow.matches) $('#panel').scrollIntoView({block:'start',behavior:still.matches ? 'auto' : 'smooth'});
+  } else {
+    $('#panel').scrollTop = scroll;
+    if (key){ const el = document.querySelector(`[data-k="${key}"]`); if (el) el.focus({preventScroll:true}); }
+  }
+}
+
+function openStop(id){
+  view = {type:'stop', id};
+  const list = optionsFor(id), best = list.find(o => o.best);
+  view.opt = best ? best.key : null;
+  render(true);
+}
+
+function commit(){
+  const o = chosen(); if (!o) return;
+  const s = S[view.id], a = D[evaluate(state).at[view.id].d];
+  const text = {
+    order:`${s.name}: ${a.name} goes there sooner, arriving ${hm(o.now ? o.now.eta : 0)}. Tell ${a.name}.`,
+    hand:`${s.name}: ${o.title.replace('Hand it','handed')}. ${o.detail} Tell both drivers.`,
+    tell:`${s.name}: new time ${hm(o.time || 0)}. Make sure the customer has the message.`,
+    gone:`${s.name}: moved to tomorrow. Tell ${a.name} and the customer.`
+  }[o.kind];
+  past.push(copy(state)); state = copy(o.st); state.log.push(text);
+  view = {type:'queue'}; setOrder(); render(true);
+  const n = evaluate(state).late.length;
+  $('#live').textContent = `Saved. ${n ? plural(n,'delivery')+' still late.' : 'Nothing is late.'}`;
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.stop) openStop(d.stop);
+  else if (d.driver){ view = {type:'run', id:d.driver}; render(true); }
+  else if ('back' in d){ view = {type:'queue'}; render(true); }
+  else if (d.sort){ sort = d.sort; setOrder(); render(); }
+  else if ('commit' in d) commit();
+  else if ('undo' in d && past.length){ state = past.pop(); setOrder(); render(true); $('#live').textContent = 'Last decision undone.'; }
+  else if ('copy' in d){
+    const box = $('#msg'), manual = () => { box.focus(); box.select(); b.textContent = 'Selected, copy it from here'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(box.value).then(() => { b.textContent = 'Copied'; }, manual); else manual();
+  }
+});
+document.addEventListener('change', e => { if (e.target.name === 'opt'){ view.opt = e.target.value; render(); } });
+document.addEventListener('input', e => { if (e.target.id === 'msg') view.msg = e.target.value; });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('#tip').hidden) $('#tip').hidden = true;
+  else if (view.type !== 'queue'){ view = {type:'queue'}; render(true); }
+});
+
+/* Tooltip for the dots */
+function tip(b){
+  const o = chosen(), ev = o ? o.ev : evaluate(state), st = o ? o.st : state, id = b.dataset.stop, m = ev.at[id], t = $('#tip');
+  if (!m) return;
+  t.textContent = `${S[id].name}, with ${D[m.d].name}\nPromised ${hm(dueOf(st,id))}, arriving ${hm(m.eta)}\n${spareText(m.slack)}`;
+  t.hidden = false;
+  const r = b.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight;
+  t.style.left = Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';
+  t.style.top = (r.top-h-10 > 4 ? r.top-h-10 : r.bottom+10)+'px';
+}
+document.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const b = e.target.closest('.bead'); if (b) tip(b); else $('#tip').hidden = true; });
+document.addEventListener('focusin', e => { if (e.target.matches('.bead:focus-visible')) tip(e.target); else $('#tip').hidden = true; });
+addEventListener('scroll', () => { $('#tip').hidden = true; }, {passive:true});
+
+let lastW = innerWidth;
+addEventListener('resize', () => { if (innerWidth !== lastW){ lastW = innerWidth; render(); } });
+
+setOrder();
+render();
+</script>
+</body>
+</html>

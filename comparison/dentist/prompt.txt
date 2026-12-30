@@ -1,0 +1,1 @@
+Make a website for a small neighborhood dental clinic. Visitors should understand what a first visit is like and book one. Build it as a single self-contained index.html in the current directory, in English, with no external images or libraries. It should work on desktop and mobile.
